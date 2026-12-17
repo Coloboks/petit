@@ -90,12 +90,16 @@ const WikiLang=(()=>{
     unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除",
     coins:"монет|Dough|金币|monedas|コイン",
     saleEstimate:"Оценка цены продажи|Estimated sale price|预估售价|Precio de venta estimado|推定売値",
+    recipeValue:"Цена продажи по рецепту|Estimated recipe value|按食谱估算售价|Precio estimado según la receta|レシピからの推定売値",
+    missingValue:"Для недостающих продуктов взяты цены при указанном в рецепте качестве. Учтены выбранные звёзды и бонус мастерства.|Missing items are valued at the recipe’s required quality. Includes the selected stars and proficiency bonus.|缺少的食材按食谱所需品质估价，已计入所选星级和熟练度加成。|Los ingredientes que faltan se valoran según la calidad de la receta. Incluye las estrellas y el dominio elegidos.|不足分はレシピの指定品質で計算し、選択した星と熟練度を反映します。",
+    baseValue:"База|Base|基础价|Base|基本値",
+    specialValue:"Справочная цена из базы игры. У блюда нет фиксированного состава, поэтому цена продажи может отличаться.|Reference value from the game data. With no fixed ingredients, the actual sale price may differ.|此为游戏数据中的参考价。食材不固定，实际售价可能不同。|Valor de referencia del juego. Sin ingredientes fijos, el precio real puede variar.|ゲームデータの参考値です。材料が固定されていないため、実際の売値は異なる場合があります。",
     menuSale:"Продажа всего меню|Estimated menu sale|菜单总售价|Venta estimada del menú|メニューの推定売値",
     bonus:"Бонус мастерства|Proficiency bonus|熟练度加成|Bonificación de dominio|熟練度ボーナス",
     dishStars:"Звёзды блюда|Dish stars|菜品星级|Estrellas del plato|料理の星",
     pricing:"Сумма цен выбранных продуктов с учётом звёзд готового блюда и бонуса мастерства. Настройки сохраняются для этого рецепта.|Based on selected ingredient values, dish stars and proficiency. Settings are saved per recipe.|按所选食材的售价、菜品星级和熟练度估算。每道菜的设置会单独保存。|Según el valor de los ingredientes, las estrellas y el dominio. Los ajustes se guardan por receta.|食材の売値、料理の星と熟練度から推定。設定はレシピごとに保存されます。",
     spread:"Диапазон зависит от конкретного вида продукта в группе.|The range depends on the exact ingredient within a group.|价格范围取决于类别中的具体食材。|El rango depende del ingrediente concreto de cada grupo.|同じ分類でも食材の種類により売値が変わります。",
-    sortSale:"Сначала дороже продать|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
+    sortSale:"Сначала самые дорогие|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
     perPortion:"За порцию|Per serving|每份|Por porción|1食分",
     totalSale:"За все порции|All servings|全部份数|Todas las porciones|全食分"
   };

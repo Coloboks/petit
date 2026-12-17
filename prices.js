@@ -39,6 +39,20 @@ function makePrices(K,plants,atlas,specimens){
   function sale(a,choice){
     return a?.ready?quote(a.rows.flatMap(x=>x.used),choice):null;
   }
+  // Keep the actual pantry substitutions, filling only missing units at
+  // the quality specified by the recipe. No stock or readiness is changed.
+  function estimate(r,a,choice){
+    if(!K.isPlannable(r)){
+      // Special outcomes have no fixed inputs. Show the database value only.
+      const base=r.kind==="Чудесные пиры"?200:10;
+      return {min:base,max:base,reference:true};
+    }
+    if(a.ready)return sale(a,choice);
+    const items=a.rows.flatMap(slot=>slot.missing
+      ?[...slot.used,{name:slot.name,q:slot.q,n:slot.missing}]
+      :slot.used);
+    return {...quote(items,choice),recipe:true};
+  }
   // Split each shared ingredient pool once in menu order, using the same
   // allocation that will be deducted when cooking is confirmed.
   function menu(a,entries,choices){
@@ -63,6 +77,6 @@ function makePrices(K,plants,atlas,specimens){
     return {min,max};
   }
   const format=p=>p.min===p.max?String(p.min):p.min+"–"+p.max;
-  return {settings,unit,sale,menu,mastery,format};
+  return {settings,unit,sale,estimate,menu,mastery,format};
 }
 if(typeof module!=="undefined")module.exports=makePrices;

@@ -89,18 +89,18 @@ function calculate() {
 const readyCount = () => [...results.values()].filter(x=>x.ready).length;
 const planned = () => Object.entries(state.plan).map(([id,n])=>[byId.get(id),n]);
 const menu = () => K.allocate(K.needs(planned()),supply);
-const sale=r=>prices.sale(results.get(r.id),state.pricing[r.id]);
-const saleText=p=>"≈ "+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
-const saleTag=p=>p?`<span class="sale-tag" title="${W("saleEstimate")} · ${W("perPortion")} · ${p.stars}★ +${p.bonus}%"><i aria-hidden="true"></i>${saleText(p)}</span>`:"";
+const sale=(r,a=results.get(r.id))=>prices.estimate(r,a,state.pricing[r.id]);
+const saleText=p=>(p.reference?W("baseValue")+" · ":"≈ ")+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
+const saleTag=p=>`<span class="sale-tag" title="${p.reference?W("specialValue"):W(p.recipe?"recipeValue":"saleEstimate")+" · "+W("perPortion")+" · "+p.stars+"★ +"+p.bonus+"%"}"><i aria-hidden="true"></i>${saleText(p)}</span>`;
 function saleDetails(r,a,n){
-  const p=prices.sale(a,state.pricing[r.id])||sale(r);
-  if(!p)return "";
+  const p=sale(r,a);
+  if(p.reference)return `<section class="sale-box">${saleTag(p)}<small>${W("specialValue")}</small></section>`;
   const pick=(k,label,options,unit)=>`<label>${W(label)}<select data-pricing="${k}">${options.map(v=>`<option value="${v}" ${p[k]===v?"selected":""}>${k==="bonus"?"+":""}${v}${unit}</option>`).join("")}</select></label>`;
   return `<section class="sale-box">
-    <div class="sale-line"><div><strong>${W("saleEstimate")}</strong><small>${W(a.ready&&n>1?"totalSale":"perPortion")}</small></div>
+    <div class="sale-line"><div><strong>${W(p.recipe?"recipeValue":"saleEstimate")}</strong><small>${W(n>1?"totalSale":"perPortion")}</small></div>
       <b class="sale-tag" aria-live="polite"><i aria-hidden="true"></i>${saleText(p)}</b></div>
     <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
-    <small>${W("pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
+    <small>${W(p.recipe?"missingValue":"pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
 }
 const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
 const selected = b => b ? " active":"";
@@ -206,7 +206,7 @@ function card(r,i) {
       <div class="meta">${icon(toolIcon(r.tool),16)}${r.tool||r.type}${r.energy?`<span class="divider"></span><span class="energy">${icon("bolt",15,true)}+${r.energy}</span>`:""}${state.cooked.includes(r.id)?'<span class="done" title="Уже готовил">'+icon("check",16)+'</span>':""}</div>
       <div class="card-foot"><div class="ingredients">${r.ingredients.map(x=>`<span class="token q${x.q}" title="${K.title(x.name)} ×${x.n}${x.q?", "+K.quality[x.q]:""}">${mini(x.name)}${x.n>1?"<b>×"+x.n+"</b>":""}</span>`).join("")}</div>
       ${available?btn("add",inPlan?icon("check",16)+inPlan:icon("plus"),"quick"+selected(inPlan),r.id,(inPlan?"В плане, открыть план":"Добавить в план")+" · "+r.name):""}</div>
-      ${status?`<div class="recipe-bottom"><span class="status${a.ready?" good":""}">${status}</span>${saleTag(sale(r))}</div>`:""}
+      <div class="recipe-bottom">${status?`<span class="status${a.ready?" good":""}">${status}</span>`:""}${saleTag(sale(r))}</div>
     </div></article>`;
 }
 function empty(ic,title,text,action,label) {

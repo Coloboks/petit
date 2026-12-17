@@ -60,7 +60,11 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   const row=(x,note="")=>btn(x.r?"detail":"wiki-entry",(x.art?img(x.art):icon("heart"))+
     `<span><b>${esc(wiki.title(x))}</b><small>${esc(note||wiki.info(x))}</small></span>`+icon("arrow",14),"pet-result",x.r?.id??x.id);
   const needs=a=>a.rows.filter(i=>i.missing).map(i=>L(K.title(i.name))+(i.q?" · "+L(K.quality[i.q]):"")+" × "+i.missing).join(", ");
-  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready")+" · "+saleText(sale(x.r)):T("short")+" · "+needs(a)};
+  const meal=x=>{
+    const a=allocation(x.r),price=saleText(sale(x.r));
+    if(!K.isPlannable(x.r))return price;
+    return price+" · "+(a.ready?T("ready"):T("short")+" · "+needs(a));
+  };
   const animal=x=>[wiki.has(x)?W("caught"):"",...FieldGuide.place(x),FieldGuide.when(x),wiki.seasons(x)].filter(Boolean).join(" · ");
   const habitatPatterns=[/весн|весен|spring|primavera|春/,/летом|летн|лето|summer|verano|夏/,/осен|autumn|fall|otoño|秋/,/зим|winter|invierno|冬/];
   const typePatterns={fish:/рыб|fish|peces|pez|钓鱼|鱼类|魚/,bugs:/насеком|жук|бабоч|bugs?|insects?|insectos?|昆虫|虫/, "shore-creatures":/побереж|прибреж|берег|shore|coast|costa|海岸|海辺/};

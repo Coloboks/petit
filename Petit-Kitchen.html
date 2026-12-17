@@ -1639,12 +1639,16 @@ const WikiLang=(()=>{
     unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除",
     coins:"монет|Dough|金币|monedas|コイン",
     saleEstimate:"Оценка цены продажи|Estimated sale price|预估售价|Precio de venta estimado|推定売値",
+    recipeValue:"Цена продажи по рецепту|Estimated recipe value|按食谱估算售价|Precio estimado según la receta|レシピからの推定売値",
+    missingValue:"Для недостающих продуктов взяты цены при указанном в рецепте качестве. Учтены выбранные звёзды и бонус мастерства.|Missing items are valued at the recipe’s required quality. Includes the selected stars and proficiency bonus.|缺少的食材按食谱所需品质估价，已计入所选星级和熟练度加成。|Los ingredientes que faltan se valoran según la calidad de la receta. Incluye las estrellas y el dominio elegidos.|不足分はレシピの指定品質で計算し、選択した星と熟練度を反映します。",
+    baseValue:"База|Base|基础价|Base|基本値",
+    specialValue:"Справочная цена из базы игры. У блюда нет фиксированного состава, поэтому цена продажи может отличаться.|Reference value from the game data. With no fixed ingredients, the actual sale price may differ.|此为游戏数据中的参考价。食材不固定，实际售价可能不同。|Valor de referencia del juego. Sin ingredientes fijos, el precio real puede variar.|ゲームデータの参考値です。材料が固定されていないため、実際の売値は異なる場合があります。",
     menuSale:"Продажа всего меню|Estimated menu sale|菜单总售价|Venta estimada del menú|メニューの推定売値",
     bonus:"Бонус мастерства|Proficiency bonus|熟练度加成|Bonificación de dominio|熟練度ボーナス",
     dishStars:"Звёзды блюда|Dish stars|菜品星级|Estrellas del plato|料理の星",
     pricing:"Сумма цен выбранных продуктов с учётом звёзд готового блюда и бонуса мастерства. Настройки сохраняются для этого рецепта.|Based on selected ingredient values, dish stars and proficiency. Settings are saved per recipe.|按所选食材的售价、菜品星级和熟练度估算。每道菜的设置会单独保存。|Según el valor de los ingredientes, las estrellas y el dominio. Los ajustes se guardan por receta.|食材の売値、料理の星と熟練度から推定。設定はレシピごとに保存されます。",
     spread:"Диапазон зависит от конкретного вида продукта в группе.|The range depends on the exact ingredient within a group.|价格范围取决于类别中的具体食材。|El rango depende del ingrediente concreto de cada grupo.|同じ分類でも食材の種類により売値が変わります。",
-    sortSale:"Сначала дороже продать|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
+    sortSale:"Сначала самые дорогие|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
     perPortion:"За порцию|Per serving|每份|Por porción|1食分",
     totalSale:"За все порции|All servings|全部份数|Todas las porciones|全食分"
   };
@@ -1929,7 +1933,11 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   const row=(x,note="")=>btn(x.r?"detail":"wiki-entry",(x.art?img(x.art):icon("heart"))+
     `<span><b>${esc(wiki.title(x))}</b><small>${esc(note||wiki.info(x))}</small></span>`+icon("arrow",14),"pet-result",x.r?.id??x.id);
   const needs=a=>a.rows.filter(i=>i.missing).map(i=>L(K.title(i.name))+(i.q?" · "+L(K.quality[i.q]):"")+" × "+i.missing).join(", ");
-  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready")+" · "+saleText(sale(x.r)):T("short")+" · "+needs(a)};
+  const meal=x=>{
+    const a=allocation(x.r),price=saleText(sale(x.r));
+    if(!K.isPlannable(x.r))return price;
+    return price+" · "+(a.ready?T("ready"):T("short")+" · "+needs(a));
+  };
   const animal=x=>[wiki.has(x)?W("caught"):"",...FieldGuide.place(x),FieldGuide.when(x),wiki.seasons(x)].filter(Boolean).join(" · ");
   const habitatPatterns=[/весн|весен|spring|primavera|春/,/летом|летн|лето|summer|verano|夏/,/осен|autumn|fall|otoño|秋/,/зим|winter|invierno|冬/];
   const typePatterns={fish:/рыб|fish|peces|pez|钓鱼|鱼类|魚/,bugs:/насеком|жук|бабоч|bugs?|insects?|insectos?|昆虫|虫/, "shore-creatures":/побереж|прибреж|берег|shore|coast|costa|海岸|海辺/};
@@ -2146,6 +2154,20 @@ function makePrices(K,plants,atlas,specimens){
   function sale(a,choice){
     return a?.ready?quote(a.rows.flatMap(x=>x.used),choice):null;
   }
+  // Keep the actual pantry substitutions, filling only missing units at
+  // the quality specified by the recipe. No stock or readiness is changed.
+  function estimate(r,a,choice){
+    if(!K.isPlannable(r)){
+      // Special outcomes have no fixed inputs. Show the database value only.
+      const base=r.kind==="Чудесные пиры"?200:10;
+      return {min:base,max:base,reference:true};
+    }
+    if(a.ready)return sale(a,choice);
+    const items=a.rows.flatMap(slot=>slot.missing
+      ?[...slot.used,{name:slot.name,q:slot.q,n:slot.missing}]
+      :slot.used);
+    return {...quote(items,choice),recipe:true};
+  }
   // Split each shared ingredient pool once in menu order, using the same
   // allocation that will be deducted when cooking is confirmed.
   function menu(a,entries,choices){
@@ -2170,7 +2192,7 @@ function makePrices(K,plants,atlas,specimens){
     return {min,max};
   }
   const format=p=>p.min===p.max?String(p.min):p.min+"–"+p.max;
-  return {settings,unit,sale,menu,mastery,format};
+  return {settings,unit,sale,estimate,menu,mastery,format};
 }
 if(typeof module!=="undefined")module.exports=makePrices;
 
@@ -2265,18 +2287,18 @@ function calculate() {
 const readyCount = () => [...results.values()].filter(x=>x.ready).length;
 const planned = () => Object.entries(state.plan).map(([id,n])=>[byId.get(id),n]);
 const menu = () => K.allocate(K.needs(planned()),supply);
-const sale=r=>prices.sale(results.get(r.id),state.pricing[r.id]);
-const saleText=p=>"≈ "+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
-const saleTag=p=>p?`<span class="sale-tag" title="${W("saleEstimate")} · ${W("perPortion")} · ${p.stars}★ +${p.bonus}%"><i aria-hidden="true"></i>${saleText(p)}</span>`:"";
+const sale=(r,a=results.get(r.id))=>prices.estimate(r,a,state.pricing[r.id]);
+const saleText=p=>(p.reference?W("baseValue")+" · ":"≈ ")+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
+const saleTag=p=>`<span class="sale-tag" title="${p.reference?W("specialValue"):W(p.recipe?"recipeValue":"saleEstimate")+" · "+W("perPortion")+" · "+p.stars+"★ +"+p.bonus+"%"}"><i aria-hidden="true"></i>${saleText(p)}</span>`;
 function saleDetails(r,a,n){
-  const p=prices.sale(a,state.pricing[r.id])||sale(r);
-  if(!p)return "";
+  const p=sale(r,a);
+  if(p.reference)return `<section class="sale-box">${saleTag(p)}<small>${W("specialValue")}</small></section>`;
   const pick=(k,label,options,unit)=>`<label>${W(label)}<select data-pricing="${k}">${options.map(v=>`<option value="${v}" ${p[k]===v?"selected":""}>${k==="bonus"?"+":""}${v}${unit}</option>`).join("")}</select></label>`;
   return `<section class="sale-box">
-    <div class="sale-line"><div><strong>${W("saleEstimate")}</strong><small>${W(a.ready&&n>1?"totalSale":"perPortion")}</small></div>
+    <div class="sale-line"><div><strong>${W(p.recipe?"recipeValue":"saleEstimate")}</strong><small>${W(n>1?"totalSale":"perPortion")}</small></div>
       <b class="sale-tag" aria-live="polite"><i aria-hidden="true"></i>${saleText(p)}</b></div>
     <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
-    <small>${W("pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
+    <small>${W(p.recipe?"missingValue":"pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
 }
 const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
 const selected = b => b ? " active":"";
@@ -2382,7 +2404,7 @@ function card(r,i) {
       <div class="meta">${icon(toolIcon(r.tool),16)}${r.tool||r.type}${r.energy?`<span class="divider"></span><span class="energy">${icon("bolt",15,true)}+${r.energy}</span>`:""}${state.cooked.includes(r.id)?'<span class="done" title="Уже готовил">'+icon("check",16)+'</span>':""}</div>
       <div class="card-foot"><div class="ingredients">${r.ingredients.map(x=>`<span class="token q${x.q}" title="${K.title(x.name)} ×${x.n}${x.q?", "+K.quality[x.q]:""}">${mini(x.name)}${x.n>1?"<b>×"+x.n+"</b>":""}</span>`).join("")}</div>
       ${available?btn("add",inPlan?icon("check",16)+inPlan:icon("plus"),"quick"+selected(inPlan),r.id,(inPlan?"В плане, открыть план":"Добавить в план")+" · "+r.name):""}</div>
-      ${status?`<div class="recipe-bottom"><span class="status${a.ready?" good":""}">${status}</span>${saleTag(sale(r))}</div>`:""}
+      <div class="recipe-bottom">${status?`<span class="status${a.ready?" good":""}">${status}</span>`:""}${saleTag(sale(r))}</div>
     </div></article>`;
 }
 function empty(ic,title,text,action,label) {
