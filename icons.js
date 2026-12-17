@@ -36,6 +36,11 @@ const icon = (() => {
     link: "M14 3h7v7m0-7L10 14m0-10H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-5",
     download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
     upload: "M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4",
+    cursor:"M4 3l16 9-7 1-3 7Z",
+    pan:"M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M9 19l3 3 3-3M19 9l3 3-3 3",
+    redo:"M14 4l6 6-6 6M20 10H9q-5 0-5 6v3",
+    rotate:"M21 3v6h-6M21 9a9 9 0 1 0 0 6",
+    eraser:"M3 13l10-10 8 8-10 10H8l-5-5zM8 8l8 8M11 21h10",
     sort: "M4 6h10M4 11h7M4 16h4M17 5v15m-4-4 4 4 4-4"
   };
   return (name, size=20, fill=false) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(fill ? 'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';

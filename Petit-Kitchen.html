@@ -684,6 +684,87 @@ footer.wrap{padding-bottom:105px}
  .sale-box{padding:10px}.sale-picks{align-items:flex-end}
  .sale-picks label{flex-basis:100px}
 }
+header .top .tab{padding-inline:7px;font-size:14px}
+header .top{gap:9px}
+@media(min-width:1291px){
+ header .top .brand{font-size:23px}
+ header .top .tab{white-space:normal;line-height:1.15}
+}
+@media(max-width:970px){header .top .tab{padding:7px 3px;font-size:13px}}
+@media(max-width:760px){
+ header .top nav{grid-template-columns:repeat(12,minmax(0,1fr))}
+ header .top .tab{grid-column:span 3;gap:3px;font-size:12px}
+ header .top .tab:nth-child(n+5){grid-column:span 4}
+}
+@media(max-width:515px){header .top .tab{font-size:11.5px;flex-direction:column;padding:4px 1px}}
+.world{margin-top:24px}
+.wm-title,.wm-tools,.wm-bottom,.wm-sizes,.wm-line{display:flex;align-items:center;gap:8px}
+.wm-title,.wm-tools,.wm-bottom{flex-wrap:wrap}
+.wm-title,.wm-bar,.wm-bottom,.wm-line{justify-content:space-between}
+.wm-title{margin-bottom:16px}
+.wm-title h1{font-size:30px;overflow-wrap:anywhere}
+.wm-title small,.wm-bottom,#world-summary small{color:var(--muted);font-size:13px}
+.wm-layout{display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start;gap:16px}
+.wm-layout .panel{padding:14px;border-radius:22px}
+.wm-groups,.wm-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wm-groups .chip{font-size:13px;padding:8px 3px;white-space:normal;line-height:1.2}
+.wm-groups{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.wm-piece{flex-direction:column;line-height:1.18;font-size:13px;background:var(--soft);border-radius:15px;gap:4px;justify-content:flex-start;padding:8px 4px;overflow-wrap:anywhere}
+.wm-piece svg{width:53px;height:53px}
+.wm-piece.active,.wm-key.active{background:var(--mint);color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.wm-piece:hover,.wm-key:hover:not(:disabled){background:var(--hover);color:var(--teal)}
+.wm-bar{margin-bottom:12px}
+.wm-bar i{height:21px;width:1px;background:var(--line)}
+.wm-key{background:var(--soft);padding:0 6px;min-width:34px;height:34px;border-radius:11px;font-size:13px}
+.wm-fit{min-width:53px}
+.wm-window{max-height:min(67vh,760px);overflow:auto;border-radius:16px;padding:16px;background-color:#70c8d8;background-image:radial-gradient(ellipse at 12px 8px,#c8f3ec66 0 4px,transparent 5px),radial-gradient(ellipse at 36px 20px,#57b1c542 0 7px,transparent 8px);background-size:50px 28px;overscroll-behavior:contain}
+#world-map{display:block;max-width:none;touch-action:none;user-select:none;box-shadow:0 0 0 5px #f4d293,0 6px 0 5px #dca469,0 9px 0 6px #58b6c7;border-radius:9px;margin:0 auto 6px;-webkit-touch-callout:none}
+#world-map>*{pointer-events:none}
+#world-map:focus-visible{outline-offset:6px}
+.wm-bottom{margin-top:12px;flex-wrap:nowrap;align-items:baseline}
+#world-pos{font-size:13px;color:var(--teal);font-weight:900;min-width:63px;font-variant-numeric:tabular-nums}
+#world-hint{text-align:right}
+.wm-detail{padding-top:13px;margin-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}
+.wm-detail .text-btn{justify-self:start}
+.wm-sizes label{flex:1;min-width:0;font-size:13px;color:var(--muted)}
+.wm-detail select,.wm-dialog input,.wm-detail input{width:100%;margin-top:4px;padding:8px;background:var(--soft);font-size:15px;border:1px solid var(--line);border-radius:11px;appearance:auto}
+.wm-dialog .wm-sizes,.wm-dialog h3,.wm-dialog p,.wm-dialog a{margin-block:12px}
+.wm-dialog .wm-line{font-size:15px;padding:7px 0;border-bottom:1px solid var(--line)}
+.wm-line span{flex:1}.wm-line input{max-width:108px;text-align:right}.wm-line svg{width:35px;height:35px}.wm-line button svg{width:14px;height:14px}
+.wm-dialog .wm-warn,#wm-error{color:var(--teal);background:var(--mint);padding:12px;border-radius:12px}
+#wm-error:empty{display:none}
+#world-summary{margin-top:10px;padding-top:11px;border-top:1px solid var(--line);font-size:13px}
+#world-summary .wm-tools span{background:var(--soft);border-radius:9px;padding:4px 7px}
+#world-summary small{display:block;margin-top:7px}
+.wm-note{margin-top:12px}
+@media(max-width:1020px){
+ .wm-layout{grid-template-columns:205px minmax(0,1fr);gap:10px}
+ .wm-layout .panel{padding:10px}
+ .wm-tools{gap:5px}
+ .wm-piece svg{height:42px;width:42px}
+ .wm-groups .chip{font-size:12px}
+}
+@media(max-width:795px){
+ .wm-layout{grid-template-columns:1fr}
+ .wm-groups{display:flex;gap:4px;margin-bottom:6px;padding-bottom:6px}
+ .wm-groups .chip{flex:1;min-width:0;overflow-wrap:anywhere}
+ .wm-pieces{display:flex;overflow:auto;gap:5px}
+ .wm-piece{flex:none;width:84px;font-size:11.5px;padding:4px;gap:2px}
+ .wm-piece svg{height:33px;width:33px}
+ .wm-detail{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px;padding-top:7px;font-size:13px}
+ .wm-sizes{gap:5px}.wm-detail .wm-sizes label{width:67px;font-size:11px}
+ .wm-detail input,.wm-detail select{max-width:140px;padding:4px;margin:0}
+ .wm-title h1{font-size:25px}.wm-title .secondary,.wm-title .primary{font-size:13px;padding:8px;min-height:36px}
+ .wm-bar{margin-bottom:9px}.wm-title{margin-bottom:10px}.world{margin-top:14px}
+ .wm-window{padding:11px;max-height:58dvh}
+ .wm-bottom{font-size:12px}.wm-key{min-width:30px;height:32px}
+}
+@media(max-width:490px){
+ .wm-title .wm-tools{width:100%}.wm-title button{flex:1;white-space:normal;flex-direction:column;line-height:1.2;overflow-wrap:anywhere}
+ .wm-bar .wm-tools{gap:3px}.wm-bar .wm-key{min-width:26px;font-size:11px;padding:0 4px;height:31px}.wm-bar .wm-key svg{width:16px;height:16px}
+ .wm-bar i{display:none}.wm-layout{grid-template-columns:minmax(0,1fr)}
+ .wm-bottom{display:block}.wm-bottom span:first-child{margin-right:8px}
+}
 
 
 </style>
@@ -871,6 +952,11 @@ const icon = (() => {
     link: "M14 3h7v7m0-7L10 14m0-10H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-5",
     download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
     upload: "M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4",
+    cursor:"M4 3l16 9-7 1-3 7Z",
+    pan:"M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M9 19l3 3 3-3M19 9l3 3-3 3",
+    redo:"M14 4l6 6-6 6M20 10H9q-5 0-5 6v3",
+    rotate:"M21 3v6h-6M21 9a9 9 0 1 0 0 6",
+    eraser:"M3 13l10-10 8 8-10 10H8l-5-5zM8 8l8 8M11 21h10",
     sort: "M4 6h10M4 11h7M4 16h4M17 5v15m-4-4 4 4 4-4"
   };
   return (name, size=20, fill=false) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(fill ? 'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
@@ -2197,6 +2283,676 @@ function makePrices(K,plants,atlas,specimens){
 if(typeof module!=="undefined")module.exports=makePrices;
 
 "use strict";
+// Tile ids and material positions form part of version 1 of the public URL.
+const World=(()=>{
+  const resources=["broken-wood","stone","wheat","iron-ore","quartz","coins"];
+  const types=[
+    ["grass"],["path"],["paving"],["water"],
+    ["house",4,3],["cottage",3,3],["shop",4,3],["museum",5,4],
+    ["apple",2,2],["pine",2,2],["ginkgo",2,2],["patch",3,3],
+    ["bench",2,1,[5,5]],["chair",1,1,[3,2]],["table",2,2,[5]],
+    ["lamp",1,1,[0,0,8,5]],["fence",1,1,[1,0,1]],["workshop",2,1,[5]],
+    ["bridge",1,4,[10,5]],["ramp",1,3,[10,5]],["scarecrow",1,1,[10,0,5]]
+  ].map(([name,w=1,h=1,cost],k)=>({k,name,w,h,cost:cost&&resources.map((_,i)=>cost[i]||0)}));
+  const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+  const dims=(w,h)=>integer(w,8,48)&&integer(h,8,48);
+  const fresh=(w=24,h=18)=>({w,h,name:"",land:Array(w*h).fill(0),items:[],rates:{}});
+  const piece=(k,x=0,y=0)=>({k,x,y,w:types[k].w,h:types[k].h,r:0,c:0});
+  function cells(b,o,fn){
+    for(let y=o.y;y<o.y+o.h;y++)for(let x=o.x;x<o.x+o.w;x++)fn(y*b.w+x);
+  }
+  const hit=(b,x,y)=>b.items.findIndex(o=>x>=o.x&&x<o.x+o.w&&y>=o.y&&y<o.y+o.h);
+  function can(b,o,ignore=-1){
+    if(o.x<0||o.y<0||o.x+o.w>b.w||o.y+o.h>b.h)return false;
+    if(b.items.some((p,i)=>i!==ignore&&o.x<p.x+p.w&&p.x<o.x+o.w&&o.y<p.y+p.h&&p.y<o.y+o.h))return false;
+    let ok=true;
+    if(o.k!==18)cells(b,o,i=>{if(b.land[i]===3)ok=false});
+    return ok;
+  }
+  function resize(b,w,h){
+    if(!dims(w,h)||b.items.some(o=>o.x+o.w>w||o.y+o.h>h)||b.land.some((v,i)=>v&&(i%b.w>=w||Math.floor(i/b.w)>=h)))return false;
+    b.land=Array.from({length:w*h},(_,i)=>i%w<b.w?b.land[Math.floor(i/w)*b.w+i%w]||0:0);
+    b.w=w;b.h=h;return true;
+  }
+  function starter(){
+    const b=fresh();
+    const line=(y,x,n,t)=>b.land.fill(t,y*b.w+x,y*b.w+x+n);
+    for(let y=0;y<18;y++)line(y,[16,16,16,16,16,16,16,16,16,16,16,15,14,14,14,15,15,15][y],2,3);
+    line(11,14,4,3);line(12,13,6,3);line(13,13,6,3);line(14,14,4,3);
+    for(let y=5;y<18;y++)line(y,6,2,1);
+    line(7,1,15,1);line(7,18,5,1);
+    for(let y=5;y<7;y++)line(y,20,1,1);
+    for(let y=6;y<10;y++)line(y,9,5,2);
+    for(let y=4;y<7;y++)line(y,11,1,2);
+    function add(k,x,y,extra={}){
+      const o={...piece(k,x,y),...extra};
+      if(!can(b,o))throw Error("Invalid sample object "+k);
+      b.items.push(o);
+    }
+    add(4,4,2);add(6,10,1);add(5,19,2);add(18,15,7,{w:4,h:1,r:1});
+    add(11,2,10,{c:10});add(11,2,14,{c:0});add(20,5,10);
+    add(14,10,7);add(13,9,7);add(13,12,8,{r:2});add(12,9,12);add(17,19,10);
+    for(const [x,y] of [[1,1],[1,4],[8,3],[21,13],[19,15],[9,15]])add(9,x,y);
+    for(const [x,y] of [[19,5],[21,5],[11,13],[21,9]])add(8,x,y);
+    for(const [x,y] of [[8,10],[11,10],[21,15]])add(10,x,y);
+    for(const [x,y] of [[5,6],[8,6],[14,7],[19,7],[5,14],[13,9]])add(15,x,y);
+    for(let x=1;x<6;x++)add(16,x,9);
+    return b;
+  }
+  function totals(b){
+    const counts=types.map(()=>0),sum=resources.map(()=>0),seeds=Array(17).fill(0);
+    let area=0;
+    for(const k of b.land)counts[k]++;
+    for(const o of b.items){
+      counts[o.k]++;area+=o.w*o.h;
+      if(o.k===11)seeds[o.c]+=o.w*o.h;
+    }
+    const pending=[];
+    counts.forEach((n,k)=>{
+      if(!n)return;
+      const cost=b.rates[k]||types[k].cost;
+      if(cost)cost.forEach((v,i)=>sum[i]+=n*v);
+      else if(k>=4&&k<=7)pending.push(k);
+    });
+    return {counts,sum,seeds,area,pending};
+  }
+  function validate(v){
+    if(!v||!dims(v.w,v.h)||typeof v.name!=="string"||v.name.length>48||/[\x00-\x1f]/.test(v.name))return null;
+    if(!Array.isArray(v.land)||v.land.length!==v.w*v.h||!v.land.every(x=>integer(x,0,3))||
+       !Array.isArray(v.items)||v.items.length>v.land.length||!v.rates||typeof v.rates!=="object")return null;
+    const b={...fresh(v.w,v.h),land:v.land.slice(),name:v.name};
+    for(const o of v.items){
+      if(!o||!integer(o.k,4,types.length-1)||!integer(o.x,0,47)||!integer(o.y,0,47)||
+        !integer(o.w,1,48)||!integer(o.h,1,48)||!integer(o.r,0,3)||!integer(o.c,0,o.k===11?16:0)||!can(b,o))return null;
+      const {k,x,y,w,h,r,c}=o;b.items.push({k,x,y,w,h,r,c});
+    }
+    for(const [key,cost] of Object.entries(v.rates)){
+      if(!integer(+key,1,types.length-1)||String(+key)!==key||!Array.isArray(cost)||
+        cost.length!==resources.length||!cost.every(n=>integer(n,0,999999)))return null;
+      b.rates[key]=cost.slice();
+    }
+    return b;
+  }
+  // Run-length terrain, compact object descriptors and checksum. No inventory.
+  const hash=bytes=>bytes.reduce((h,v)=>Math.imul(h^v,16777619)>>>0,2166136261);
+  function encode(b){
+    const name=new TextEncoder().encode(b.name),a=[b.w,b.h,name.length,...name];
+    for(let i=0;i<b.land.length;){
+      let n=1;while(n<64&&b.land[i+n]===b.land[i])n++;
+      a.push(b.land[i]*64+n-1);i+=n;
+    }
+    a.push(b.items.length>>8,b.items.length&255);
+    for(const o of b.items){
+      const t=types[o.k],custom=t.w!==o.w||t.h!==o.h;
+      a.push(o.k+32*o.r+(custom?128:0),o.x,o.y);
+      if(custom)a.push(o.w,o.h);
+      if(o.k===11)a.push(o.c);
+    }
+    for(const [k,cost] of Object.entries(b.rates)){
+      a.push(+k);
+      for(const v of cost)a.push(v>>16,(v>>8)&255,v&255);
+    }
+    const crc=hash(a);
+    a.push(crc>>>24,crc>>>16&255,crc>>>8&255,crc&255);
+    return "#p=1"+btoa(String.fromCharCode(...a)).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"");
+  }
+  function decode(s){
+    if(!/^#p=1[\w-]{14,24576}$/.test(s))return null;
+    try{
+      const raw=atob(s.slice(4).replaceAll("-","+").replaceAll("_","/"));
+      const a=Uint8Array.from(raw,c=>c.charCodeAt(0)),end=a.length-4;
+      if(hash(a.subarray(0,end))!==new DataView(a.buffer).getUint32(end))return null;
+      let i=0;
+      const get=()=>{if(i>=end)throw Error();return a[i++]};
+      const w=get(),h=get(),len=get();
+      if(!dims(w,h))return null;
+      const b=fresh(w,h);
+      b.name=new TextDecoder("utf-8",{fatal:true}).decode(a.subarray(i,i+len));i+=len;
+      for(let j=0;j<w*h;){
+        const code=get(),n=(code&63)+1;
+        if(j+n>w*h)return null;
+        b.land.fill(code>>6,j,j+n);j+=n;
+      }
+      const count=get()*256+get();
+      if(count>w*h)return null;
+      for(let j=0;j<count;j++){
+        const meta=get(),o=piece(meta&31,get(),get());o.r=meta>>5&3;
+        if(meta&128){o.w=get();o.h=get()}
+        if(o.k===11)o.c=get();
+        b.items.push(o);
+      }
+      while(i<end){const k=get();b.rates[k]=resources.map(()=>get()*65536+get()*256+get())}
+      const safe=validate(b);
+      return safe&&encode(safe)===s?safe:null;
+    }catch{return null}
+  }
+  return {types,resources,fresh,starter,piece,can,hit,resize,totals,validate,encode,decode};
+})();
+if(typeof module!=="undefined")module.exports=World;
+
+"use strict";
+const WorldLang=(()=>{
+  const rows={
+    planet:"Планета|Planet|星球|Planeta|星",
+    title:"Моя планета|My planet|我的星球|Mi planeta|私の星",
+    name:"Название проекта|Project name|项目名称|Nombre del proyecto|プロジェクト名",
+    setup:"Настроить карту|Map settings|地图设置|Configurar mapa|マップ設定",
+    scale:"Условная сетка. Размеры объектов можно изменить перед размещением и после него.|Planning grid. Adjust footprints before or after placing objects.|示意网格。放置前后均可调整占地尺寸。|Cuadrícula orientativa. Ajusta las dimensiones antes o después de colocar objetos.|目安のマスです。配置前後に大きさを変更できます。",
+    width:"Ширина|Width|宽度|Ancho|幅",
+    height:"Высота|Height|高度|Alto|高さ",
+    size:"Размер в клетках|Size in tiles|格子尺寸|Tamaño en casillas|マス数",
+    apply:"Применить|Apply|应用|Aplicar|適用",
+    new:"Чистая карта|Blank map|空白地图|Mapa vacío|白紙マップ",
+    sample:"Пример обустройства|Sample layout|示例布局|Ejemplo|配置例",
+    reset:"Текущий проект будет заменён. Можно отменить последнее действие.|This will replace the current layout. You can undo it.|当前布局将被替换，可以撤销。|Se reemplazará el diseño actual. Puedes deshacerlo.|現在の配置を置き換えます。元に戻せます。",
+    outside:"За границей остались объекты или дорожки. Освободи край карты перед уменьшением.|Clear objects and terrain at the edges before shrinking.|缩小前请清空边缘的物体和地形。|Despeja los bordes antes de reducir el mapa.|縮小前に端の物や地形を消してください。",
+    invalid:"Выбери свободное место внутри карты. На воде можно поставить только мост.|Choose free space inside the map. Only bridges can go over water.|请选择地图内的空地。水上只能搭桥。|Busca un espacio libre dentro del mapa. Solo los puentes pueden ir sobre el agua.|空きマスを選んでください。水上には橋だけ置けます。",
+    map:"Карта планеты|Planet map|星球地图|Mapa del planeta|星の地図",
+    saved:"Сохранено в браузере|Saved in this browser|已保存到浏览器|Guardado en el navegador|ブラウザに保存済み",
+    unsaved:"Не удалось сохранить. Скопируй ссылку.|Save failed. Copy a share link.|无法保存，请复制链接。|Error al guardar. Copia el enlace.|保存できません。リンクをコピーしてください。",
+    choose:"Выбери объект на карте и перетащи его. Или выбери инструмент в каталоге.|Select and drag an object, or pick a tool from the catalog.|选择并拖动物体，或从目录选择工具。|Selecciona y arrastra un objeto o elige una herramienta.|配置物を選んでドラッグするか、道具を選びます。",
+    stamp:"Нажми на свободное место для установки. Можно разместить несколько копий подряд.|Tap a free spot to place. Tap again to add another copy.|点击空地放置，可连续放置。|Pulsa un espacio libre para colocar. Repite para añadir más.|空きマスを押して配置。続けて複数置けます。",
+    stroke:"Рисуй по клеткам мышью или пальцем. Трава возвращает исходный рельеф.|Drag to paint. Grass restores the original terrain.|拖动绘制，草地可恢复地形。|Arrastra para pintar. La hierba restaura el terreno.|なぞって描きます。草地で元の地面に戻せます。",
+    removeTip:"Проведи по объектам для удаления. Повторный проход стирает покрытие.|Drag to remove objects. Another pass clears the ground.|拖动删除物体，再次划过清除地面。|Arrastra para quitar objetos. Otra pasada borra el suelo.|なぞって撤去し、もう一度なぞると地面も消せます。",
+    dragTip:"Перетаскивай карту для перемещения при увеличении.|Drag the map to pan when zoomed in.|放大后拖动地图平移。|Arrastra el mapa ampliado para desplazarte.|拡大時に地図をドラッグして移動。",
+    move:"Выбор и перенос|Select & move|选择和移动|Seleccionar y mover|選択・移動",
+    pan:"Двигать карту|Pan|平移|Desplazar|地図移動",
+    eraser:"Ластик|Eraser|橡皮擦|Borrador|消しゴム",
+    grid:"Сетка|Grid|网格|Cuadrícula|グリッド",
+    rotate:"Повернуть|Rotate|旋转|Girar|回転",
+    copy:"Дублировать|Duplicate|复制|Duplicar|複製",
+    erase:"Удалить|Delete|删除|Eliminar|削除",
+    undo:"Отменить|Undo|撤销|Deshacer|元に戻す",
+    redo:"Вернуть|Redo|重做|Rehacer|やり直す",
+    zoomIn:"Приблизить|Zoom in|放大|Acercar|拡大",
+    zoomOut:"Отдалить|Zoom out|缩小|Alejar|縮小",
+    brush:"Кисть|Brush|画笔|Pincel|ブラシ",
+    terrain:"Рельеф|Terrain|地形|Terreno|地形",
+    buildings:"Постройки|Buildings|建筑|Edificios|建物",
+    nature:"Растения|Plants|植物|Plantas|植物",
+    decor:"Мебель|Furniture|家具|Muebles|家具",
+    grass:"Трава|Grass|草地|Hierba|草地",
+    path:"Тропинка|Dirt path|土路|Sendero|土の道",
+    paving:"Плитка|Paving|石板路|Adoquines|石畳",
+    water:"Вода|Water|水域|Agua|水",
+    house:"Мой дом|My house|我的房子|Mi casa|自宅",
+    cottage:"Дом соседа|Neighbor’s house|邻居家|Casa vecina|ご近所の家",
+    shop:"Магазин|Shop|商店|Tienda|お店",
+    museum:"Биосферикум|Biosphere|博物馆|Museo|博物館",
+    apple:"Яблоня|Apple tree|苹果树|Manzano|リンゴの木",
+    pine:"Ель|Fir tree|冷杉|Abeto|モミの木",
+    ginkgo:"Гинкго|Ginkgo|银杏|Ginkgo|イチョウ",
+    patch:"Огород|Garden plot|菜园|Huerto|畑",
+    bench:"Скамья гинкго|Ginkgo bench|银杏长椅|Banco de ginkgo|イチョウのベンチ",
+    chair:"Деревянный стул|Wooden chair|木椅|Silla de madera|木の椅子",
+    table:"Круглый стол|Round table|圆桌|Mesa redonda|丸テーブル",
+    lamp:"Уличный фонарь|Streetlamp|路灯|Farola|街灯",
+    fence:"Ограда|Fence|围栏|Valla|柵",
+    workshop:"Верстак|DIY bench|工作台|Banco de trabajo|作業台",
+    bridge:"Деревянный мост|Wooden bridge|木桥|Puente de madera|木の橋",
+    ramp:"Пандус|Ramp|斜坡|Rampa|スロープ",
+    scarecrow:"Пугало|Scarecrow|稻草人|Espantapájaros|かかし",
+    bill:"Ресурсы|Resources|资源|Recursos|資材",
+    objects:"Объекты|Objects|物体|Objetos|配置物",
+    trees:"Саженцы|Saplings|树苗|Plantones|苗木",
+    seeds:"Семена|Seeds|种子|Semillas|種",
+    tiles:"Клетки|Tiles|格数|Casillas|マス",
+    need:"Всего нужно|Total needed|总需求|Total necesario|必要数",
+    counts:"Размещено на карте|Placed on map|已放置|En el mapa|配置済み",
+    rates:"Расход|Cost|消耗|Coste|費用",
+    perTile:"На одну клетку|Per tile|每格|Por casilla|1マスあたり",
+    perItem:"На один объект этого типа|Per object of this type|每个同类物体|Por objeto de este tipo|同種1個あたり",
+    unset:"Задай расход для построек|Set costs for buildings|设置建筑消耗|Define los costes de los edificios|建物の費用を設定",
+    costNote:"Расход указан за объект или клетку покрытия. Учитываю по одному саженцу на дерево и семени на клетку огорода. Цены переноса построек задай вручную.|Costs apply per object or terrain tile. Counts one sapling per tree and one seed per garden tile. Set relocation costs manually.|按物体或地形格计算。每棵树需一棵树苗，每格菜园需一粒种子。请手动设置搬迁费用。|Costes por objeto o casilla. Un plantón por árbol y una semilla por casilla. Indica el coste de traslado.|物または地面1マスごとの費用。木1本に苗木1本、畑1マスに種1個。移転費用は手動で設定します。",
+    defaults:"Вернуть исходные значения|Restore defaults|恢复默认值|Restaurar valores|初期値に戻す",
+    changed:"Свой расчёт|Custom cost|自定义|Personalizado|カスタム",
+    preview:"Копия по ссылке. Изменения временные, пока ты не заменишь свой проект.|Shared copy. Changes are temporary until you replace your project.|分享副本。替换自己的项目后才会保存修改。|Copia compartida. Los cambios son temporales hasta que reemplaces tu proyecto.|共有されたコピー。自分の計画と置き換えるまで編集内容は一時的です。",
+    adopt:"Заменить мой проект|Replace my project|替换我的项目|Reemplazar mi proyecto|計画を置き換える",
+    back:"К моему проекту|My project|返回我的项目|Mi proyecto|自分の計画に戻る",
+    shareNote:"В ссылке будут название, карта и нормы расхода. После изменений создай новую ссылку.|Includes the name, map and cost settings. Share a new link after editing.|链接包含名称、地图和消耗设置。编辑后请重新分享。|Incluye nombre, mapa y costes. Genera otro enlace si lo editas.|名前、地図、費用を共有します。編集後は再発行してください。",
+    bad:"Не удалось открыть карту. Проверь ссылку.|Cannot open this map. Check the link.|无法打开地图，请检查链接。|No se puede abrir el mapa. Revisa el enlace.|地図を開けません。リンクを確認してください。"
+  };
+  return id=>rows[id].split("|")[WikiLang.index()];
+})();
+
+"use strict";
+// Original map miniatures, drawn in 100-unit local coordinates.
+const WorldArt=(()=>{
+  const path=(d,c,stroke="none",width=3)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${width}"/>`;
+  const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const oval=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`;
+  const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+  const shadow=oval(52,85,44,10,"#497b4945");
+  function house(k){
+    const [roof,trim,light]=[["#e37653","#9b4c39","#ffb371"],["#558fbc","#3e637f","#9fdce0"],["#368e81","#23575a","#79c5a2"],["#8976b4","#584a85","#c7b1da"]][k-4];
+    const window=x=>box(x,60,15,19,4,"#a36b41")+box(x+2,62,11,14,2,"#8acdda")+box(x+6,62,2,14,1,"#fff4cd")+box(x+2,68,11,2,1,"#fff4cd")+box(x-2,77,19,4,2,"#cc874a");
+    return shadow+box(11,39,78,50,5,"#a07149")+box(14,42,72,42,3,"#ffe7b0")+box(14,45,72,12,1,"#e9b674")+
+      window(19)+window(66)+path("M39 88V68C39 52 61 52 61 68V88Z",trim)+box(43,65,14,22,4,"#c5844f")+dot(54,75,1.8,"#ffe581")+box(36,86,28,5,2,"#e9bd89")+
+      box(70,9,10,22,2,"#ac634c")+box(68,8,14,6,2,"#ffdfb6")+
+      path("M4 51L19 19Q20 16 26 16H74Q80 16 81 19L96 51Q96 56 91 56H9Q4 56 4 51Z",roof,trim,3)+
+      path("M22 20H77M18 29H82M13 40H87","none",light,3)+
+      (k===6?many(9,i=>box(5+i*10,44,10,15,4,i%2?"#fff1c1":"#ed7352"))+box(31,28,38,12,6,"#ffdc84")+path("M39 34H61","none",trim,3):
+       path("M27 48L50 22L73 48Z","#ffedbf",trim,4)+dot(50,40,6,trim)+dot(50,40,3,"#abdddc"))+
+      (k===7?many(4,i=>box([15,31,64,80][i],54,6,31,2,"#fffef1"))+path("M50 4L54 11L62 12L56 18L57 26L50 22L43 26L44 18L38 12L46 11Z","#ffda59"):"")+
+      [15,82].map(x=>oval(x,85,12,6,"#519761")+dot(x-4,83,3,"#ffefa9")+dot(x+4,85,3,"#ff8985")).join("");
+  }
+  function tree(k){
+    const base=oval(52,86,36,9,"#326e4b40")+box(42,57,15,33,5,"#985e3a")+box(45,70,5,17,2,"#d18a53");
+    if(k===9)return base+many(3,i=>{
+      const y=77-i*19,d=36-i*7;
+      return path(`M50 ${y-40} Q${50-d*.7} ${y-12} ${50-d} ${y-6} Q50 ${y+12} ${50+d} ${y-6} Q${50+d*.65} ${y-18} 50 ${y-40}`,["#278267","#42a47c","#75c675"][i],"#347958",3);
+    });
+    const colors=k===8?["#37844b","#60ac45","#97d859","#c8eb77"]:["#cb832c","#eaaa31","#ffce4d","#ffec90"];
+    return base+oval(50,53,41,28,colors[0])+[[29,46,22,1],[70,48,22,1],[49,34,27,1],[28,38,18,2],[68,39,18,2],[49,26,21,2],[46,18,11,3],[25,32,8,3]].map(([x,y,r,c])=>dot(x,y,r,colors[c])).join("")+
+      (k===8?[[27,50],[55,36],[72,56],[47,62]].map(([x,y])=>dot(x,y,7,"#da4d3e")+dot(x-1,y-2,5,"#ff7251")+dot(x-3,y-3,1.8,"white")).join(""):"");
+  }
+  const timber="#955833",board="#eeb274",rail="#ffdc97",ink="#4e5652";
+  function sprite(k){
+    if(k>=4&&k<=7)return house(k);
+    if(k>=8&&k<=10)return tree(k);
+    if(k===11)return box(5,5,90,90,12,"#a26b41")+many(3,i=>box(9,12+i*27,82,21,7,"#d99358")+many(3,j=>dot(22+j*27,21+i*27,8,"#59983f")+dot(18+j*27,17+i*27,5,"#b8dc56")));
+    if(k===12||k===17||k===16){
+      return shadow+box(12,21,10,65,3,timber)+box(78,21,10,65,3,timber)+
+        many(2,i=>box(4,26+i*23,92,18,4,timber)+box(4,23+i*23,92,15,3,k===16?rail:board))+
+        (k===17?box(32,12,30,18,4,ink)+path("M47 22L68 62","none","#8c502c",7):"");
+    }
+    if(k===13)return shadow+box(20,33,12,53,3,timber)+box(68,33,12,53,3,timber)+box(15,9,70,31,8,timber)+box(17,11,66,21,5,rail)+box(12,42,76,30,7,timber)+box(12,37,76,26,7,board);
+    if(k===14)return shadow+box(40,40,20,47,3,timber)+oval(50,46,44,32,timber)+oval(50,39,44,31,board)+oval(50,37,38,25,rail)+dot(50,36,12,"#fff9e0")+dot(50,36,7,"#ee7751");
+    if(k===15)return shadow+box(44,30,12,56,4,ink)+box(33,81,34,10,4,ink)+box(24,22,52,36,8,ink)+box(30,26,40,25,4,"#ffce51")+dot(50,36,10,"#fff7b2")+path("M15 25L50 4L85 25Z",ink);
+    if(k===18||k===19)return box(6,0,88,100,3,timber)+many(10,i=>box(10,2+i*9.7,80,8.5,1,i%2?board:rail))+box(4,1,7,98,1,"#b37140")+box(89,1,7,98,1,"#b37140");
+    if(k===20)return shadow+path("M50 40V86M14 46L86 46","none",timber,9)+path("M24 39H76L83 57L66 54V72H34V54L17 57Z","#d96146")+dot(50,30,18,"#ffe5ab")+box(18,19,64,8,4,"#c0833a")+box(34,5,32,17,5,"#e7b448")+dot(43,33,3,ink)+dot(57,33,3,ink);
+    if(k===3)return box(3,3,94,94,20,"#59bede")+many(3,i=>path(`M16 ${31+20*i} q8 7 17 0 t17 0 t17 0 t17 0`,"none","#c9f9ff",5));
+    if(k===1||k===2)return box(3,3,94,94,20,k===1?"#e1ac68":"#ae9d89")+many(3,i=>box(13,11+27*i,74,22,6,k===1?"#f4ce90":"#e7d8bd"));
+    return box(3,3,94,94,20,"#a0d468")+path("M50 77Q2 43 23 32Q39 32 49 59Q42 10 54 12Q68 17 60 57Q83 25 86 41Q88 53 50 77","#559854");
+  }
+  const thumb=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${sprite(k)}</svg>`;
+  const symbol=(k,w=1,h=1)=>`<svg width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none"><use href="#wo-${k}"/></svg>`;
+  function object(o,border="",opacity=1){
+    const {x,y,w,h,k,r,c}=o,side=r%2;
+    const inner=k===11?box(.02,.02,w-.04,h-.04,.16,"#98603e")+many(h,j=>box(.08,j+.09,w-.16,.82,.16,"#c68952")+many(w,i=>`<use href="#ws-${c}" x="${i}" y="${j}"/>`)):
+      `<g transform="translate(${w/2} ${h/2}) rotate(${90*r}) translate(${-(side?h:w)/2} ${-(side?w:h)/2})">${symbol(k,side?h:w,side?w:h)}</g>`;
+    return `<g transform="translate(${x} ${y})" opacity="${opacity}">${inner}${border?`<rect x=".03" y=".03" width="${w-.06}" height="${h-.06}" rx=".14" fill="${border}" fill-opacity=".12" stroke="${border}" stroke-width=".08"/>`:""}</g>`;
+  }
+  function terrain(b,i){
+    const k=b.land[i],x=i%b.w,y=Math.floor(i/b.w);
+    if(!k)return "";
+    const fill=["","#f1cd8d","#dcccaf","#52bada"][k];
+    const adj=(a,d)=>x+a>=0&&x+a<b.w&&b.land[i+d*b.w+a]===k;
+    const l=adj(-1,0),t=adj(0,-1),r=adj(1,0),d=adj(0,1);
+    const z=k===3?.36:.2;
+    const shape=`M${l||t?0:z} 0H${r||t?1:1-z}Q1 0 1 ${r||t?0:z}V${r||d?1:1-z}Q1 1 ${r||d?1:1-z} 1H${l||d?0:z}Q0 1 0 ${l||d?1:1-z}V${l||t?0:z}Q0 0 ${l||t?0:z} 0Z`;
+    let details=k===2?box(.04,.04,.92,.92,.16,"#f3e5c7"):"";
+    if(k===3)details+=(i%3===0?path("M.2 .6q.08 .07 .16 0t.16 0t.16 0","none","#acf1ef",.05):"")+
+      path((!t?"M.3 .08H.7":"")+(!d?"M.3 .92H.7":"")+(!l?"M.08 .3V.7":"")+(!r?"M.92 .3V.7":""),"none","#8fdfdc",.09);
+    else if(i%3===1)details+=oval(.38,.47,.09,.05,"#b9935f70")+oval(.56,.58,.05,.035,"#c2915f70");
+    return `<g transform="translate(${x} ${y})">${path(shape,fill,fill,.025)}${details}</g>`;
+  }
+  function scene(b,grid,selected,media,stamp){
+    const crops=[...new Set(b.items.filter(o=>o.k===11).map(o=>o.c))];
+    if(stamp?.k===11&&!crops.includes(stamp.c))crops.push(stamp.c);
+    const defs=World.types.slice(4).map(t=>`<g id="wo-${t.k}">${sprite(t.k)}</g>`).join("")+
+      crops.map(c=>`<g id="ws-${c}"><image x=".07" y=".06" width=".86" height=".86" href="${media(plants[c].art[1])}"/></g>`).join("");
+    const flowers=[[1.3,1.2],[4.4,2.7],[2.5,4.6]].map(([x,y],i)=>dot(x,y,.1,i===1?"#ffdfa1":"#fff7ba")+dot(x,y,.04,"#e49939")).join("");
+    return `<defs>${defs}
+      <pattern id="wlawn" width="6" height="5" patternUnits="userSpaceOnUse">${flowers}
+      ${many(17,i=>path(`M${(i*2.71)%5.8} ${.4+(i*1.83)%4.4}l.086 .1 .06 -.15`,"none",i%2?"#8fc767":"#b9df88",.05))}</pattern>
+      <pattern id="wgrid" width="1" height="1" patternUnits="userSpaceOnUse">${path("M0 1V0H1","none","#396f5c45",.035)}</pattern></defs>
+      ${box(0,0,b.w,b.h,0,"#a5d77b")}${box(0,0,b.w,b.h,0,"url(#wlawn)")}
+      ${b.land.map((_,i)=>terrain(b,i)).join("")}
+      ${grid?box(0,0,b.w,b.h,0,"url(#wgrid)"):""}
+      ${b.items.map((o,i)=>object(o,i===selected?"#136557":"")).join("")}<g id="world-cursor"></g>`;
+  }
+  return {scene,object,thumb};
+})();
+
+"use strict";
+function createPlanner({$,btn,esc,media,link,showModal,modalTitle,dlg,toast,write,read,persistent,setFragment,navigate}){
+  const M=World,A=WorldArt,T=WorldLang,W=WikiLang.word;
+  const groups={terrain:[0,1,2,3],buildings:[4,5,6,7,18,19],nature:[8,9,10,11],decor:[12,13,14,15,16,17,20]};
+  let b=read(),past=[],future=[],preview=null,group="buildings",tool="move",chosen=-1,stamp=null,brush=1,grid=true,zoom=1,drag=null,rate=4;
+  const main=()=>$("#world-page");
+  const board=()=>$("#world-map");
+  const name=k=>T(M.types[k].name);
+  const active=()=>chosen>=0?b.items[chosen]:stamp;
+  const label=()=>b.name||T("title");
+  const sample=JSON.stringify(M.starter());
+  const status=()=>b.w+" × "+b.h+" · "+T(preview?"map":!persistent()?"unsaved":snapshot()===sample?"sample":"saved");
+  const count=()=>b.items.length;
+  const material=i=>{
+    const key=M.resources[i];
+    if(key==="wheat")return Locale.t("Пшеница");
+    if(key==="coins")return W("coins");
+    return atlas.find(x=>x.group==="materials"&&x.slug===key).names[WikiLang.index()];
+  };
+  const button=(act,body,cls="",id="",tip="",attr="")=>btn("world-"+act,body,cls,id,tip,attr);
+  const pressed=on=>on?" active":"";
+  const small=(act,ic,tip=act,on=false)=>button(act,icon(ic,18),"wm-key"+pressed(on),"",T(tip));
+  const keyName=k=>name(k)+(b.rates[k]?" · "+T("changed"):"");
+  const resetTool=()=>{tool="move";chosen=-1;stamp=null;drag=null};
+  function persist(){
+    if(!preview){
+      write(b);
+      if($("#world-save"))$("#world-save").textContent=status();
+    }
+  }
+  const snapshot=()=>JSON.stringify(b);
+  function commit(before){
+    if(before===snapshot())return;
+    past.push(before);if(past.length>60)past.shift();
+    future=[];persist();
+  }
+  function history(from,to){
+    if(!from.length)return;
+    to.push(snapshot());b=JSON.parse(from.pop());resetTool();persist();render();
+  }
+  function render(){
+    drag=null;
+    $("#main").innerHTML=`<section class="world" id="world-page">
+      <div class="wm-title"><div><h1 data-original>${esc(label())}</h1><small id="world-save">${status()}</small></div>
+        <div class="wm-tools">${button("new",icon("plus",17)+T("new"),"secondary")}
+          ${button("setup",icon("filter",17)+T("setup"),"secondary")}
+          ${button("bill",icon("basket",17)+T("bill"),"secondary")}
+          ${button("share",icon("link",18)+W("share"),"primary")}</div></div>
+      ${preview?`<div class="share-preview"><p>${T("preview")}</p><div class="share-actions">${button("back",T("back"),"secondary")}${button("adopt",T("adopt"),"primary")}</div></div>`:""}
+      <div class="wm-layout">
+        <aside class="wm-catalog panel"><div id="world-palette"></div><div id="world-details"></div></aside>
+        <section class="wm-work panel">
+          <div class="wm-tools wm-bar" id="world-tools"></div>
+          <div class="wm-window" id="world-window">
+            <svg id="world-map" tabindex="0" role="application" aria-label="${T("map")}" viewBox="0 0 ${b.w} ${b.h}" style="width:${zoom*100}%;aspect-ratio:${b.w}/${b.h}"></svg>
+          </div>
+          <div class="wm-bottom"><span id="world-pos">${b.w} × ${b.h}</span><span id="world-hint" role="status"></span></div>
+          <div id="world-summary"></div>
+        </section>
+      </div>
+      <p class="note wm-note">${T("scale")}</p>
+    </section>`;
+    palette();update();
+    const svg=board();
+    svg.addEventListener("pointerdown",down);
+    svg.addEventListener("pointermove",move);
+    svg.addEventListener("pointerup",end);
+    svg.addEventListener("pointercancel",()=>finish(true));
+    svg.addEventListener("lostpointercapture",()=>finish(true));
+    svg.addEventListener("pointerleave",()=>{if(!drag)cursor()});
+  }
+  function palette(){
+    $("#world-palette").innerHTML=`<div class="wm-groups">${Object.keys(groups).map(k=>button("group",T(k),"chip"+pressed(k===group),k,"","aria-pressed="+(k===group))).join("")}</div>
+      <div class="wm-pieces">${groups[group].map(k=>button("tool",A.thumb(k)+`<span>${name(k)}</span>`,"wm-piece"+pressed(tool===k),k,name(k),"aria-pressed="+(tool===k))).join("")}</div>`;
+  }
+  function toolbar(){
+    $("#world-tools").innerHTML=`<div class="wm-tools">${small("move","cursor","move",tool==="move")}${small("pan","pan","pan",tool==="pan")}${small("eraser","eraser","eraser",tool==="eraser")}<i></i>
+      ${small("undo","back")}${small("redo","redo")}${small("grid","grid","grid",grid)}</div>
+      <div class="wm-tools">${small("zoomOut","minus")}${button("fit",Math.round(zoom*100)+"%","wm-key wm-fit")}${small("zoomIn","plus")}</div>`;
+    for(const [a,off] of [["undo",!past.length],["redo",!future.length],["zoomOut",zoom<=1],["zoomIn",zoom>=4]])$(`[data-action=world-${a}]`).disabled=off;
+    board().style.cursor=tool==="pan"?"grab":tool==="move"?"default":"crosshair";
+  }
+  function sizeFields(o,scope,min){
+    return `<div class="wm-sizes">${["w","h"].map((k,i)=>`<label>${T(i?"height":"width")}<input type="number" min="${min}" max="${i?scope==="map"?48:b.h:scope==="map"?48:b.w}" data-wm="${scope+k}" value="${o[k]}"></label>`).join("")}</div>`;
+  }
+  function details(){
+    const o=active(),k=o?.k??tool;
+    const draw=Number.isInteger(tool)&&tool<4||tool==="eraser";
+    const hint=draw?tool==="eraser"?"removeTip":"stroke":tool==="pan"?"dragTip":stamp?"stamp":"choose";
+    $("#world-hint").textContent=T(hint);
+    $("#world-details").innerHTML=`<div class="wm-detail">
+      <strong>${typeof k==="number"?name(k):T(k)}</strong>
+      ${o?`${sizeFields(o,"item",1)}
+        ${k===11?`<select aria-label="${W("crops")}" data-wm="crop">${plants.map((p,i)=>`<option value="${i}" ${i===o.c?"selected":""}>${esc(Locale.t(p.name))}</option>`).join("")}</select>`:""}
+        <div class="wm-tools">${small("rotate","rotate")}${chosen>=0?small("copy","copy")+small("erase","trash"):""}</div>`:""}
+      ${draw?`<div class="wm-tools">${T("brush")} ${[1,2,3].map(n=>button("brush",n+"×"+n,"wm-key"+pressed(n===brush),n)).join("")}</div>`:""}
+      ${typeof k==="number"&&k>0?button("rate",T("rates")+" "+icon("arrow",14),"text-btn",k):""}
+      </div>`;
+  }
+  function summary(){
+    const t=M.totals(b);
+    $("#world-summary").innerHTML=`<div class="wm-tools"><b>${T("objects")} · ${count()}</b>
+      ${t.sum.map((n,i)=>n?`<span>${material(i)} × ${n}</span>`:"").join("")}
+      ${t.seeds.some(Boolean)?`<span>${T("seeds")} × ${t.seeds.reduce((a,n)=>a+n,0)}</span>`:""}
+      ${button("bill",T("bill")+" "+icon("arrow",15),"text-btn")}</div>
+      ${t.pending.length?`<small>${T("unset")} · ${t.pending.map(name).join(", ")}</small>`:""}`;
+  }
+  function redraw(){
+    board().setAttribute("viewBox",`0 0 ${b.w} ${b.h}`);
+    board().innerHTML=A.scene(b,grid,chosen,media,stamp);
+  }
+  function update(){toolbar();details();redraw();summary()}
+  function useTool(k){
+    resetTool();tool=k;
+    if(typeof k==="number"&&k>=4)stamp=M.piece(k);
+    palette();update();
+  }
+  function edit(props){
+    const o=active();if(!o)return;
+    const next={...o,...props};
+    if(next.w>b.w||next.h>b.h||chosen>=0&&!M.can(b,next,chosen)){toast(T("invalid"));details();return}
+    const before=snapshot();Object.assign(o,next);commit(before);update();
+  }
+  function cursor(o,valid=true){
+    const el=$("#world-cursor");if(!el)return;
+    const color=valid?"#0b746b":"#dc403b";
+    if(o&&(stamp||drag?.kind==="move")){
+      el.innerHTML=A.object(o,color,.68);return;
+    }
+    el.innerHTML=o?`<rect x="${o.x+.03}" y="${o.y+.03}" width="${o.w-.06}" height="${o.h-.06}" rx=".14" fill="${color}" fill-opacity=".26" stroke="${color}" stroke-width=".08"/>`:"";
+  }
+  const point=e=>{
+    const rect=board().getBoundingClientRect();
+    return {x:Math.floor((e.clientX-rect.left)*b.w/rect.width),y:Math.floor((e.clientY-rect.top)*b.h/rect.height)};
+  };
+  const inside=({x,y})=>x>=0&&x<b.w&&y>=0&&y<b.h;
+  function footprint(p){
+    if(drag?.kind==="move")return {...b.items[chosen],x:p.x-drag.dx,y:p.y-drag.dy};
+    if(stamp)return {...stamp,...p};
+    if(tool==="move"){
+      const o=b.items[M.hit(b,p.x,p.y)];
+      return o||null;
+    }
+    return {x:p.x-Math.floor(brush/2),y:p.y-Math.floor(brush/2),w:brush,h:brush};
+  }
+  function hover(p){
+    if(tool==="pan"||!inside(p)){cursor();return}
+    $("#world-pos").textContent=`${p.x+1}, ${p.y+1}`;
+    const o=footprint(p);
+    cursor(o,!o||tool==="move"&&!drag||(!stamp&&tool!=="move")||M.can(b,o,chosen));
+  }
+  function paint(p){
+    const prev=drag.last||p,steps=Math.max(1,Math.abs(p.x-prev.x),Math.abs(p.y-prev.y));
+    for(let s=1;s<=steps;s++){
+      const x=Math.round(prev.x+(p.x-prev.x)*s/steps)-Math.floor(brush/2);
+      const y=Math.round(prev.y+(p.y-prev.y)*s/steps)-Math.floor(brush/2);
+      for(let j=y;j<y+brush;j++)for(let i=x;i<x+brush;i++){
+        if(!inside({x:i,y:j}))continue;
+        const index=j*b.w+i;
+        if(drag.seen.has(index))continue;
+        drag.seen.add(index);
+        const n=M.hit(b,i,j);
+        if(n>=0&&tool==="eraser"){b.items.splice(n,1);continue}
+        if(n>=0&&tool===3&&b.items[n].k!==18){drag.blocked=true;continue}
+        b.land[index]=tool==="eraser"?0:tool;
+      }
+    }
+    drag.last=p;
+    if(!drag.frame)drag.frame=requestAnimationFrame(()=>{if(drag?.kind==="paint"&&board()){drag.frame=0;redraw();hover(drag.last)}});
+  }
+  function down(e){
+    if(e.button!==0||drag)return;
+    const p=point(e);if(!inside(p))return;
+    e.preventDefault();board().focus({preventScroll:true});
+    if(e.isTrusted)board().setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,before:snapshot(),start:p};
+    if(tool==="pan"){
+      const win=$("#world-window");
+      Object.assign(drag,{kind:"pan",x:win.scrollLeft+e.clientX,y:win.scrollTop+e.clientY});
+    }else if(tool==="move"){
+      chosen=M.hit(b,p.x,p.y);const o=active();
+      if(o)Object.assign(drag,{kind:"move",dx:p.x-o.x,dy:p.y-o.y});
+      details();redraw();
+    }else if(stamp)drag.kind="place";
+    else {drag.kind="paint";drag.seen=new Set();paint(p)}
+    hover(p);
+  }
+  function move(e){
+    if(drag&&drag.id!==e.pointerId)return;
+    const p=point(e);
+    if(drag?.kind==="pan")$("#world-window").scrollTo(drag.x-e.clientX,drag.y-e.clientY);
+    else if(drag?.kind==="paint"&&inside(p))paint(p);
+    hover(p);
+  }
+  function end(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const p=point(e);
+    if(drag.kind==="paint"&&inside(p))paint(p);
+    if(["place","move"].includes(drag.kind)){
+      const o=footprint(p);
+      if(!inside(p)||!M.can(b,o,chosen))drag.blocked=true;
+      else if(chosen>=0)b.items[chosen]=o;
+      else b.items.push(o);
+    }
+    finish(false);
+  }
+  function finish(cancel){
+    if(!drag)return;
+    const d=drag;drag=null;cancelAnimationFrame(d.frame);
+    if(cancel)b=JSON.parse(d.before);
+    else commit(d.before);
+    if(!main())return;
+    if(d.blocked)toast(T("invalid"));
+    if(d.kind!=="pan")update();
+  }
+  function setup(){
+    showModal(modalTitle("grid",T("setup"))+`<div class="modal-content wm-dialog">
+      <label>${T("name")}<input id="wm-name" maxlength="48" placeholder="${T("title")}" value="${esc(b.name)}"></label>
+      ${sizeFields(b,"map",8)}<p class="note">8–48 · ${T("scale")}</p>
+      <p id="wm-error" role="alert"></p>
+      <div class="wm-tools">${button("sample",T("sample"),"secondary")}</div></div>
+      <div class="modal-actions">${button("apply",T("apply"),"primary")}</div>`);
+  }
+  function ask(act){
+    showModal(modalTitle("planet",T(act))+`<div class="modal-content"><p>${T("reset")}</p></div><div class="modal-actions">${btn("close","Отмена","text-btn")}${button("confirm",T(act),"primary",act)}</div>`);
+  }
+  function bill(){
+    const t=M.totals(b);
+    const row=(s,n)=>`<div class="wm-line"><span>${esc(s)}</span><b>× ${n}</b></div>`;
+    const heading=(key,content)=>content?`<h3>${T(key)}</h3>${content}`:"";
+    const rows=t.counts.map((n,k)=>!n||!k?"":`<div class="wm-line">${A.thumb(k)}<span>${keyName(k)} × ${n}</span>${button("rate",T("rates")+" "+icon("arrow",14),"text-btn",k)}</div>`).join("");
+    showModal(modalTitle("basket",T("bill"))+`<div class="modal-content wm-dialog">
+      <p>${T("costNote")}</p>
+      ${heading("need",t.sum.map((n,i)=>n?row(material(i),n):"").join(""))}
+      ${heading("trees",[8,9,10].map(k=>t.counts[k]?row(name(k),t.counts[k]):"").join(""))}
+      ${heading("seeds",t.seeds.map((n,i)=>n?row(Locale.t(plants[i].name),n):"").join(""))}
+      ${t.pending.length?`<p class="wm-warn">${T("unset")} · ${t.pending.map(name).join(", ")}</p>`:""}
+      ${heading("counts",rows||row(T("objects"),0))}
+      <div class="wm-line"><span>${T("tiles")}</span><b>${t.area} / ${b.w*b.h}</b></div>
+      ${link("https://petitplanet.wiki/Crafting","Petit Planet Wiki · Crafting")}
+      </div>`);
+  }
+  function rates(k){
+    rate=k;
+    const cost=b.rates[k]||M.types[k].cost||[];
+    showModal(modalTitle("basket",T("rates"))+`<div class="modal-content wm-dialog">
+      <h3>${name(k)}</h3><p>${T(k<4?"perTile":"perItem")}</p>
+      ${M.resources.map((_,i)=>`<label class="wm-line">${material(i)}<input type="number" data-rate="${i}" min="0" max="999999" value="${cost[i]||0}"></label>`).join("")}
+      ${button("defaults",T("defaults"),"text-btn")}</div><div class="modal-actions">${button("bill",T("bill"),"secondary")}${button("cost",T("apply"),"primary")}</div>`);
+  }
+  function share(){
+    const url="https://coloboks.github.io/petit/"+M.encode(b);
+    showModal(modalTitle("link",W("share"))+`<div class="modal-content share-content"><p>${T("shareNote")}</p>
+      <input id="world-url" aria-label="${W("share")}" value="${url}" readonly>
+      ${button("clipboard",icon("copy",17)+W("copy"),"primary")}<div id="wm-status" role="status"></div></div>`);
+    $("#world-url").onclick=e=>e.target.select();
+  }
+  async function copyLink(){
+    const field=$("#world-url"),status=$("#wm-status");
+    try{await navigator.clipboard.writeText(field.value);status.textContent=W("copied")}
+    catch{field.focus();field.select();status.textContent=W("manual")}
+  }
+  function leave(adopt){
+    if(!preview)return;
+    const old=snapshot();past=preview.past;future=preview.future;preview=null;
+    b=read();const before=snapshot();
+    if(adopt){b=JSON.parse(old);commit(before)}
+    resetTool();zoom=1;setFragment("#planet");navigate("planet");
+  }
+  function open(hash){
+    const result=M.decode(hash);
+    if(!result){toast(T("bad"));return false}
+    preview??={past,future};past=[];future=[];b=result;resetTool();zoom=1;navigate("planet");return true;
+  }
+  function reset(){
+    b=read();past=[];future=[];preview=null;resetTool();zoom=1;
+  }
+  function magnify(n){
+    const win=$("#world-window"),x=(win.scrollLeft+win.clientWidth/2)/zoom,y=(win.scrollTop+win.clientHeight/2)/zoom;
+    zoom=Math.max(1,Math.min(4,n));board().style.width=zoom*100+"%";
+    win.scrollTo(x*zoom-win.clientWidth/2,y*zoom-win.clientHeight/2);toolbar();
+  }
+  function command(action,id){
+    const before=snapshot();
+    switch(action){
+      case "group":group=id;palette();return;
+      case "tool":useTool(+id);return;
+      case "brush":brush=+id;details();return;
+      case "pan":case "eraser":case "move":useTool(action);return;
+      case "grid":grid=!grid;update();return;
+      case "zoomIn":case "zoomOut":case "fit":magnify(action==="fit"?1:zoom+(action==="zoomIn"?0.5:-0.5));return;
+      case "rotate":{const o=active();if(o)edit({w:o.h,h:o.w,r:(o.r+1)%4});return}
+      case "copy":{const o=active();if(o){useTool(o.k);stamp={...o};details();redraw()}return}
+      case "erase":if(chosen>=0){b.items.splice(chosen,1);resetTool();commit(before);update()}return;
+      case "undo":history(past,future);return;
+      case "redo":history(future,past);return;
+      case "setup":setup();return;
+      case "apply":{
+        const w=$("[data-wm=mapw]"),h=$("[data-wm=maph]");
+        if(!w.reportValidity()||!h.reportValidity())return;
+        if(!M.resize(b,+w.value,+h.value)){$("#wm-error").textContent=T("outside");return}
+        b.name=$("#wm-name").value.trim();dlg.close();commit(before);resetTool();render();return;
+      }
+      case "new":case "sample":case "adopt":ask(action);return;
+      case "confirm":
+        dlg.close();if(id==="adopt"){leave(true);return}
+        b=id==="sample"?M.starter():M.fresh(b.w,b.h);commit(before);resetTool();zoom=1;render();return;
+      case "bill":bill();return;
+      case "rate":rates(+id);return;
+      case "defaults":case "cost":{
+        const inputs=[...dlg.querySelectorAll("[data-rate]")];
+        if(action==="defaults")delete b.rates[rate];
+        else{
+          if(inputs.some(el=>!el.reportValidity()))return;
+          b.rates[rate]=inputs.map(el=>+el.value||0);
+        }
+        commit(before);toolbar();summary();bill();return;
+      }
+      case "share":share();return;
+      case "clipboard":copyLink();return;
+      case "back":leave(false);return;
+    }
+  }
+  document.addEventListener("click",e=>{
+    const {action,id}=e.target.closest("button")?.dataset||{};
+    if(main()&&action?.startsWith("world-"))command(action.slice(6),id);
+  });
+  document.addEventListener("change",e=>{
+    const k=e.target.dataset.wm;if(!main()||!k||k.startsWith("map"))return;
+    const v=+e.target.value;
+    if(!Number.isInteger(v)||v<1&&k!=="crop"){details();return}
+    edit({[k==="crop"?"c":k.slice(-1)]:v});
+  });
+  document.addEventListener("keydown",e=>{
+    if(!main()||dlg.open||drag||e.target.matches("input,select,textarea"))return;
+    if((e.ctrlKey||e.metaKey)&&e.code==="KeyZ"){e.preventDefault();command(e.shiftKey?"redo":"undo");return}
+    if(e.key==="Escape")useTool("move");
+    if(e.target!==board()||chosen<0)return;
+    if(e.key==="Delete")command("erase");
+    if(e.code==="KeyR")command("rotate");
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(delta){e.preventDefault();edit({x:active().x+delta[0],y:active().y+delta[1]})}
+  });
+  return {render,reset,open,previewing:()=>!!preview};
+}
+
+"use strict";
 (() => {
 const K = Kitchen, {recipes, pics} = catalog;
 const prices=makePrices(K,plants,atlas,specimens);
@@ -2210,12 +2966,16 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false,planet:World.starter()});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
   if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
+  if(data.planet!=null){
+    const map=World.validate(data.planet);
+    if(map)valid.planet=map;
+  }
   valid.materials=Nursery.normalize(data.materials);
   valid.limited=data.limited===true;
   for (const name of K.products) for (let q=-1; q<3; q++) {
@@ -2257,10 +3017,17 @@ const save = () => {
 };
 const saveGarden=()=>{if(!shared)save()};
 window.addEventListener("storage",e=>{
-  if(!shared||e.key!==storageKey||!e.newValue)return;
+  if(e.key!==storageKey||!e.newValue)return;
   try{
     const stored=normalize(JSON.parse(e.newValue));
-    if(JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
+    if(JSON.stringify(stored.planet)!==JSON.stringify(state.planet)){
+      state.planet=stored.planet;
+      if(!planner.previewing()){
+        planner.reset();
+        if(page==="planet")planner.render();
+      }
+    }
+    if(shared&&JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
       shared.original=stored.garden;shared.historyGrid=[];shared.draft=null;
     }
   }catch{}
@@ -2300,12 +3067,12 @@ function saleDetails(r,a,n){
     <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
     <small>${W(p.recipe?"missingValue":"pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
 }
-const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
+const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["planet","planet",""],["fav","heart","Избранное"],["wiki","book","Wiki Petit"]];
 const selected = b => b ? " active":"";
 function renderHeader() {
   document.documentElement.classList.toggle("dark",state.dark);
   $("#header").innerHTML = btn("home",'<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTczZDJlIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzMiAzMikiPgogPGNpcmNsZSBjeD0iMzEiIGN5PSIzNyIgcj0iMjAiIGZpbGw9IiNmZmI0NDgiLz4KIDxwYXRoIGQ9Ik0xMiA0MmEyMCAyMCAwIDAgMCAzOC0xYy0xMiA1LTI3IDYtMzggMVoiIGZpbGw9IiNmNDhjNDEiIHN0cm9rZT0ibm9uZSIvPgogPHBhdGggZD0iTTEyIDMzQy4yIDM1LS43IDQwIDYgNDNjOSA0LjcgNDIgNSA1MS0xIDYtNCAyLTctNi05djVjOCAyLTUgMy44LTE5IDQtMTcgMC0zMC0yLTIwLTRaIiBmaWxsPSIjZmZlYzk2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogPHBhdGggZD0iTTE4IDI3bC0xLTZjLTEzLTItNi0xOSA0LTEzIDMtMTAgMTgtOSAxOSAxIDExLTUgMTcgMTAgNSAxM2wtMSA1Yy0xMC0yLTE3LTItMjYgMFoiIGZpbGw9IiNmZmZkZjMiLz4KIDxwYXRoIGQ9Ik0yNCAyNGwtMS01bTE0IDUgMS01IiBzdHJva2Utd2lkdGg9IjIuMyIvPgogPHBhdGggZD0iTTIzIDMydjJtMTYtMnYyIiBzdHJva2Utd2lkdGg9IjMuNyIvPgogPHBhdGggZD0iTTI4IDM0cTMgNCA2IDAiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiA8cGF0aCBkPSJNMTcgMzZoM20yMiAwaDMiIHN0cm9rZT0iI2Y0NzU1MCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KIDwvZz4KIDxwYXRoIGQ9Ik01NSA1cTAgNyA2LjUgOFE1NSAxNCA1NSAyMXEtMS03LTctOCA2LTEgNy04WiIgc3Ryb2tlPSIjZWQ5NjM2IiBmaWxsPSIjZmZkNjYzIiBzdHJva2Utd2lkdGg9IjEuNyIvPgo8L3N2Zz4K" width="50" height="50" alt=""> <span>Petit <b>Kitchen</b></span>',"brand")+
-    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
+    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title||WorldLang("planet")}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
     <div class="right">${Locale.picker()}${round("theme",state.dark?"sun":"moon",state.dark?"Светлая тема":"Тёмная тема")}${round("help","help","Справка и сохранения")}</div>`;
   $("#footer").innerHTML = `<span>Petit Kitchen · Неофициальный помощник Petit Planet</span><div>${link("https://gameta.gg/petit-planet/ru/recipes/","Рецепты на Gameta")}${btn("help","О проекте","text-btn")}</div>`;
   if(location.protocol==="https:")$("#footer").insertAdjacentHTML("afterbegin",'<a href="./Petit-Kitchen.html" download="Petit-Kitchen.html">Скачать офлайн-версию</a>');
@@ -2426,12 +3193,13 @@ function render() {
   renderHeader();
   if(page==="garden"){renderGarden();return;}
   if(page==="wiki"){wiki.render();return;}
+  if(page==="planet"){planner.render();return;}
   $("#main").innerHTML = page==="plan" ? planPage() : catalogPage();
   if (page!=="plan") renderCards();
 }
 function navigate(id,ready=false) {
   dlg.close();
-  if(!shared&&(id==="wiki"||location.hash==="#wiki"))setFragment(id==="wiki"?"#wiki":"");
+  if(!shared&&!planner.previewing())setFragment(id==="wiki"||id==="planet"?"#"+id:"");
   page=id;
   f=blankFilters();
   f.ready=ready;
@@ -2639,7 +3407,7 @@ document.addEventListener("click", e=>{
   }
   switch(action) {
     case "home": case "book": navigate("book"); break;
-    case "plan": case "fav": case "garden": case "wiki": navigate(action); break;
+    case "plan": case "fav": case "garden": case "wiki": case "planet": navigate(action); break;
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -2698,7 +3466,7 @@ document.addEventListener("click", e=>{
     case "export":download();break;
     case "import":$("#restore").click();break;
     case "restore":
-      if(imported){shared=null;setFragment("");state=imported;imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
+      if(imported){shared=null;setFragment("");state=imported;planner.reset();imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
       break;
   }
   if(!["add","put","consume","copy","undo","restore","zero-stock","zero-plan"].includes(action)) $("#toast").classList.remove("show");
@@ -3234,6 +4002,8 @@ function setFragment(hash){
 }
 function openRoute(){
   const hash=location.hash;
+  if(hash==="#planet"){navigate("planet");return;}
+  if(hash.startsWith("#p=")){if(!planner.open(hash))setFragment("");return;}
   if(hash==="#wiki"){navigate("wiki");return;}
   if(!hash.startsWith("#g="))return;
   const g=GardenLink.decode(hash);
@@ -3282,6 +4052,9 @@ document.addEventListener("click",async e=>{
     field.focus();field.select();status.textContent=W("manual");
   }
 });
+const planner=createPlanner({$,btn,esc,media,link,showModal,modalTitle,dlg,toast,setFragment,navigate,
+  read:()=>JSON.parse(JSON.stringify(state.planet)),persistent:()=>persistent,
+  write:map=>{state.planet=JSON.parse(JSON.stringify(map));save()}});
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
   dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),

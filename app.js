@@ -12,12 +12,16 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false,planet:World.starter()});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
   if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
+  if(data.planet!=null){
+    const map=World.validate(data.planet);
+    if(map)valid.planet=map;
+  }
   valid.materials=Nursery.normalize(data.materials);
   valid.limited=data.limited===true;
   for (const name of K.products) for (let q=-1; q<3; q++) {
@@ -59,10 +63,17 @@ const save = () => {
 };
 const saveGarden=()=>{if(!shared)save()};
 window.addEventListener("storage",e=>{
-  if(!shared||e.key!==storageKey||!e.newValue)return;
+  if(e.key!==storageKey||!e.newValue)return;
   try{
     const stored=normalize(JSON.parse(e.newValue));
-    if(JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
+    if(JSON.stringify(stored.planet)!==JSON.stringify(state.planet)){
+      state.planet=stored.planet;
+      if(!planner.previewing()){
+        planner.reset();
+        if(page==="planet")planner.render();
+      }
+    }
+    if(shared&&JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
       shared.original=stored.garden;shared.historyGrid=[];shared.draft=null;
     }
   }catch{}
@@ -102,12 +113,12 @@ function saleDetails(r,a,n){
     <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
     <small>${W(p.recipe?"missingValue":"pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
 }
-const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
+const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["planet","planet",""],["fav","heart","Избранное"],["wiki","book","Wiki Petit"]];
 const selected = b => b ? " active":"";
 function renderHeader() {
   document.documentElement.classList.toggle("dark",state.dark);
   $("#header").innerHTML = btn("home",'<img src="assets/chef.svg" width="50" height="50" alt=""> <span>Petit <b>Kitchen</b></span>',"brand")+
-    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
+    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title||WorldLang("planet")}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
     <div class="right">${Locale.picker()}${round("theme",state.dark?"sun":"moon",state.dark?"Светлая тема":"Тёмная тема")}${round("help","help","Справка и сохранения")}</div>`;
   $("#footer").innerHTML = `<span>Petit Kitchen · Неофициальный помощник Petit Planet</span><div>${link("https://gameta.gg/petit-planet/ru/recipes/","Рецепты на Gameta")}${btn("help","О проекте","text-btn")}</div>`;
   if(location.protocol==="https:")$("#footer").insertAdjacentHTML("afterbegin",'<a href="./Petit-Kitchen.html" download="Petit-Kitchen.html">Скачать офлайн-версию</a>');
@@ -228,12 +239,13 @@ function render() {
   renderHeader();
   if(page==="garden"){renderGarden();return;}
   if(page==="wiki"){wiki.render();return;}
+  if(page==="planet"){planner.render();return;}
   $("#main").innerHTML = page==="plan" ? planPage() : catalogPage();
   if (page!=="plan") renderCards();
 }
 function navigate(id,ready=false) {
   dlg.close();
-  if(!shared&&(id==="wiki"||location.hash==="#wiki"))setFragment(id==="wiki"?"#wiki":"");
+  if(!shared&&!planner.previewing())setFragment(id==="wiki"||id==="planet"?"#"+id:"");
   page=id;
   f=blankFilters();
   f.ready=ready;
@@ -441,7 +453,7 @@ document.addEventListener("click", e=>{
   }
   switch(action) {
     case "home": case "book": navigate("book"); break;
-    case "plan": case "fav": case "garden": case "wiki": navigate(action); break;
+    case "plan": case "fav": case "garden": case "wiki": case "planet": navigate(action); break;
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -500,7 +512,7 @@ document.addEventListener("click", e=>{
     case "export":download();break;
     case "import":$("#restore").click();break;
     case "restore":
-      if(imported){shared=null;setFragment("");state=imported;imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
+      if(imported){shared=null;setFragment("");state=imported;planner.reset();imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
       break;
   }
   if(!["add","put","consume","copy","undo","restore","zero-stock","zero-plan"].includes(action)) $("#toast").classList.remove("show");
@@ -1036,6 +1048,8 @@ function setFragment(hash){
 }
 function openRoute(){
   const hash=location.hash;
+  if(hash==="#planet"){navigate("planet");return;}
+  if(hash.startsWith("#p=")){if(!planner.open(hash))setFragment("");return;}
   if(hash==="#wiki"){navigate("wiki");return;}
   if(!hash.startsWith("#g="))return;
   const g=GardenLink.decode(hash);
@@ -1084,6 +1098,9 @@ document.addEventListener("click",async e=>{
     field.focus();field.select();status.textContent=W("manual");
   }
 });
+const planner=createPlanner({$,btn,esc,media,link,showModal,modalTitle,dlg,toast,setFragment,navigate,
+  read:()=>JSON.parse(JSON.stringify(state.planet)),persistent:()=>persistent,
+  write:map=>{state.planet=JSON.parse(JSON.stringify(map));save()}});
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
   dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
