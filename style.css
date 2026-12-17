@@ -36,7 +36,7 @@ nav{gap:7px;margin-right:5%}
 .tab:not(.active):hover,.round:hover,.filters:hover,.select:hover,.view:hover,.chip:hover{background:var(--soft);color:var(--ink)}
 .right{gap:10px}
 #language{appearance:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px;font-size:14px;font-weight:800;max-width:118px}
-@media(max-width:1180px){
+@media(max-width:1290px){
  header .top{height:auto;flex-wrap:wrap;row-gap:6px;padding:8px 0}
  header .top nav{order:3;flex:0 0 100%;justify-content:space-between}
  header .top .tab{flex:1}
@@ -506,5 +506,76 @@ summary{cursor:pointer;font-weight:850;padding:6px 0}
  .plot .note{font-size:13px}.ground{padding:7px}.cell.active{box-shadow:0 0 0 2px var(--green)}
  .dimensions label{font-size:12px;gap:5px}.cell b{padding:0 3px}
  .scan-body .more{align-items:flex-start}.scan-dialog .secondary{padding:7px 10px}
+}
+
+header .top .tab{padding-inline:9px;white-space:nowrap;gap:6px}
+.garden-header,.share-actions,.share-preview,.wiki-head,.wiki-bar,.wiki-links>div,.wiki-items,.wiki-pair,.wiki-portrait{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-preview,.wiki-head{border-radius:24px;padding:22px;background:var(--mint);justify-content:space-between}
+.share-preview{margin:18px 0}
+.share-preview p{flex:1 1 330px}
+.share-content input{width:100%;padding:12px 14px;margin:16px 0;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:15px}
+#share-status{font-weight:850;color:var(--teal);margin-top:12px}
+.wiki{padding-block:26px}
+.wiki-head{padding:25px 32px;gap:18px}
+.wiki-head .kicker{color:var(--teal);display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1.6px}
+.wiki-head h1{margin:5px 0;font-size:clamp(34px,4vw,47px)}
+.wiki-head .search{display:flex;align-items:center;flex:1 1 345px;max-width:510px}
+.wiki-head p{font-size:15px}
+#wiki-body,.wiki-links{margin-top:24px}
+.wiki .section-title span,.wiki-bar b{color:var(--muted);font-size:14px}
+.wiki-categories,.wiki-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-top:16px}
+.wiki-category,.wiki-card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:21px;padding:18px 12px;overflow-wrap:anywhere}
+.wiki-category{flex-direction:column;justify-content:flex-start;gap:6px;position:relative;font-size:17px}
+.wiki-category span,.wiki-icon{display:grid;place-items:center;width:88px;height:88px;background:var(--soft);border-radius:50%;flex:none;color:var(--teal)}
+.wiki-category:nth-child(3n+1) span,.wiki-icon{background:var(--mint)}
+html:not(.dark) .wiki-category:nth-child(3n+2) span{background:var(--hero)}
+.wiki-category img{width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 5px 3px #44241415);transition:transform .18s}
+.wiki-category small{position:absolute;top:10px;right:11px;background:var(--soft);padding:2px 8px;border-radius:9px;color:var(--muted);font-size:13px}
+.wiki-category:hover,.wiki-card:hover{border-color:var(--teal);box-shadow:0 3px 12px #10684512}
+.wiki-category:hover img{transform:rotate(-6deg) scale(1.09)}
+.wiki-links{padding:20px 24px}
+.wiki-links>div{margin-top:12px;gap:6px 20px}
+.wiki-bar{margin-bottom:12px}
+.wiki-bar select{border-radius:13px;border:1px solid var(--line);background:var(--card);padding:9px;appearance:auto;font-size:15px;max-width:100%}
+.wiki-bar b{margin-left:auto}
+.wiki-cards{grid-template-columns:repeat(auto-fill,minmax(min(258px,100%),1fr));gap:12px}
+.wiki-card{align-items:flex-start;justify-content:flex-start;text-align:left;gap:13px;padding:16px}
+.wiki-icon,.wiki-icon img{width:60px;height:60px;object-fit:contain}
+.wiki-label{display:grid;gap:4px;line-height:1.3}
+.wiki-label span,.wiki-label small,.wiki-detail small{color:var(--muted);font-size:13px;font-weight:700}
+.wiki-label small,.wiki-detail small{color:var(--teal);font-weight:850}
+.wiki-price{display:flex;align-items:center;gap:4px;font-size:14px}
+.wiki-price svg{color:#e99813}
+.wiki .wiki-more{display:flex;margin:20px auto}
+.wiki-empty{text-align:center;padding:32px}.wiki-empty p{margin-bottom:12px}
+.wiki-portrait{background:var(--mint);border-radius:18px;padding:15px;margin-bottom:12px;flex-wrap:nowrap;overflow-wrap:anywhere}
+.wiki-portrait img{width:78px;height:78px;object-fit:contain}
+.wiki-portrait h2{font-size:23px}
+.wiki-stat{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.wiki-stat b{text-align:right}
+.wiki-stat span{font-size:14px;color:var(--muted)}
+.wiki-detail h3,.wiki-detail p,.wiki-source{margin-top:17px}
+.wiki-items{gap:7px;margin-top:12px}
+.wiki-item{background:var(--soft);border-radius:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:14px;overflow-wrap:anywhere;text-align:left}
+button.wiki-item:hover{background:var(--mint);color:var(--teal)}
+.wiki-item img{width:37px;height:37px;object-fit:contain}
+.wiki-pair{width:100%;flex-wrap:nowrap;justify-content:center;gap:5px;color:var(--teal)}
+.wiki-pair .wiki-item{flex:1;flex-direction:column;text-align:center;padding:8px 4px;align-self:stretch}
+@media(max-width:980px){
+ .wiki-categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+ header .top .tab{padding-inline:3px;white-space:normal;line-height:1.15}
+}
+@media(max-width:760px){
+ header .top nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ header .top .tab{flex-direction:row;font-size:12px;padding:8px 2px;gap:4px;height:100%}
+ header .top .tab svg{width:16px;height:16px}
+ .wiki-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .wiki-category{font-size:15px;padding-inline:5px}.wiki-category span{width:73px;height:73px}.wiki-category img{width:64px;height:64px}
+ .wiki-head,.share-preview,.wiki-links{padding:17px}
+ .wiki-head .search{max-width:none;padding-inline:10px}
+ .wiki-head .search input{font-size:14px}
+ .wiki{padding:15px 0}.wiki-bar{gap:6px}.wiki-bar b{margin:0}
+ .garden-header .share-actions,.share-preview .share-actions{gap:6px;width:100%}
+ .garden-header .share-actions button,.share-preview .share-actions button{flex:auto;font-size:13px;padding:10px;white-space:normal}
 }
 

@@ -30,7 +30,9 @@ function normalize(data) {
   valid.list = data.list === true;
   return valid;
 }
-let state = initial(), persistent = true;
+let state = initial(), persistent = true, shared=null;
+const W=WikiLang.word;
+const personal=()=>shared?{...state,garden:shared.original}:state;
 try {
   const saved = localStorage.getItem(storageKey);
   if (saved) state = normalize(JSON.parse(saved));
@@ -49,9 +51,19 @@ const btn = (act, body, cls="",id="",label="",extra="") => `<button type="button
 const round = (act,ic,label,id="",cls="") => btn(act,icon(ic),"round "+cls,id,label);
 const link = (url, name) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}${icon("link",14)}</a>`;
 const save = () => {
-  try { localStorage.setItem(storageKey,JSON.stringify(state)); persistent = true; }
+  try { localStorage.setItem(storageKey,JSON.stringify(personal())); persistent = true; }
   catch { persistent = false; }
 };
+const saveGarden=()=>{if(!shared)save()};
+window.addEventListener("storage",e=>{
+  if(!shared||e.key!==storageKey||!e.newValue)return;
+  try{
+    const stored=normalize(JSON.parse(e.newValue));
+    if(JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
+      shared.original=stored.garden;shared.historyGrid=[];shared.draft=null;
+    }
+  }catch{}
+});
 function toast(message, action="", label="") {
   clearTimeout(timer);
   const el = $("#toast");
@@ -74,7 +86,7 @@ function calculate() {
 const readyCount = () => [...results.values()].filter(x=>x.ready).length;
 const planned = () => Object.entries(state.plan).map(([id,n])=>[byId.get(id),n]);
 const menu = () => K.allocate(K.needs(planned()),supply);
-const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"]];
+const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
 const selected = b => b ? " active":"";
 function renderHeader() {
   document.documentElement.classList.toggle("dark",state.dark);
@@ -195,11 +207,13 @@ function renderCards() {
 function render() {
   renderHeader();
   if(page==="garden"){renderGarden();return;}
+  if(page==="wiki"){wiki.render();return;}
   $("#main").innerHTML = page==="plan" ? planPage() : catalogPage();
   if (page!=="plan") renderCards();
 }
 function navigate(id,ready=false) {
   dlg.close();
+  if(!shared&&(id==="wiki"||location.hash==="#wiki"))setFragment(id==="wiki"?"#wiki":"");
   page=id;
   f=blankFilters();
   f.ready=ready;
@@ -348,7 +362,7 @@ function help() {
 let imported;
 function download() {
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(personal(),null,2)],{type:"application/json"}));
   a.download="Petit-Kitchen.json";
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -403,7 +417,7 @@ document.addEventListener("click", e=>{
   }
   switch(action) {
     case "home": case "book": navigate("book"); break;
-    case "plan": case "fav": case "garden": navigate(action); break;
+    case "plan": case "fav": case "garden": case "wiki": navigate(action); break;
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -462,7 +476,7 @@ document.addEventListener("click", e=>{
     case "export":download();break;
     case "import":$("#restore").click();break;
     case "restore":
-      if(imported){state=imported;imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
+      if(imported){shared=null;setFragment("");state=imported;imported=null;historyGrid=[];draft=null;previousStock=null;save();calculate();navigate("book");toast("Данные загружены");}
       break;
   }
   if(!["add","put","consume","copy","undo","restore","zero-stock","zero-plan"].includes(action)) $("#toast").classList.remove("show");
@@ -773,7 +787,7 @@ function autoGrow(){
   }
   checkpoint();
   state.garden=garden;brush=goal.kind;paint=0;focusCell=report.pick;
-  save();renderGarden();
+  saveGarden();renderGarden();
   if(window.innerWidth<=795)$("#goal-result").scrollIntoView({block:"start"});
 }
 function drawGoal(){
@@ -826,7 +840,8 @@ function renderGarden(){
   if(!G.visible(g,focusCell%12,Math.floor(focusCell/12)))focusCell=0;
   const dim=(k,title)=>`<label>${title}<select data-garden="${k}">${Array.from({length:11},(_,i)=>`<option ${g[k]===i+2?"selected":""}>${i+2}</option>`).join("")}</select></label>`;
   $("#main").innerHTML=`<section class="garden">
-  <div class="section-title"><h1>Мой огород</h1>${btn("guide",icon("book")+"Как скрещивать","secondary")}</div>
+  <div class="section-title garden-header"><h1>${shared?W("received"):"Мой огород"}</h1><div class="share-actions">${btn("guide",icon("book")+"Как скрещивать","secondary")}${btn("share-garden",icon("link")+W("share"),"primary")}</div></div>
+  ${shared?`<section class="share-preview"><p>${W("preview")}</p><div class="share-actions">${btn("my-garden",W("back"),"secondary")}${btn("replace-garden",W("replace"),"primary")}</div></section>`:""}
   ${goalControls(g)}
   <div id="goal-error" class="goal-warning" role="alert" hidden></div>
   <div class="garden-layout">
@@ -897,7 +912,7 @@ function drawForecast(){
 function paintCell(i){
   focusCell=i;
   if(paint)state.garden.cells[i]=paint<0?0:brush*5+paint;
-  drawCells();save();
+  drawCells();if(paint)saveGarden();
 }
 function pattern(which){
   const g=state.garden;
@@ -908,7 +923,7 @@ function pattern(which){
     const other=brush===0?1:0;
     g.cells[G.id(x+k,y+j)]=which===2?brush*5+(j?1:k?2:3):(which===1&&k!==1?other:brush)*5+1;
   }
-  focusCell=G.id(x+1,y+1);paint=0;save();renderGarden();
+  focusCell=G.id(x+1,y+1);paint=0;saveGarden();renderGarden();
 }
 function guide(){
   const p=plants[brush];
@@ -940,7 +955,7 @@ document.addEventListener("change",e=>{
   if(!k)return;
   checkpoint();
   state.garden[k]=e.target.type==="checkbox"?e.target.checked:+e.target.value;
-  save();renderGarden();
+  saveGarden();renderGarden();
 });
 document.addEventListener("pointerdown",e=>{
   const cell=e.target.closest(".cell");
@@ -974,11 +989,70 @@ document.addEventListener("click",e=>{
     case "cell":if(!e.detail){if(paint)checkpoint();paintCell(id)}return;
     case "pattern":pattern(id);return;
     case "place":checkpoint();state.garden.cells[focusCell]=brush*5+1;break;
-    case "rollback":if(historyGrid.length){state.garden=JSON.parse(historyGrid.pop());if(state.garden.goal)draft={...state.garden.goal};paint=0}break;
+    case "rollback":if(historyGrid.length){state.garden=JSON.parse(historyGrid.pop());draft=state.garden.goal?{...state.garden.goal}:null;paint=0}break;
     case "empty-plot":checkpoint();state.garden.cells.fill(0);delete state.garden.goal;delete state.garden.fixed;paint=0;break;
     default:return;
   }
-  save();renderGarden();
+  saveGarden();renderGarden();
 });
+function setFragment(hash){
+  if(location.hash!==hash)try{history.replaceState(null,"",location.href.split("#")[0]+hash)}catch{}
+}
+function openRoute(){
+  const hash=location.hash;
+  if(hash==="#wiki"){navigate("wiki");return;}
+  if(!hash.startsWith("#g="))return;
+  const g=GardenLink.decode(hash);
+  if(!g){setFragment("");toast(W("bad"));return;}
+  shared??={original:state.garden,historyGrid,focusCell,brush,paint,draft};
+  historyGrid=[];state.garden=g;draft=g.goal?{...g.goal}:null;paint=0;
+  focusCell=G.indices(g).find(i=>g.cells[i]%5===1)??0;
+  brush=g.goal?.kind??G.crop(g.cells[focusCell]);
+  navigate("garden");
+}
+function finishPreview(adopt){
+  if(!shared)return;
+  const old=shared;
+  shared=null;historyGrid=old.historyGrid;
+  if(adopt){
+    historyGrid.push(JSON.stringify(old.original));
+    save();
+  }else{
+    state.garden=old.original;
+    ({focusCell,brush,paint,draft}=old);
+  }
+  setFragment("");navigate("garden");
+  if(adopt)toast(persistent?W("saved"):"Хранилище недоступно. Скачайте данные перед выходом.");
+}
+function shareGarden(){
+  const url="https://coloboks.github.io/petit/"+GardenLink.encode({...state.garden,goal:draft||state.garden.goal});
+  showModal(modalTitle("link",W("shareTitle"))+`<div class="modal-content share-content"><p>${W("shareNote")}</p>
+    <input id="garden-url" aria-label="${W("shareTitle")}" readonly value="${esc(url)}">
+    <div class="share-actions">${btn("copy-garden",icon("copy",17)+W("copy"),"primary")}${navigator.share?btn("send-garden",W("share"),"secondary"):""}</div>
+    <div role="status" id="share-status"></div></div>`);
+  $("#garden-url").onclick=e=>e.target.select();
+}
+document.addEventListener("click",async e=>{
+  const act=e.target.closest("button")?.dataset.action;
+  if(act==="share-garden")shareGarden();
+  if(act==="my-garden")finishPreview(false);
+  if(act==="replace-garden")confirmAction(W("replace"),W("confirm"),W("replace"),"adopt-garden");
+  if(act==="adopt-garden")finishPreview(true);
+  if(act!=="copy-garden"&&act!=="send-garden")return;
+  const field=$("#garden-url"),status=$("#share-status");
+  try{
+    if(act==="send-garden")await navigator.share({title:"Petit Kitchen",url:field.value});
+    else{await navigator.clipboard.writeText(field.value);status.textContent=W("copied");}
+  }catch(err){
+    if(err.name==="AbortError")return;
+    field.focus();field.select();status.textContent=W("manual");
+  }
+});
+const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
+  grow(kind,form){
+    draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
+  }});
 calculate();render();
+window.addEventListener("hashchange",openRoute);
+openRoute();
 })();
