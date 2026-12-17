@@ -1,5 +1,5 @@
 "use strict";
-function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow,caught,mark}){
+function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow,caught,mark,dishPrice}){
   const root="https://gameta.gg/petit-planet/ru/";
   const links={map:"starsea-map",market:"greenmarket",codes:"codes",events:"events",breeding:"flowers/breeding",furniture:"furniture",clothes:"clothes",guides:"guides"};
   const groups=["crops","recipes","flowers","neighbors","luca-arbor","fish","bugs","shore-creatures","trees","materials"];
@@ -72,7 +72,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   function card(x){
     const hint=x.cost!=null?level(x):W(x.group);
     const body=btn(x.r?"detail":"wiki-entry",`<span class="wiki-icon">${illustration(x)}</span><span class="wiki-label"><small>${hint}${x.no?" · №"+x.no:""}</small>
-      <strong>${esc(title(x))}</strong>${x.seasons?`<span class="site-name">${esc(place(x).slice(0,2).join(" · "))}</span><span>${when(x)}</span><span>${seasons(x)} · ${esc(place(x)[2])}</span>`:`<span>${esc(info(x))}</span>`}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
+      <strong>${esc(title(x))}</strong>${x.seasons?`<span class="site-name">${esc(place(x).slice(0,2).join(" · "))}</span><span>${when(x)}</span><span>${seasons(x)} · ${esc(place(x)[2])}</span>`:`<span>${esc(info(x))}</span>`}${x.r?dishPrice(x.r):""}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
     return x.seasons?`<article class="catch-card${has(x)?" recorded":""}">${body}${catchButton(x)}</article>`:body;
   }
   function results(){
@@ -169,7 +169,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
     results();
     if(action==="wiki-group"||action==="wiki-reset")$(".wiki-head").scrollIntoView({block:"nearest"});
   });
-  return {render,rows,sections,title,info,seasons,has,creatures,keywords,values,
+  return {render,refresh:results,rows,sections,title,info,seasons,has,creatures,keywords,values,
     resource:k=>link(root+links[k]+"/",esc(W(k))+" · Gameta"),
     filter(options){f={...empty(),...options}}};
 }

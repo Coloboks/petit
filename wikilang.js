@@ -87,7 +87,17 @@ const WikiLang=(()=>{
     server:"День 06:00–18:00 · Ночь 18:00–06:00 по времени сервера.|Day 06:00–18:00 · Night 18:00–06:00, server time.|服务器时间白天 06:00–18:00，夜晚 18:00–06:00。|Día 06:00–18:00 · Noche 18:00–06:00, hora del servidor.|サーバー時間で昼 06:00–18:00・夜 18:00–06:00。",
     choose:"Выбери сезон и время в игре, чтобы сузить список.|Choose your in-game season and time to narrow the list.|选择游戏中的季节和时间来筛选。|Elige la estación y hora del juego para filtrar.|ゲーム内の季節と時間を選んで絞り込めます。",
     clearFilter:"Снять фильтры|Clear filters|清除筛选|Quitar filtros|条件をクリア",
-    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除"
+    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除",
+    coins:"монет|Dough|金币|monedas|コイン",
+    saleEstimate:"Оценка цены продажи|Estimated sale price|预估售价|Precio de venta estimado|推定売値",
+    menuSale:"Продажа всего меню|Estimated menu sale|菜单总售价|Venta estimada del menú|メニューの推定売値",
+    bonus:"Бонус мастерства|Proficiency bonus|熟练度加成|Bonificación de dominio|熟練度ボーナス",
+    dishStars:"Звёзды блюда|Dish stars|菜品星级|Estrellas del plato|料理の星",
+    pricing:"Сумма цен выбранных продуктов с учётом звёзд готового блюда и бонуса мастерства. Настройки сохраняются для этого рецепта.|Based on selected ingredient values, dish stars and proficiency. Settings are saved per recipe.|按所选食材的售价、菜品星级和熟练度估算。每道菜的设置会单独保存。|Según el valor de los ingredientes, las estrellas y el dominio. Los ajustes se guardan por receta.|食材の売値、料理の星と熟練度から推定。設定はレシピごとに保存されます。",
+    spread:"Диапазон зависит от конкретного вида продукта в группе.|The range depends on the exact ingredient within a group.|价格范围取决于类别中的具体食材。|El rango depende del ingrediente concreto de cada grupo.|同じ分類でも食材の種類により売値が変わります。",
+    sortSale:"Сначала дороже продать|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
+    perPortion:"За порцию|Per serving|每份|Por porción|1食分",
+    totalSale:"За все порции|All servings|全部份数|Todas las porciones|全食分"
   };
   const index=()=>["ru","en","zh-Hans","es","ja"].indexOf(Locale.lang);
   const word=id=>rows[id].split("|")[index()];

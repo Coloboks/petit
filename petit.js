@@ -1,6 +1,6 @@
 "use strict";
 // Local, intent-based help. No account, inference service or message storage.
-function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu}){
+function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText}){
   const words={
     local:"Поиск по сайту · работает офлайн|Local search · works offline|本地搜索 · 离线可用|Búsqueda local · sin conexión|サイト内検索・オフライン対応",
     hello:"Привет! Найду нужную карточку, подберу блюдо из твоих запасов или подскажу, кого ещё поймать.|Hi! I can find a guide, suggest dishes from your pantry or help you complete your collection.|你好！我可以查资料、用你的库存推荐菜谱或寻找还没捕获的生物。|¡Hola! Puedo buscar fichas, sugerir platos con tus ingredientes y ayudarte a completar tu colección.|こんにちは！図鑑の検索や手持ちの食材で作れる料理、まだ捕まえていない生き物を案内するよ。",
@@ -60,7 +60,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   const row=(x,note="")=>btn(x.r?"detail":"wiki-entry",(x.art?img(x.art):icon("heart"))+
     `<span><b>${esc(wiki.title(x))}</b><small>${esc(note||wiki.info(x))}</small></span>`+icon("arrow",14),"pet-result",x.r?.id??x.id);
   const needs=a=>a.rows.filter(i=>i.missing).map(i=>L(K.title(i.name))+(i.q?" · "+L(K.quality[i.q]):"")+" × "+i.missing).join(", ");
-  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready"):T("short")+" · "+needs(a)};
+  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready")+" · "+saleText(sale(x.r)):T("short")+" · "+needs(a)};
   const animal=x=>[wiki.has(x)?W("caught"):"",...FieldGuide.place(x),FieldGuide.when(x),wiki.seasons(x)].filter(Boolean).join(" · ");
   const habitatPatterns=[/весн|весен|spring|primavera|春/,/летом|летн|лето|summer|verano|夏/,/осен|autumn|fall|otoño|秋/,/зим|winter|invierno|冬/];
   const typePatterns={fish:/рыб|fish|peces|pez|钓鱼|鱼类|魚/,bugs:/насеком|жук|бабоч|bugs?|insects?|insectos?|昆虫|虫/, "shore-creatures":/побереж|прибреж|берег|shore|coast|costa|海岸|海辺/};
@@ -88,6 +88,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
     const products=K.products.filter(p=>score(q,tokens(q),L(p))>=5);
     if(products.length)rows=rows.filter(x=>products.some(p=>x.r.ingredients.some(i=>i.name!==K.any&&K.matches(i.name,p))));
     const possible=rows.filter(x=>allocation(x.r).ready);
+    if(/дорог|выгод|прода|expensive|sell|valuable|caro|vender|高价|出售|高く|売れ/.test(q))possible.sort((a,b)=>sale(b.r).min-sale(a.r).min);
     if(!stock().length&&!products.length)return T("empty")+go("stock","stock")+go("scan","scan");
     const best=possible.length?possible:rows.sort((a,b)=>allocation(a.r).missing-allocation(b.r).missing);
     if(!best.length)return T("none")+go("stock","stock");
@@ -146,7 +147,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
     if(/план готов|для плана|по плану|meal plan|cooking plan|plan de cocina|烹饪计划|調理プラン/.test(q)){
       const a=menu();return (a.ready?T("allSet"):a.total?T("short")+" · "+esc(needs(a)):T("noPlan"))+go("plan","meal");
     }
-    if(/что .*готов|приготовить из|блюда из|рецепт.*из |what can i (cook|make)|cook with|puedo cocinar|能做|作れる/.test(q))return food(q);
+    if(/что .*готов|приготовить из|блюда из|рецепт.*из |дорог.*блюд|выгод.*(готов|продать)|what can i (cook|make)|cook with|most expensive dish|puedo cocinar|能做|作れる/.test(q))return food(q);
     const group=Object.keys(typePatterns).find(k=>typePatterns[k].test(q));
     const missing=/не пойм|еще пойм|остал.*(лов|пойм|собр|коллек)|не хватает.*коллек|кого.*не хватает|нет в коллек|не собр|uncaught|left to catch|por capturar|falta captur|未捕|没捕/.test(q)||group&&/не хватает|остал|missing/.test(q);
     const timely=/ноч|днем|день|night|day|noche|día|夜|白天|昼/.test(q)||habitatPatterns.some(r=>r.test(q));

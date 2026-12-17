@@ -667,6 +667,23 @@ footer.wrap{padding-bottom:105px}
 }
 @media(max-height:500px){.pet-suggestions{display:none}.pet-head .petit-pet{width:34px;height:34px}.pet-head,#pet-form{padding:5px 10px}.pet-head small{display:none}}
 @media(prefers-reduced-motion:reduce){.petit-pet *{animation:none!important}}
+.recipe-bottom,.sale-line,.sale-picks{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.recipe-bottom{margin-top:11px}
+.recipe-bottom .status,.rows .recipe-bottom{margin:0}
+.sale-tag,.wiki-label .sale-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;line-height:1.35;background:#fff2cf;color:#835008;border-radius:12px;padding:4px 8px;max-width:100%;width:fit-content}
+.sale-tag i{display:inline-block;width:14px;height:14px;border:2px solid #df8d13;background:linear-gradient(130deg,#ffe785,#ffad20);box-shadow:inset 0 0 0 2px #ffe08b,0 1px #b17213;border-radius:50%;flex:none}
+.dark .sale-tag,.dark .wiki-label .sale-tag{background:#574528;color:#ffe1a0}
+.sale-box{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
+.sale-line strong{font-weight:900}.sale-line .sale-tag{font-size:16px;padding:6px 10px}
+.sale-box small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+.sale-picks{margin:12px 0;gap:10px}
+.sale-picks label{font-size:13px;flex:1 1 124px;font-weight:800}
+.sale-picks select{display:block;margin-top:3px;appearance:auto;width:100%;padding:7px 10px;font-weight:850;font-size:15px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+@media(max-width:550px){
+ .sale-tag,.wiki-label .sale-tag{font-size:12px;padding-inline:6px}
+ .sale-box{padding:10px}.sale-picks{align-items:flex-end}
+ .sale-picks label{flex-basis:100px}
+}
 
 
 </style>
@@ -1619,7 +1636,17 @@ const WikiLang=(()=>{
     server:"День 06:00–18:00 · Ночь 18:00–06:00 по времени сервера.|Day 06:00–18:00 · Night 18:00–06:00, server time.|服务器时间白天 06:00–18:00，夜晚 18:00–06:00。|Día 06:00–18:00 · Noche 18:00–06:00, hora del servidor.|サーバー時間で昼 06:00–18:00・夜 18:00–06:00。",
     choose:"Выбери сезон и время в игре, чтобы сузить список.|Choose your in-game season and time to narrow the list.|选择游戏中的季节和时间来筛选。|Elige la estación y hora del juego para filtrar.|ゲーム内の季節と時間を選んで絞り込めます。",
     clearFilter:"Снять фильтры|Clear filters|清除筛选|Quitar filtros|条件をクリア",
-    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除"
+    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除",
+    coins:"монет|Dough|金币|monedas|コイン",
+    saleEstimate:"Оценка цены продажи|Estimated sale price|预估售价|Precio de venta estimado|推定売値",
+    menuSale:"Продажа всего меню|Estimated menu sale|菜单总售价|Venta estimada del menú|メニューの推定売値",
+    bonus:"Бонус мастерства|Proficiency bonus|熟练度加成|Bonificación de dominio|熟練度ボーナス",
+    dishStars:"Звёзды блюда|Dish stars|菜品星级|Estrellas del plato|料理の星",
+    pricing:"Сумма цен выбранных продуктов с учётом звёзд готового блюда и бонуса мастерства. Настройки сохраняются для этого рецепта.|Based on selected ingredient values, dish stars and proficiency. Settings are saved per recipe.|按所选食材的售价、菜品星级和熟练度估算。每道菜的设置会单独保存。|Según el valor de los ingredientes, las estrellas y el dominio. Los ajustes se guardan por receta.|食材の売値、料理の星と熟練度から推定。設定はレシピごとに保存されます。",
+    spread:"Диапазон зависит от конкретного вида продукта в группе.|The range depends on the exact ingredient within a group.|价格范围取决于类别中的具体食材。|El rango depende del ingrediente concreto de cada grupo.|同じ分類でも食材の種類により売値が変わります。",
+    sortSale:"Сначала дороже продать|Highest sale price first|售价从高到低|Mayor precio de venta|売値の高い順",
+    perPortion:"За порцию|Per serving|每份|Por porción|1食分",
+    totalSale:"За все порции|All servings|全部份数|Todas las porciones|全食分"
   };
   const index=()=>["ru","en","zh-Hans","es","ja"].indexOf(Locale.lang);
   const word=id=>rows[id].split("|")[index()];
@@ -1665,7 +1692,7 @@ const FieldGuide=(()=>{
 })();
 
 "use strict";
-function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow,caught,mark}){
+function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow,caught,mark,dishPrice}){
   const root="https://gameta.gg/petit-planet/ru/";
   const links={map:"starsea-map",market:"greenmarket",codes:"codes",events:"events",breeding:"flowers/breeding",furniture:"furniture",clothes:"clothes",guides:"guides"};
   const groups=["crops","recipes","flowers","neighbors","luca-arbor","fish","bugs","shore-creatures","trees","materials"];
@@ -1738,7 +1765,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   function card(x){
     const hint=x.cost!=null?level(x):W(x.group);
     const body=btn(x.r?"detail":"wiki-entry",`<span class="wiki-icon">${illustration(x)}</span><span class="wiki-label"><small>${hint}${x.no?" · №"+x.no:""}</small>
-      <strong>${esc(title(x))}</strong>${x.seasons?`<span class="site-name">${esc(place(x).slice(0,2).join(" · "))}</span><span>${when(x)}</span><span>${seasons(x)} · ${esc(place(x)[2])}</span>`:`<span>${esc(info(x))}</span>`}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
+      <strong>${esc(title(x))}</strong>${x.seasons?`<span class="site-name">${esc(place(x).slice(0,2).join(" · "))}</span><span>${when(x)}</span><span>${seasons(x)} · ${esc(place(x)[2])}</span>`:`<span>${esc(info(x))}</span>`}${x.r?dishPrice(x.r):""}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
     return x.seasons?`<article class="catch-card${has(x)?" recorded":""}">${body}${catchButton(x)}</article>`:body;
   }
   function results(){
@@ -1835,14 +1862,14 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
     results();
     if(action==="wiki-group"||action==="wiki-reset")$(".wiki-head").scrollIntoView({block:"nearest"});
   });
-  return {render,rows,sections,title,info,seasons,has,creatures,keywords,values,
+  return {render,refresh:results,rows,sections,title,info,seasons,has,creatures,keywords,values,
     resource:k=>link(root+links[k]+"/",esc(W(k))+" · Gameta"),
     filter(options){f={...empty(),...options}}};
 }
 
 "use strict";
 // Local, intent-based help. No account, inference service or message storage.
-function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu}){
+function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText}){
   const words={
     local:"Поиск по сайту · работает офлайн|Local search · works offline|本地搜索 · 离线可用|Búsqueda local · sin conexión|サイト内検索・オフライン対応",
     hello:"Привет! Найду нужную карточку, подберу блюдо из твоих запасов или подскажу, кого ещё поймать.|Hi! I can find a guide, suggest dishes from your pantry or help you complete your collection.|你好！我可以查资料、用你的库存推荐菜谱或寻找还没捕获的生物。|¡Hola! Puedo buscar fichas, sugerir platos con tus ingredientes y ayudarte a completar tu colección.|こんにちは！図鑑の検索や手持ちの食材で作れる料理、まだ捕まえていない生き物を案内するよ。",
@@ -1902,7 +1929,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   const row=(x,note="")=>btn(x.r?"detail":"wiki-entry",(x.art?img(x.art):icon("heart"))+
     `<span><b>${esc(wiki.title(x))}</b><small>${esc(note||wiki.info(x))}</small></span>`+icon("arrow",14),"pet-result",x.r?.id??x.id);
   const needs=a=>a.rows.filter(i=>i.missing).map(i=>L(K.title(i.name))+(i.q?" · "+L(K.quality[i.q]):"")+" × "+i.missing).join(", ");
-  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready"):T("short")+" · "+needs(a)};
+  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready")+" · "+saleText(sale(x.r)):T("short")+" · "+needs(a)};
   const animal=x=>[wiki.has(x)?W("caught"):"",...FieldGuide.place(x),FieldGuide.when(x),wiki.seasons(x)].filter(Boolean).join(" · ");
   const habitatPatterns=[/весн|весен|spring|primavera|春/,/летом|летн|лето|summer|verano|夏/,/осен|autumn|fall|otoño|秋/,/зим|winter|invierno|冬/];
   const typePatterns={fish:/рыб|fish|peces|pez|钓鱼|鱼类|魚/,bugs:/насеком|жук|бабоч|bugs?|insects?|insectos?|昆虫|虫/, "shore-creatures":/побереж|прибреж|берег|shore|coast|costa|海岸|海辺/};
@@ -1930,6 +1957,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
     const products=K.products.filter(p=>score(q,tokens(q),L(p))>=5);
     if(products.length)rows=rows.filter(x=>products.some(p=>x.r.ingredients.some(i=>i.name!==K.any&&K.matches(i.name,p))));
     const possible=rows.filter(x=>allocation(x.r).ready);
+    if(/дорог|выгод|прода|expensive|sell|valuable|caro|vender|高价|出售|高く|売れ/.test(q))possible.sort((a,b)=>sale(b.r).min-sale(a.r).min);
     if(!stock().length&&!products.length)return T("empty")+go("stock","stock")+go("scan","scan");
     const best=possible.length?possible:rows.sort((a,b)=>allocation(a.r).missing-allocation(b.r).missing);
     if(!best.length)return T("none")+go("stock","stock");
@@ -1988,7 +2016,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
     if(/план готов|для плана|по плану|meal plan|cooking plan|plan de cocina|烹饪计划|調理プラン/.test(q)){
       const a=menu();return (a.ready?T("allSet"):a.total?T("short")+" · "+esc(needs(a)):T("noPlan"))+go("plan","meal");
     }
-    if(/что .*готов|приготовить из|блюда из|рецепт.*из |what can i (cook|make)|cook with|puedo cocinar|能做|作れる/.test(q))return food(q);
+    if(/что .*готов|приготовить из|блюда из|рецепт.*из |дорог.*блюд|выгод.*(готов|продать)|what can i (cook|make)|cook with|most expensive dish|puedo cocinar|能做|作れる/.test(q))return food(q);
     const group=Object.keys(typePatterns).find(k=>typePatterns[k].test(q));
     const missing=/не пойм|еще пойм|остал.*(лов|пойм|собр|коллек)|не хватает.*коллек|кого.*не хватает|нет в коллек|не собр|uncaught|left to catch|por capturar|falta captur|未捕|没捕/.test(q)||group&&/не хватает|остал|missing/.test(q);
     const timely=/ноч|днем|день|night|day|noche|día|夜|白天|昼/.test(q)||habitatPatterns.some(r=>r.test(q));
@@ -2078,8 +2106,78 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
 }
 
 "use strict";
+// Estimate the sale value of the ingredients actually allocated by Kitchen.
+// The static recipe table's 10/20/50 values are not in-game offers.
+function makePrices(K,plants,atlas,specimens){
+  const crops=new Set(plants.map(p=>p.name));
+  const small=new Set(["Пшеница","Острый перчик","Рис","Чеснок","Питахайя"]);
+  const basic=new Set(["Гриб","Побег бамбука","Яблоко","Слива","Манго","Авокадо","Плод кактуса","Мясо","Яйцо","Молоко"]);
+  const ranges=new Map();
+  const span=xs=>[Math.min(...xs),Math.max(...xs)];
+  for(const x of atlas){
+    if(!["fish","shore-creatures","flowers"].includes(x.group))continue;
+    const group=specimens[x.art]?.[1];
+    for(const k of new Set([group, x.group==="fish"?"Рыба":x.group==="flowers"?"Цветок":"Морепродукты"])){
+      if(k)ranges.set(k,span([...(ranges.get(k)||[]),x.price]));
+    }
+  }
+  function unit(name,q){
+    if(crops.has(name)){
+      const v=(small.has(name)?[6,12,25,150]:[12,24,50,300])[q+1];
+      return [v,v];
+    }
+    if(basic.has(name))return [2,2];
+    if(ranges.has(name))return ranges.get(name);
+    if(K.groups[name])return span(K.groups[name].flatMap(n=>unit(n,q)));
+    throw Error("Missing price for "+name);
+  }
+  const mastery=[0,10,15,20],stars=[100,110,130];
+  const settings=v=>({bonus:mastery.includes(v?.bonus)?v.bonus:0,stars:[1,2,3].includes(v?.stars)?v.stars:1});
+  function quote(items,choice){
+    const {bonus,stars:rank}=settings(choice);
+    const raw=[0,0];
+    for(const {name,q,n} of items){
+      const pair=unit(name,q);
+      for(let j=0;j<2;j++)raw[j]+=pair[j]*n;
+    }
+    const [min,max]=raw.map(n=>Math.round(n*stars[rank-1]*(100+bonus)/10000));
+    return {min,max,bonus,stars:rank};
+  }
+  function sale(a,choice){
+    return a?.ready?quote(a.rows.flatMap(x=>x.used),choice):null;
+  }
+  // Split each shared ingredient pool once in menu order, using the same
+  // allocation that will be deducted when cooking is confirmed.
+  function menu(a,entries,choices){
+    if(!a.ready)return null;
+    const pools=new Map(a.rows.map(x=>[K.key(x.name,x.q),x.used.map(i=>({...i}))]));
+    let min=0,max=0;
+    for(const [r,count] of entries){
+      const items=[];
+      for(const slot of r.ingredients){
+        let left=count*slot.n;
+        for(const i of pools.get(K.key(slot.name,slot.q))){
+          const n=Math.min(i.n,left);
+          if(n)items.push({...i,n});
+          i.n-=n;left-=n;
+          if(!left)break;
+        }
+        if(left)return null;
+      }
+      const value=quote(items,choices[r.id]);
+      min+=value.min;max+=value.max;
+    }
+    return {min,max};
+  }
+  const format=p=>p.min===p.max?String(p.min):p.min+"–"+p.max;
+  return {settings,unit,sale,menu,mastery,format};
+}
+if(typeof module!=="undefined")module.exports=makePrices;
+
+"use strict";
 (() => {
 const K = Kitchen, {recipes, pics} = catalog;
+const prices=makePrices(K,plants,atlas,specimens);
 const $ = s => document.querySelector(s);
 const dlg = $("#modal");
 const byId = new Map(recipes.map(r => [r.id, r]));
@@ -2090,7 +2188,7 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
@@ -2104,6 +2202,7 @@ function normalize(data) {
   }
   for (const r of recipes) {
     if (K.isPlannable(r) && clamp(data.plan[r.id],99)) valid.plan[r.id] = clamp(data.plan[r.id],99);
+    if(data.pricing?.[r.id])valid.pricing[r.id]=prices.settings(data.pricing[r.id]);
     for(const k of ["fav","cooked"]) if (Array.isArray(data[k]) && data[k].includes(r.id)) valid[k].push(r.id);
   }
   valid.dark = data.dark === true;
@@ -2166,6 +2265,19 @@ function calculate() {
 const readyCount = () => [...results.values()].filter(x=>x.ready).length;
 const planned = () => Object.entries(state.plan).map(([id,n])=>[byId.get(id),n]);
 const menu = () => K.allocate(K.needs(planned()),supply);
+const sale=r=>prices.sale(results.get(r.id),state.pricing[r.id]);
+const saleText=p=>"≈ "+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
+const saleTag=p=>p?`<span class="sale-tag" title="${W("saleEstimate")} · ${W("perPortion")} · ${p.stars}★ +${p.bonus}%"><i aria-hidden="true"></i>${saleText(p)}</span>`:"";
+function saleDetails(r,a,n){
+  const p=prices.sale(a,state.pricing[r.id])||sale(r);
+  if(!p)return "";
+  const pick=(k,label,options,unit)=>`<label>${W(label)}<select data-pricing="${k}">${options.map(v=>`<option value="${v}" ${p[k]===v?"selected":""}>${k==="bonus"?"+":""}${v}${unit}</option>`).join("")}</select></label>`;
+  return `<section class="sale-box">
+    <div class="sale-line"><div><strong>${W("saleEstimate")}</strong><small>${W(a.ready&&n>1?"totalSale":"perPortion")}</small></div>
+      <b class="sale-tag" aria-live="polite"><i aria-hidden="true"></i>${saleText(p)}</b></div>
+    <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
+    <small>${W("pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
+}
 const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
 const selected = b => b ? " active":"";
 function renderHeader() {
@@ -2192,10 +2304,12 @@ const options = {
   kind: unique("kind"), tool:unique("tool"), base:[...unique("base"),"Без эффекта"],
   type:unique("type"), rank:["1","2","3"], level:unique("level").sort((a,b)=>a-b).map(String),
   progress:["Не готовил","Уже готовил","Не хватает 1 продукта"],
-  sort:["По названию","Больше силы","Меньше не хватает","Меньше ингредиентов","По уровню готовки"]
+  sort:["По названию","Больше силы","Меньше не хватает","Меньше ингредиентов","По уровню готовки","sale"]
 };
+const filterTitle=v=>v==="sale"?W("sortSale"):v;
 function select(k, label, ic, value=f[k]) {
-  const option = (v,text) => `<option value="${esc(v)}" ${v===value?"selected":""}>${esc(text)}</option>`;
+  value=filterTitle(value);
+  const option = (v,text) => `<option value="${esc(v)}" ${filterTitle(v)===value?"selected":""}>${esc(filterTitle(text))}</option>`;
   return `<label class="select${value?' picked':''}" title="${esc(value||label)}">${icon(ic,19)}<span>${esc(value || label)}</span>${icon("down",16)}
     <select aria-label="${label}" data-filter="${k}">${option("",label)}${options[k].map(o=>option(o,o)).join("")}</select></label>`;
 }
@@ -2246,7 +2360,8 @@ function visible() {
     (a,b)=>Locale.t(a.name).localeCompare(Locale.t(b.name),Locale.lang), (a,b)=>b.energy-a.energy,
     (a,b)=>(results.get(a.id).total?results.get(a.id).missing:Infinity)-(results.get(b.id).total?results.get(b.id).missing:Infinity),
     (a,b)=>(results.get(a.id).total||Infinity)-(results.get(b.id).total||Infinity),
-    (a,b)=>(a.level||99)-(b.level||99)
+    (a,b)=>(a.level||99)-(b.level||99),
+    (a,b)=>(sale(b)?.min||0)-(sale(a)?.min||0)
   ][options.sort.indexOf(f.sort)];
   return sortBy ? list.sort(sortBy) : list;
 }
@@ -2267,7 +2382,7 @@ function card(r,i) {
       <div class="meta">${icon(toolIcon(r.tool),16)}${r.tool||r.type}${r.energy?`<span class="divider"></span><span class="energy">${icon("bolt",15,true)}+${r.energy}</span>`:""}${state.cooked.includes(r.id)?'<span class="done" title="Уже готовил">'+icon("check",16)+'</span>':""}</div>
       <div class="card-foot"><div class="ingredients">${r.ingredients.map(x=>`<span class="token q${x.q}" title="${K.title(x.name)} ×${x.n}${x.q?", "+K.quality[x.q]:""}">${mini(x.name)}${x.n>1?"<b>×"+x.n+"</b>":""}</span>`).join("")}</div>
       ${available?btn("add",inPlan?icon("check",16)+inPlan:icon("plus"),"quick"+selected(inPlan),r.id,(inPlan?"В плане, открыть план":"Добавить в план")+" · "+r.name):""}</div>
-      ${status?`<span class="status${a.ready?" good":""}">${status}</span>`:""}
+      ${status?`<div class="recipe-bottom"><span class="status${a.ready?" good":""}">${status}</span>${saleTag(sale(r))}</div>`:""}
     </div></article>`;
 }
 function empty(ic,title,text,action,label) {
@@ -2276,7 +2391,7 @@ function empty(ic,title,text,action,label) {
 function renderCards() {
   const rows = visible();
   $("#count").textContent = rows.length;
-  const chips = extraKeys.filter(k=>f[k]).map(k=>btn("remove-filter",(k==="level"?"До ур. ":k==="rank"?"Ранг ":"")+f[k]+icon("x",14),"chip",k)).join("");
+  const chips = extraKeys.filter(k=>f[k]).map(k=>btn("remove-filter",(k==="level"?"До ур. ":k==="rank"?"Ранг ":"")+filterTitle(f[k])+icon("x",14),"chip",k)).join("");
   $("#chips").innerHTML = chips + (Object.values(f).some(Boolean)?btn("reset","Сбросить всё","text-btn"):"");
   const grid=$("#cards");
   grid.className = "cards"+(state.list?" rows":"");
@@ -2387,6 +2502,7 @@ function detail(r, n=1) {
       <h2 id="modalName">${esc(r.name)}</h2>
       <div class="stats">${[r.tool&&stat(toolIcon(r.tool),r.tool),r.level&&stat("hat","Ур. "+r.level),r.energy&&stat("bolt","+"+r.energy+" силы"),r.seconds&&stat("time",r.seconds+" с")].filter(Boolean).join("")}</div>
       ${r.effect?`<p class="effect">${icon("spark",18)}${r.effect}${r.chance?" · "+r.chance+"%":""}</p>`:""}
+      <div id="dish-sale">${saleDetails(r,a,n)}</div>
       ${possible?`<div class="section-title"><h3>Ингредиенты</h3></div><div id="portions-list">${a.rows.map(itemRow).join("")}</div>${hint}`:`<p class="note">${note}</p>`}
       <div class="more">${btn("cooked",icon("check",16)+(cooked?"Уже готовил":"Отметить готовым"),"chip"+selected(cooked),r.id,"","aria-pressed="+cooked)}
       ${link("https://gameta.gg/petit-planet/ru/recipes/"+r.id+"/","Как получить")}</div>
@@ -2413,9 +2529,11 @@ function planPage() {
 const totalEnergy = () => planned().reduce((v,[r,n])=>v+n*(r.energy||0),0);
 function shopping() {
   const a=menu();
+  const revenue=prices.menu(a,planned(),state.pricing);
   const missing=a.rows.filter(r=>r.missing), enough=a.rows.filter(r=>!r.missing);
   return `<div class="section-title"><h3>${a.ready?"Всё в наличии":"Осталось собрать · "+a.missing+" шт."}</h3>
       ${a.ready?"":round("copy","copy","Скопировать недостающие продукты")}</div>
+      ${revenue?`<div class="sale-line sale-box"><strong>${W("menuSale")}</strong><b class="sale-tag"><i aria-hidden="true"></i>${saleText(revenue)}</b></div>`:""}
       ${missing.map(itemRow).join("")}
       ${enough.length?`<div class="covered">${enough.map(itemRow).join("")}</div>`:""}
       <p class="note">${a.ready?"Отметь готовку, чтобы вычесть продукты из запасов и очистить план.":"Изменяй запасы по мере сбора. Расчёт обновится для всех блюд сразу."}</p>
@@ -2475,6 +2593,7 @@ function setQty(el,n) {
   if(scope==="dish") {
     amount=n;
     const a=K.allocate(K.needs([[current,n]]),supply);
+    $("#dish-sale").innerHTML=saleDetails(current,a,n);
     $("#portions-list").innerHTML=a.rows.map(itemRow).join("");
   }
 }
@@ -2570,6 +2689,18 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",async e=>{
   const el=e.target;
+  if(el.dataset.pricing){
+    const key=el.dataset.pricing;
+    state.pricing[current.id]=prices.settings({...state.pricing[current.id],[key]:+el.value});
+    save();
+    const a=K.allocate(K.needs([[current,amount]]),supply);
+    $("#dish-sale").innerHTML=saleDetails(current,a,amount);
+    $(`[data-pricing="${key}"]`).focus({preventScroll:true});
+    if(page==="book"||page==="fav")renderCards();
+    if(page==="plan"&&$("#shopping"))$("#shopping").innerHTML=shopping();
+    if(page==="wiki")wiki.refresh();
+    return;
+  }
   if(el.dataset.filter) {
     if(!dlg.open){f[el.dataset.filter]=el.value;render();}
     else {
@@ -3130,11 +3261,13 @@ document.addEventListener("click",async e=>{
   }
 });
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
+  dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
   grow(kind,form){
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
 const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
+  sale,saleText,
   stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
 calculate();render();assistant.reset();
 window.addEventListener("hashchange",openRoute);

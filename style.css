@@ -657,4 +657,21 @@ footer.wrap{padding-bottom:105px}
 }
 @media(max-height:500px){.pet-suggestions{display:none}.pet-head .petit-pet{width:34px;height:34px}.pet-head,#pet-form{padding:5px 10px}.pet-head small{display:none}}
 @media(prefers-reduced-motion:reduce){.petit-pet *{animation:none!important}}
+.recipe-bottom,.sale-line,.sale-picks{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.recipe-bottom{margin-top:11px}
+.recipe-bottom .status,.rows .recipe-bottom{margin:0}
+.sale-tag,.wiki-label .sale-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;line-height:1.35;background:#fff2cf;color:#835008;border-radius:12px;padding:4px 8px;max-width:100%;width:fit-content}
+.sale-tag i{display:inline-block;width:14px;height:14px;border:2px solid #df8d13;background:linear-gradient(130deg,#ffe785,#ffad20);box-shadow:inset 0 0 0 2px #ffe08b,0 1px #b17213;border-radius:50%;flex:none}
+.dark .sale-tag,.dark .wiki-label .sale-tag{background:#574528;color:#ffe1a0}
+.sale-box{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
+.sale-line strong{font-weight:900}.sale-line .sale-tag{font-size:16px;padding:6px 10px}
+.sale-box small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+.sale-picks{margin:12px 0;gap:10px}
+.sale-picks label{font-size:13px;flex:1 1 124px;font-weight:800}
+.sale-picks select{display:block;margin-top:3px;appearance:auto;width:100%;padding:7px 10px;font-weight:850;font-size:15px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+@media(max-width:550px){
+ .sale-tag,.wiki-label .sale-tag{font-size:12px;padding-inline:6px}
+ .sale-box{padding:10px}.sale-picks{align-items:flex-end}
+ .sale-picks label{flex-basis:100px}
+}
 

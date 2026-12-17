@@ -1,6 +1,7 @@
 "use strict";
 (() => {
 const K = Kitchen, {recipes, pics} = catalog;
+const prices=makePrices(K,plants,atlas,specimens);
 const $ = s => document.querySelector(s);
 const dlg = $("#modal");
 const byId = new Map(recipes.map(r => [r.id, r]));
@@ -11,7 +12,7 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
@@ -25,6 +26,7 @@ function normalize(data) {
   }
   for (const r of recipes) {
     if (K.isPlannable(r) && clamp(data.plan[r.id],99)) valid.plan[r.id] = clamp(data.plan[r.id],99);
+    if(data.pricing?.[r.id])valid.pricing[r.id]=prices.settings(data.pricing[r.id]);
     for(const k of ["fav","cooked"]) if (Array.isArray(data[k]) && data[k].includes(r.id)) valid[k].push(r.id);
   }
   valid.dark = data.dark === true;
@@ -87,6 +89,19 @@ function calculate() {
 const readyCount = () => [...results.values()].filter(x=>x.ready).length;
 const planned = () => Object.entries(state.plan).map(([id,n])=>[byId.get(id),n]);
 const menu = () => K.allocate(K.needs(planned()),supply);
+const sale=r=>prices.sale(results.get(r.id),state.pricing[r.id]);
+const saleText=p=>"≈ "+(Locale.lang==="ru"?(p.min===p.max?"":p.min+"–")+plural(p.max,"монета","монеты","монет"):prices.format(p)+" "+W("coins"));
+const saleTag=p=>p?`<span class="sale-tag" title="${W("saleEstimate")} · ${W("perPortion")} · ${p.stars}★ +${p.bonus}%"><i aria-hidden="true"></i>${saleText(p)}</span>`:"";
+function saleDetails(r,a,n){
+  const p=prices.sale(a,state.pricing[r.id])||sale(r);
+  if(!p)return "";
+  const pick=(k,label,options,unit)=>`<label>${W(label)}<select data-pricing="${k}">${options.map(v=>`<option value="${v}" ${p[k]===v?"selected":""}>${k==="bonus"?"+":""}${v}${unit}</option>`).join("")}</select></label>`;
+  return `<section class="sale-box">
+    <div class="sale-line"><div><strong>${W("saleEstimate")}</strong><small>${W(a.ready&&n>1?"totalSale":"perPortion")}</small></div>
+      <b class="sale-tag" aria-live="polite"><i aria-hidden="true"></i>${saleText(p)}</b></div>
+    <div class="sale-picks">${pick("bonus","bonus",prices.mastery,"%")}${pick("stars","dishStars",[1,2,3]," ★")}</div>
+    <small>${W("pricing")} ${p.max!==p.min?W("spread"):""}</small></section>`;
+}
 const tabs = [["book","book","Рецепты"],["stock","basket","Мои запасы"],["plan","plan","План готовки"],["garden","sprout","Огород"],["fav","heart","Избранное"],["wiki","planet","Wiki Petit"]];
 const selected = b => b ? " active":"";
 function renderHeader() {
@@ -113,10 +128,12 @@ const options = {
   kind: unique("kind"), tool:unique("tool"), base:[...unique("base"),"Без эффекта"],
   type:unique("type"), rank:["1","2","3"], level:unique("level").sort((a,b)=>a-b).map(String),
   progress:["Не готовил","Уже готовил","Не хватает 1 продукта"],
-  sort:["По названию","Больше силы","Меньше не хватает","Меньше ингредиентов","По уровню готовки"]
+  sort:["По названию","Больше силы","Меньше не хватает","Меньше ингредиентов","По уровню готовки","sale"]
 };
+const filterTitle=v=>v==="sale"?W("sortSale"):v;
 function select(k, label, ic, value=f[k]) {
-  const option = (v,text) => `<option value="${esc(v)}" ${v===value?"selected":""}>${esc(text)}</option>`;
+  value=filterTitle(value);
+  const option = (v,text) => `<option value="${esc(v)}" ${filterTitle(v)===value?"selected":""}>${esc(filterTitle(text))}</option>`;
   return `<label class="select${value?' picked':''}" title="${esc(value||label)}">${icon(ic,19)}<span>${esc(value || label)}</span>${icon("down",16)}
     <select aria-label="${label}" data-filter="${k}">${option("",label)}${options[k].map(o=>option(o,o)).join("")}</select></label>`;
 }
@@ -167,7 +184,8 @@ function visible() {
     (a,b)=>Locale.t(a.name).localeCompare(Locale.t(b.name),Locale.lang), (a,b)=>b.energy-a.energy,
     (a,b)=>(results.get(a.id).total?results.get(a.id).missing:Infinity)-(results.get(b.id).total?results.get(b.id).missing:Infinity),
     (a,b)=>(results.get(a.id).total||Infinity)-(results.get(b.id).total||Infinity),
-    (a,b)=>(a.level||99)-(b.level||99)
+    (a,b)=>(a.level||99)-(b.level||99),
+    (a,b)=>(sale(b)?.min||0)-(sale(a)?.min||0)
   ][options.sort.indexOf(f.sort)];
   return sortBy ? list.sort(sortBy) : list;
 }
@@ -188,7 +206,7 @@ function card(r,i) {
       <div class="meta">${icon(toolIcon(r.tool),16)}${r.tool||r.type}${r.energy?`<span class="divider"></span><span class="energy">${icon("bolt",15,true)}+${r.energy}</span>`:""}${state.cooked.includes(r.id)?'<span class="done" title="Уже готовил">'+icon("check",16)+'</span>':""}</div>
       <div class="card-foot"><div class="ingredients">${r.ingredients.map(x=>`<span class="token q${x.q}" title="${K.title(x.name)} ×${x.n}${x.q?", "+K.quality[x.q]:""}">${mini(x.name)}${x.n>1?"<b>×"+x.n+"</b>":""}</span>`).join("")}</div>
       ${available?btn("add",inPlan?icon("check",16)+inPlan:icon("plus"),"quick"+selected(inPlan),r.id,(inPlan?"В плане, открыть план":"Добавить в план")+" · "+r.name):""}</div>
-      ${status?`<span class="status${a.ready?" good":""}">${status}</span>`:""}
+      ${status?`<div class="recipe-bottom"><span class="status${a.ready?" good":""}">${status}</span>${saleTag(sale(r))}</div>`:""}
     </div></article>`;
 }
 function empty(ic,title,text,action,label) {
@@ -197,7 +215,7 @@ function empty(ic,title,text,action,label) {
 function renderCards() {
   const rows = visible();
   $("#count").textContent = rows.length;
-  const chips = extraKeys.filter(k=>f[k]).map(k=>btn("remove-filter",(k==="level"?"До ур. ":k==="rank"?"Ранг ":"")+f[k]+icon("x",14),"chip",k)).join("");
+  const chips = extraKeys.filter(k=>f[k]).map(k=>btn("remove-filter",(k==="level"?"До ур. ":k==="rank"?"Ранг ":"")+filterTitle(f[k])+icon("x",14),"chip",k)).join("");
   $("#chips").innerHTML = chips + (Object.values(f).some(Boolean)?btn("reset","Сбросить всё","text-btn"):"");
   const grid=$("#cards");
   grid.className = "cards"+(state.list?" rows":"");
@@ -308,6 +326,7 @@ function detail(r, n=1) {
       <h2 id="modalName">${esc(r.name)}</h2>
       <div class="stats">${[r.tool&&stat(toolIcon(r.tool),r.tool),r.level&&stat("hat","Ур. "+r.level),r.energy&&stat("bolt","+"+r.energy+" силы"),r.seconds&&stat("time",r.seconds+" с")].filter(Boolean).join("")}</div>
       ${r.effect?`<p class="effect">${icon("spark",18)}${r.effect}${r.chance?" · "+r.chance+"%":""}</p>`:""}
+      <div id="dish-sale">${saleDetails(r,a,n)}</div>
       ${possible?`<div class="section-title"><h3>Ингредиенты</h3></div><div id="portions-list">${a.rows.map(itemRow).join("")}</div>${hint}`:`<p class="note">${note}</p>`}
       <div class="more">${btn("cooked",icon("check",16)+(cooked?"Уже готовил":"Отметить готовым"),"chip"+selected(cooked),r.id,"","aria-pressed="+cooked)}
       ${link("https://gameta.gg/petit-planet/ru/recipes/"+r.id+"/","Как получить")}</div>
@@ -334,9 +353,11 @@ function planPage() {
 const totalEnergy = () => planned().reduce((v,[r,n])=>v+n*(r.energy||0),0);
 function shopping() {
   const a=menu();
+  const revenue=prices.menu(a,planned(),state.pricing);
   const missing=a.rows.filter(r=>r.missing), enough=a.rows.filter(r=>!r.missing);
   return `<div class="section-title"><h3>${a.ready?"Всё в наличии":"Осталось собрать · "+a.missing+" шт."}</h3>
       ${a.ready?"":round("copy","copy","Скопировать недостающие продукты")}</div>
+      ${revenue?`<div class="sale-line sale-box"><strong>${W("menuSale")}</strong><b class="sale-tag"><i aria-hidden="true"></i>${saleText(revenue)}</b></div>`:""}
       ${missing.map(itemRow).join("")}
       ${enough.length?`<div class="covered">${enough.map(itemRow).join("")}</div>`:""}
       <p class="note">${a.ready?"Отметь готовку, чтобы вычесть продукты из запасов и очистить план.":"Изменяй запасы по мере сбора. Расчёт обновится для всех блюд сразу."}</p>
@@ -396,6 +417,7 @@ function setQty(el,n) {
   if(scope==="dish") {
     amount=n;
     const a=K.allocate(K.needs([[current,n]]),supply);
+    $("#dish-sale").innerHTML=saleDetails(current,a,n);
     $("#portions-list").innerHTML=a.rows.map(itemRow).join("");
   }
 }
@@ -491,6 +513,18 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",async e=>{
   const el=e.target;
+  if(el.dataset.pricing){
+    const key=el.dataset.pricing;
+    state.pricing[current.id]=prices.settings({...state.pricing[current.id],[key]:+el.value});
+    save();
+    const a=K.allocate(K.needs([[current,amount]]),supply);
+    $("#dish-sale").innerHTML=saleDetails(current,a,amount);
+    $(`[data-pricing="${key}"]`).focus({preventScroll:true});
+    if(page==="book"||page==="fav")renderCards();
+    if(page==="plan"&&$("#shopping"))$("#shopping").innerHTML=shopping();
+    if(page==="wiki")wiki.refresh();
+    return;
+  }
   if(el.dataset.filter) {
     if(!dlg.open){f[el.dataset.filter]=el.value;render();}
     else {
@@ -1051,11 +1085,13 @@ document.addEventListener("click",async e=>{
   }
 });
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
+  dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
   grow(kind,form){
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
 const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
+  sale,saleText,
   stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
 calculate();render();assistant.reset();
 window.addEventListener("hashchange",openRoute);
