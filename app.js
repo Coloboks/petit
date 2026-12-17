@@ -11,10 +11,11 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
+  if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
   valid.materials=Nursery.normalize(data.materials);
   valid.limited=data.limited===true;
@@ -145,6 +146,7 @@ let corpus=searchIndex();
 document.addEventListener("change",e=>{
   if(e.target.id!=="language")return;
   Locale.set(e.target.value);
+  assistant.reset();
   corpus=searchIndex();
   $("#toast").replaceChildren();$("#toast").classList.remove("show");
   render();$("#language").focus({preventScroll:true});
@@ -1049,10 +1051,13 @@ document.addEventListener("click",async e=>{
   }
 });
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
+  caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
   grow(kind,form){
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
-calculate();render();
+const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
+  stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
+calculate();render();assistant.reset();
 window.addEventListener("hashchange",openRoute);
 openRoute();
 })();

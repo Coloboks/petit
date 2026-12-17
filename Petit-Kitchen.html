@@ -589,6 +589,85 @@ button.wiki-item:hover{background:var(--mint);color:var(--teal)}
  .garden-header .share-actions button,.share-preview .share-actions button{flex:auto;font-size:13px;padding:10px;white-space:normal}
 }
 
+/* Wildlife collection */
+.catch-panel,.catch-actions,.catch-filters,.catch-total>div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.catch-panel{justify-content:space-between;margin:16px 0 24px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;gap:14px 28px}
+.catch-total{flex:1 1 270px}.catch-total>div{justify-content:space-between}
+.catch-total strong{font-size:19px;font-weight:900}.catch-total span{font-size:14px;color:var(--teal);font-weight:850}
+.catch-total small{color:var(--muted)}
+.catch-total progress{display:block;width:100%;height:9px;appearance:none;border:0;background:var(--soft);border-radius:9px;margin:9px 0 4px;overflow:hidden}
+.catch-total progress::-webkit-progress-bar{background:var(--soft)}
+.catch-total progress::-webkit-progress-value{background:var(--green);border-radius:9px}
+.catch-total progress::-moz-progress-bar{background:var(--green)}
+.catch-filters{margin-bottom:10px}
+.catch-filters select{appearance:auto;flex:1 1 135px;max-width:100%;min-width:0;background:var(--card);border:1px solid var(--line);padding:9px 8px;border-radius:12px;font-size:14px;font-weight:800}
+.catch-card{background:var(--card);border:1px solid var(--line);border-radius:21px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
+.catch-card .wiki-card{width:100%;flex:1;border:0;box-shadow:none;padding-bottom:12px;background:transparent}
+.catch-card:has(.wiki-card:hover){border-color:var(--teal)}
+.catch-card .wiki-label .site-name{color:var(--ink);font-weight:800}
+.catch-mark{font-size:14px;min-height:37px;background:var(--soft);border-radius:12px;color:var(--ink);padding:7px 12px}
+.catch-mark:hover,.catch-mark.active{background:var(--mint);color:var(--teal)}
+.catch-mark.active:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.catch-card .catch-mark{margin:0 15px 14px}
+.wiki-detail .catch-mark{width:100%;margin-bottom:8px}
+.recorded{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+/* Petit AI, a sprout-eared field guide */
+#petit{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));z-index:8}
+#pet-open{flex-direction:column;gap:0;filter:drop-shadow(0 4px 8px #2c382a2e);border-radius:40px}
+#pet-open strong{font-size:13px;font-weight:950;border-radius:20px;background:#127c6d;color:white;padding:3px 12px;border:2px solid #fff9eb;margin-top:-12px;z-index:1}
+#pet-open:hover{transform:translateY(-3px)}
+#pet-open[aria-expanded=true],#pet-dialog[hidden]{display:none}
+.petit-pet{width:76px;height:76px;overflow:visible}
+.pet-body,.pet-eyes,.pet-wave,.pet-leaf,.pet-star{transform-box:fill-box;transform-origin:center}
+.pet-body{animation:hop 4s ease-in-out infinite}
+.pet-eyes{animation:blink 5s infinite}
+.pet-wave{transform-origin:bottom;animation:wave 6s ease infinite}
+.pet-leaf{transform-origin:center bottom;animation:sway 4s ease-in-out infinite}
+.pet-star{animation:shine 3s ease-in-out infinite}
+.pet-grin,.pet-oh,[data-mood=happy] .pet-eyes,[data-mood=think] .pet-smile{display:none}
+[data-mood=happy] .pet-grin,[data-mood=think] .pet-oh{display:inline}
+[data-mood=happy] .pet-body{animation:hop .65s ease-in-out 3}
+[data-mood=think] .pet-body{transform:rotate(-9deg);animation:none}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,41%,46%,83%,88%,100%{transform:scaleY(1)}43%,85%{transform:scaleY(.08)}}
+@keyframes sway{50%{transform:rotate(11deg)}}
+@keyframes wave{0%,12%,24%,100%{transform:rotate(0)}6%,18%{transform:rotate(-32deg)}}
+@keyframes shine{0%,100%{opacity:.35;transform:scale(.5)}50%{opacity:1;transform:rotate(30deg)}}
+#pet-dialog{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:25px;box-shadow:0 15px 60px #253c3338,0 2px 6px #30241414;overflow:hidden;width:min(400px,calc(100vw - 42px));height:min(610px,calc(100dvh - 45px))}
+.pet-head,#pet-form{display:flex;align-items:center;gap:8px;padding:12px 14px;flex:none}
+.pet-head{background:var(--mint)}
+.pet-head .petit-pet{width:56px;height:56px}
+.pet-head>div{flex:1}.pet-head strong{font-size:21px;font-weight:1000}
+.pet-head small{display:block;font-size:12px;color:var(--teal);font-weight:800}
+.pet-head .round{background:var(--card);width:32px;height:32px;flex:none}
+#pet-log{position:relative;overflow:auto;overscroll-behavior:contain;padding:14px;flex:1}
+.pet-question,.pet-message{width:fit-content;overflow-wrap:anywhere;font-size:15px;line-height:1.45;border:1px solid var(--line);background:var(--card);padding:11px 14px;border-radius:16px 16px 16px 5px}
+.pet-question{background:var(--green);color:white;margin:15px 0 10px auto;max-width:90%;border-radius:16px 16px 5px 16px}
+.pet-result{margin:8px 0;display:flex;justify-content:flex-start;background:var(--soft);padding:8px 9px;border-radius:13px;text-align:left;width:100%}
+.pet-result span{flex:1;min-width:0}
+.pet-result img{width:43px;height:43px;object-fit:contain}
+.pet-result b{display:block;font-size:14px}
+.pet-result small{display:block;line-height:1.4;margin-top:3px;font-size:13px;font-weight:680}
+.pet-action{font-size:13px;font-weight:850;color:var(--teal);background:var(--mint);border-radius:13px;padding:7px 10px;margin:6px 5px 0 0}
+.pet-result:hover,.pet-action:hover{background:var(--hover)}
+.pet-suggestions{padding:5px 12px 0;border-top:1px solid var(--line)}
+#pet-form input{flex:1;background:var(--soft);padding:11px 10px;border-radius:14px;font-size:15px}
+#pet-form button{width:43px;height:43px;padding:0;min-height:0}
+footer.wrap{padding-bottom:105px}
+@media(max-width:600px){
+ .catch-panel{padding:14px}.catch-filters,.catch-actions{gap:6px}
+ .catch-actions>*{flex:auto;font-size:13px;padding-inline:9px}
+ .catch-total strong{font-size:17px}
+ #petit{right:10px;bottom:max(10px,env(safe-area-inset-bottom))}
+ #pet-open .petit-pet{width:58px;height:58px}
+ #pet-open strong{padding:2px 8px;font-size:11px}
+ #pet-dialog{width:calc(100vw - 28px);height:min(640px,calc(100dvh - 32px - env(safe-area-inset-bottom)))}
+ .pet-suggestions .pet-action{font-size:12px;padding:6px 7px}
+ #pet-form input{font-size:16px}.pet-head{padding:9px}.pet-head .petit-pet{width:46px;height:46px}
+}
+@media(max-height:500px){.pet-suggestions{display:none}.pet-head .petit-pet{width:34px;height:34px}.pet-head,#pet-form{padding:5px 10px}.pet-head small{display:none}}
+@media(prefers-reduced-motion:reduce){.petit-pet *{animation:none!important}}
+
 
 </style>
 </head>
@@ -596,6 +675,7 @@ button.wiki-item:hover{background:var(--mint);color:var(--teal)}
   <header><div class="wrap top" id="header"></div></header>
   <main class="wrap" id="main"></main>
   <footer class="wrap" id="footer"></footer>
+  <aside id="petit" aria-label="Petit AI"></aside>
   <dialog id="modal" aria-labelledby="modalName"></dialog>
   <div role="status" id="toast"></div>
   <noscript>Для расчёта ингредиентов включите JavaScript в браузере.</noscript>
@@ -1497,7 +1577,7 @@ const WikiLang=(()=>{
     expensive:"Сначала дорогие|Highest price first|价格从高到低|Mayor precio primero|売値が高い順",
     source:"Карточка на Gameta|View on Gameta|在 Gameta 查看|Ver en Gameta|Gameta で見る",
     details:"Место и условия|Location and conditions|地点和条件|Ubicación y condiciones|場所と条件",
-    habitatNote:"Сверь погоду и место ловли в карточке источника. Сезон и время сверяй по игре.|Use the in-game season and time. Check the source for weather and habitat.|请以游戏内季节和时间为准。天气和地点见来源页面。|Usa la hora y estación del juego. Consulta el hábitat y el clima en la fuente.|ゲーム内の季節と時間を参照。天候と生息地は出典で確認してください。",
+    habitatNote:"Сверяй сезон и время с игрой.|Use the in-game season and time.|请以游戏内季节和时间为准。|Usa la hora y estación del juego.|ゲーム内の季節と時間を参照。",
     birthday:"День рождения|Birthday|生日|Cumpleaños|誕生日",
     gifts:"Любимые подарки|Favorite gifts|最爱礼物|Regalos favoritos|好きな贈り物",
     fixed:"Не переезжает на планету|Cannot move in|不可搬入|No puede mudarse|移住不可",
@@ -1522,15 +1602,70 @@ const WikiLang=(()=>{
     how:"Где найти|Where to find|获取方式|Dónde encontrar|入手方法",
     reset:"Сбросить|Reset|重置|Restablecer|リセット",
     pairsOnly:"Только с известной парой|Known pairs only|仅显示已知组合|Solo parejas conocidas|交配方法が判明済み",
-    full:"Подробнее|Details|详情|Detalles|詳細"
+    full:"Подробнее|Details|详情|Detalles|詳細",
+    collection:"Моя коллекция|My collection|我的收藏|Mi colección|マイコレクション",
+    caught:"Поймано|Caught|已捕获|Capturados|捕獲済み",
+    mark:"Я поймал|Mark caught|标记已捕获|Marcar captura|捕まえた",
+    uncaught:"Ещё не пойманы|Not caught yet|未捕获|Por capturar|未捕獲",
+    remaining:"Осталось|Remaining|剩余|Faltan|残り",
+    complete:"Все виды собраны!|Collection complete!|已收集全部物种！|¡Colección completa!|全種類集めたよ！",
+    showAll:"Все виды|All species|全部物种|Todas las especies|全種類",
+    living:"Место обитания|Habitat|栖息地|Hábitat|生息地",
+    region:"Регион|Region|区域|Región|エリア",
+    weather:"Погода|Weather|天气|Clima|天気",
+    day:"День|Day|白天|Día|昼",
+    night:"Ночь|Night|夜晚|Noche|夜",
+    anyTime:"Круглосуточно|All day|全天|Todo el día|終日",
+    server:"День 06:00–18:00 · Ночь 18:00–06:00 по времени сервера.|Day 06:00–18:00 · Night 18:00–06:00, server time.|服务器时间白天 06:00–18:00，夜晚 18:00–06:00。|Día 06:00–18:00 · Noche 18:00–06:00, hora del servidor.|サーバー時間で昼 06:00–18:00・夜 18:00–06:00。",
+    choose:"Выбери сезон и время в игре, чтобы сузить список.|Choose your in-game season and time to narrow the list.|选择游戏中的季节和时间来筛选。|Elige la estación y hora del juego para filtrar.|ゲーム内の季節と時間を選んで絞り込めます。",
+    clearFilter:"Снять фильтры|Clear filters|清除筛选|Quitar filtros|条件をクリア",
+    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除"
   };
   const index=()=>["ru","en","zh-Hans","es","ja"].indexOf(Locale.lang);
   const word=id=>rows[id].split("|")[index()];
   return {index,word};
 })();
 
+const habitats = {"fish/noodlefish":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/red-garra":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/mint-tetra":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/burtons-mouthbrooder":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/lyretail-killifish":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/redfin-pickerel":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/shiro-utsuri-koi":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/argus-snakehead":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/silver-arowana":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/giant-freshwater-stingray":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/whitespotted-pike":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/blackspotted-pike":["Реки","Диковинка островка Снежного сезона","Любая погода"],"fish/pinktail-triggerfish":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/brown-marbled-grouper":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/king-salmon":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/orangeside-triggerfish":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/half-and-half-chromis":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/leopard-flounder":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/peacock-sole":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/bluespotted-ribbontail-ray":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/round-ribbontail-ray":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/peacock-flounder":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/bluefin-tuna":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/sheepshead-wrasse":["Океан","Диковинка островка Снежного сезона","Любая погода"],"fish/grass-carp":["Реки","Все области","Любая погода"],"fish/rainbow-trout":["Горное озеро","Все области","Любая погода"],"fish/mosquitofish":["Реки","Все области","Любая погода"],"fish/red-line-torpedo-barb":["Равнинные озера","Хэся","Любая погода"],"fish/redmoon-snakehead":["Реки","Все области","Любая погода"],"fish/bluegill":["Реки","Все области","Любая погода"],"fish/rice-fish":["Равнинные озера","Все области","Любая погода"],"fish/shadow-bass":["Реки","Все области","Любая погода"],"fish/golden-rainbow-trout":["Горное озеро","Все области","Любая погода"],"fish/sockeye-salmon":["Реки","Все области","Любая погода"],"fish/black-tilapia":["Реки","Все области","Любая погода"],"fish/red-spotted-loach":["Горное озеро","Все области","Дождь"],"fish/eel-loach":["Реки","Все области","Любая погода"],"fish/yellow-dappled-koi":["Горное озеро","Все области","Дождь"],"fish/hooksnout-carp":["Реки","Все области","Любая погода"],"fish/lights-bitterling":["Реки","Все области","Любая погода"],"fish/red-striped-perch":["Реки","Все области","Любая погода"],"fish/spined-loach":["Реки","Все области","Любая погода"],"fish/chum-salmon":["Реки","Все области","Снег"],"fish/pond-smelt":["Реки","Все области","Снег"],"fish/black-carp":["Реки","Хэся","Любая погода"],"fish/white-cloud-minnow":["Равнинные озера","Хэся","Любая погода"],"fish/piranha":["Реки","Тафис","Любая погода"],"fish/oscar":["Равнинные озера","Тафис","Любая погода"],"fish/pink-square-anthias":["Океан","Хэся","Любая погода"],"fish/bluelined-angelfish":["Океан","Хэся","Любая погода"],"fish/anchovy":["Океан","Тафис","Любая погода"],"fish/red-hind":["Океан","Тафис","Любая погода"],"fish/golden-threadfin-bream":["Океан","Все области","Любая погода"],"fish/blackspot-tuskfish":["Океан","Все области","Любая погода"],"fish/silver-pomfret":["Океан","Все области","Любая погода"],"fish/longtail-butterfly-ray":["Океан","Все области","Любая погода"],"fish/regal-tang":["Океан","Все области","Любая погода"],"fish/blue-blanquillo":["Океан","Все области","Любая погода"],"fish/moonfish":["Океан","Все области","Любая погода"],"fish/emperor-angelfish":["Океан","Все области","Любая погода"],"fish/large-yellow-croaker":["Океан","Все области","Любая погода"],"fish/sardine":["Океан","Все области","Любая погода"],"fish/ornate-angelfish":["Океан","Все области","Любая погода"],"fish/bay-salmon":["Океан","Все области","Любая погода"],"fish/yellow-boxfish":["Океан","Все области","Дождь"],"fish/milkfish":["Океан","Все области","Любая погода"],"fish/clownfish":["Океан","Все области","Любая погода"],"fish/barred-spinefoot":["Океан","Все области","Любая погода"],"fish/kaluga":["Равнинные озера","Хэся","Любая погода"],"fish/arapaima":["Реки","Тафис","Любая погода"],"fish/cherry-salmon":["Реки","Все области","Любая погода"],"fish/zebrafish":["Реки","Все области","Любая погода"],"fish/obscure-pufferfish":["Горное озеро","Все области","Любая погода"],"fish/goldfish":["Реки","Все области","Любая погода"],"fish/alligator-gar":["Горное озеро","Все области","Любая погода"],"fish/rainbow-shiner":["Горное озеро","Все области","Любая погода"],"fish/silver-pacu":["Реки","Тафис","Любая погода"],"fish/gold-leopard-dojo-loach":["Реки","Хэся","Любая погода"],"fish/cod":["Океан","Все области","Снег"],"fish/tiger-puffer":["Океан","Хэся","Любая погода"],"fish/orangeback-fairy-wrasse":["Океан","Хэся","Любая погода"],"fish/smallscale-toothfish":["Океан","Тафис","Любая погода"],"fish/seagrass-wrasse":["Океан","Тафис","Любая погода"],"fish/yellowfin-seabream":["Океан","Все области","Любая погода"],"fish/red-stingray":["Океан","Все области","Любая погода"],"fish/snowflake-moray":["Океан","Все области","Любая погода"],"fish/ocean-sunfish":["Океан","Все области","Снег"],"fish/leopard-coral-grouper":["Океан","Все области","Любая погода"],"fish/target-puffer":["Реки","Все области","Любая погода"],"fish/golden-puffer":["Реки","Все области","Любая погода"],"fish/fire-eel":["Равнинные озера","Все области","Любая погода"],"fish/rose-danio":["Равнинные озера","Хэся","Любая погода"],"fish/taimen":["Горное озеро","Хэся","Любая погода"],"fish/sweetfish":["Реки","Все области","Любая погода"],"fish/neon-tetra":["Реки","Тафис","Любая погода"],"fish/obscure-snakehead":["Горное озеро","Тафис","Любая погода"],"fish/sharpbelly":["Горное озеро","Все области","Любая погода"],"fish/river-trout":["Реки","Все области","Любая погода"],"fish/yellowback-demoiselle":["Океан","Все области","Любая погода"],"fish/whitetail-dascyllus":["Океан","Все области","Любая погода"],"fish/golden-pinecone-fish":["Океан","Хэся","Любая погода"],"fish/spiny-hatchetfish":["Океан","Все области","Любая погода"],"fish/canary-wrasse":["Океан","Все области","Любая погода"],"fish/peppermint-angelfish":["Океан","Хэся","Любая погода"],"fish/leatherjacket-fish":["Океан","Тафис","Любая погода"],"fish/bluecheek-butterflyfish":["Океан","Тафис","Любая погода"],"fish/black-saddled-coral-grouper":["Океан","Все области","Любая погода"],"fish/calico-koi":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/red-tilapia":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/golden-wonder-killifish":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/phoenix-barb":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/giant-snakehead":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/river-tonguesole":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/dwarf-snakehead":["Реки","Диковинка островка зоны Хэся H83","Любая погода"],"fish/spaghetti-eel":["Реки","Диковинка островка","Любая погода"],"fish/small-yellow-croaker":["Океан","Диковинка островка","Любая погода"],"fish/blue-trim-parrotfish":["Океан","Диковинка островка","Любая погода"],"fish/red-breasted-wrasse":["Океан","Диковинка островка","Любая погода"],"fish/royal-angelfish":["Океан","Диковинка островка","Любая погода"],"fish/leopard-whipray":["Океан","Диковинка островка","Любая погода"],"fish/giant-bluefin-tuna":["Океан","Диковинка островка","Любая погода"],"fish/fairy-basslet":["Океан","Диковинка островка","Любая погода"],"fish/turbot":["Океан","Диковинка островка","Любая погода"],"fish/blackfin-pearlfish":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/speckled-peacock-bass":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/ropefish":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/blue-neon-cichlid":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/orange-blotched-pacu":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/electric-yellow-cichlid":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/hummingbird-tetra":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/royal-tetra":["Реки","Диковинка островка зоны Тафис T31","Любая погода"],"fish/blue-tang":["Океан","Диковинка островка","Любая погода"],"fish/four-line-wrasse":["Океан","Диковинка островка","Любая погода"],"fish/yellowfin-tuna":["Океан","Диковинка островка","Любая погода"],"fish/rainbow-parrotfish":["Океан","Диковинка островка","Любая погода"],"fish/whiptail-stingray":["Океан","Диковинка островка","Любая погода"],"fish/gray-angelfish":["Океан","Диковинка островка","Любая погода"],"fish/largetooth-flounder":["Океан","Диковинка островка","Любая погода"],"fish/unicorn-sole":["Океан","Диковинка островка","Любая погода"],"bugs/spotless-ladybug":["Кусты","Диковинка островка Снежного сезона","Любая погода"],"bugs/blushing-snail":["Цветочный куст","Диковинка островка Снежного сезона","Любая погода"],"bugs/white-scarab-beetle":["Кусты","Диковинка островка Снежного сезона","Любая погода"],"bugs/giant-hornet":["Деревья","Диковинка островка Снежного сезона","Любая погода"],"bugs/pale-grass-blue":["В воздухе","Диковинка островка Снежного сезона","Любая погода"],"bugs/giant-land-snail":["Камень","Диковинка островка Снежного сезона","Любая погода"],"bugs/blue-dasher":["Камень","Диковинка островка Снежного сезона","Любая погода"],"bugs/gold-spotted-flower-chafer":["Деревья","Диковинка островка Снежного сезона","Любая погода"],"bugs/army-ant":["Земля","Диковинка островка Снежного сезона","Любая погода"],"bugs/golden-emperor-moth":["В воздухе","Диковинка островка Снежного сезона","Любая погода"],"bugs/great-purple-hairstreak":["В воздухе","Диковинка островка Снежного сезона","Любая погода"],"bugs/blizzard-leopard-gecko":["Скалы","Диковинка островка Снежного сезона","Любая погода"],"bugs/ground-beetle":["Земля","Все области","Любая погода"],"bugs/forest-caterpillar-hunter":["Земля","Все области","Любая погода"],"bugs/black-chafer-beetle":["Культурное растение","Все области","Любая погода"],"bugs/bumblebee":["Цветочный куст","Все области","Любая погода"],"bugs/honeypot-ant":["Земля","Все области","Любая погода"],"bugs/harvester-ant":["Земля","Все области","Любая погода"],"bugs/white-lipped-snail":["Земля","Все области","Дождь"],"bugs/bombardier-beetle":["Земля","Все области","Любая погода"],"bugs/common-yellow-swallowtail":["Цветочный куст","Все области","Любая погода"],"bugs/kabuto-beetle":["Деревья","Все области","Любая погода"],"bugs/silk-moth":["Деревья","Все области","Любая погода"],"bugs/indigo-beetle":["Деревья","Все области","Любая погода"],"bugs/elephant-hawk-moth":["Деревья","Все области","Любая погода"],"bugs/veil-hook-moth":["Деревья","Все области","Любая погода"],"bugs/green-tortoise-beetle":["Деревья","Все области","Любая погода"],"bugs/leopard-gecko":["Земля","Все области","Любая погода"],"bugs/rosalia-longhorn-beetle":["Деревья","Все области","Снег"],"bugs/common-tiger":["В воздухе","Все области","Любая погода"],"bugs/firefly":["В воздухе","Все области","Любая погода"],"bugs/azure-metallic-hedge-blue":["В воздухе","Все области","Любая погода"],"bugs/common-bluebottle":["В воздухе","Все области","Любая погода"],"bugs/wandering-glider":["Камень","Все области","Любая погода"],"bugs/red-necked-longhorn-beetle":["В воздухе","Все области","Дождь"],"bugs/blue-riverdamselfly":["В воздухе","Все области","Дождь"],"bugs/woolly-aphid":["В воздухе","Все области","Снег"],"bugs/snowy-window-firefly":["В воздухе","Все области","Снег"],"bugs/mantis":["Кусты","Хэся","Любая погода"],"bugs/aurora-swallowtail":["В воздухе","Хэся","Любая погода"],"bugs/six-spot-ground-beetle":["Земля","Тафис","Любая погода"],"bugs/sunset-moth":["Цветочный куст","Тафис","Любая погода"],"bugs/hummingbird-hawkmoth":["В воздухе","Хэся","Любая погода"],"bugs/dark-stag-beetle":["Земля","Хэся","Любая погода"],"bugs/savagei-stag-beetle":["В воздухе","Тафис","Любая погода"],"bugs/dung-beetle":["Земля","Тафис","Любая погода"],"bugs/butterfly-dragonfly":["Камень","Хэся","Любая погода"],"bugs/squeaking-silkmoth":["В воздухе","Хэся","Любая погода"],"bugs/guava-skipper":["Земля","Тафис","Любая погода"],"bugs/morgans-sphinx-moth":["В воздухе","Тафис","Любая погода"],"bugs/jupiter-isopod":["Камень","Все области","Любая погода"],"bugs/clown-isopod":["Камень","Все области","Любая погода"],"bugs/scarlet-skimmer":["Камень","Все области","Любая погода"],"bugs/dark-bee":["Цветочный куст","Все области","Любая погода"],"bugs/spider-wasp":["В воздухе","Все области","Любая погода"],"bugs/yeti-isopod":["Камень","Все области","Снег"],"bugs/odorous-house-ant":["Земля","Все области","Любая погода"],"bugs/candy-red-pill-millipede":["Камень","Все области","Любая погода"],"bugs/metallic-comb-clawed-beetle":["Земля","Все области","Любая погода"],"bugs/satin-moth":["Деревья","Все области","Любая погода"],"bugs/yellow-headed-yellowjacket":["Цветочный куст","Все области","Любая погода"],"bugs/corrugated-leaf-beetle":["Кусты","Все области","Любая погода"],"bugs/stinky-giant-mountain-ant":["В воздухе","Все области","Любая погода"],"bugs/orchid-mantis":["Кусты","Хэся","Любая погода"],"bugs/honey-bee":["Цветочный куст","Все области","Любая погода"],"bugs/five-bar-swordtail":["В воздухе","Все области","Любая погода"],"bugs/oleander-hawk-moth":["Деревья","Все области","Любая погода"],"bugs/unicolored-scarab-beetle":["Деревья","Все области","Любая погода"],"bugs/crimson-tip":["В воздухе","Все области","Любая погода"],"bugs/coffee-clearwing-moth":["Цветочный куст","Все области","Любая погода"],"bugs/milu-stag-beetle":["Деревья","Все области","Любая погода"],"bugs/jewel-beetle":["Деревья","Все области","Любая погода"],"bugs/constable-butterfly":["В воздухе","Все области","Любая погода"],"bugs/jade-baron":["В воздухе","Все области","Любая погода"],"bugs/moon-moth":["Деревья","Все области","Любая погода"],"bugs/helena-morpho":["В воздухе","Тафис","Любая погода"],"bugs/green-banded-urania":["Цветочный куст","Тафис","Любая погода"],"bugs/banded-skimmer":["Камень","Все области","Дождь"],"bugs/rimmed-window-firefly":["Деревья","Все области","Любая погода"],"bugs/small-tortoiseshell":["В воздухе","Хэся","Любая погода"],"bugs/crimson-marsh-glider":["Камень","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/redbase-jezebel":["В воздухе","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/sixbar-swordtail":["В воздухе","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/green-flat-horned-leaf-beetle":["Деревья","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/empress-butterfly":["В воздухе","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/common-flangetail":["В воздухе","Диковинка островка зоны Хэся H83","Дождь"],"bugs/common-red-stag-beetle":["В воздухе","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/common-mapwing":["Цветочный куст","Диковинка островка зоны Хэся H83","Любая погода"],"bugs/metallic-wood-boring-beetle":["Деревья","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/cape-honey-bee":["Цветочный куст","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/red-false-acraea":["В воздухе","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/goliath-beetle":["Деревья","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/owl-butterfly":["В воздухе","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/giant-helicopter-damselfly":["В воздухе","Диковинка островка зоны Тафис T31","Дождь"],"bugs/giant-flower-beetle":["В воздухе","Диковинка островка зоны Тафис T31","Любая погода"],"bugs/ghostly-silkmoth":["В воздухе","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/crystal-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/electric-blue-hermit-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/whiteleg-shrimp":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/calling-fiddler-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/stained-collector-urchin":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/green-abalone":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/red-swimming-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/calico-box-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/deep-sea-clawed-lobster":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/regal-thorny-oyster":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/giant-isopod":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/round-bald-crab":["Прибрежная зона","Диковинка островка Снежного сезона","Любая погода"],"shore-creatures/true-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/hermit-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/tiger-prawn":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/sea-urchin":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/red-egg-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/heart-cockle":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/flat-rock-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/tuxedo-sea-urchin":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/pearl-oyster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/neptune-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/fire-urchin":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/spiny-blind-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/deep-sea-coral-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/moon-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/banded-coral-shrimp":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/thorny-oyster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/scalloped-spiny-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/fiddler-crab":["Прибрежная зона","Все области","Дождь"],"shore-creatures/sea-cactus":["Прибрежная зона","Все области","Дождь"],"shore-creatures/bubble-tip-anemone":["Прибрежная зона","Все области","Снег"],"shore-creatures/keeltail-mantis-shrimp":["Прибрежная зона","Все области","Снег"],"shore-creatures/tuberculate-pebble-crab":["Прибрежная зона","Все области","Дождь"],"shore-creatures/ornate-rock-lobster":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/red-spotted-porcelain-crab":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/sally-lightfoot-crab":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/pink-spiny-lobster":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/royal-cloak-scallop":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/melo-melo":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/purple-reef-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/strawberry-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/blue-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/langoustine":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/sea-pineapple":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/three-spot-swimming-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/brown-crab":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/red-spiny-lobster":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/green-rock-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/argus-spiny-lobster":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/milky-fiddler-crab":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/spear-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/pea-pebble-crab":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/skunk-cleaner-shrimp":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/mantis-shrimp":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/green-sea-urchin":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/painted-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/striped-bumblebee-shrimp":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/multicolored-spiny-oyster":["Прибрежная зона","Хэся","Любая погода"],"shore-creatures/magnificent-anemone-shrimp":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/ribbed-cockle":["Прибрежная зона","Тафис","Любая погода"],"shore-creatures/blue-lobster":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/razor-clam":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/sand-striker":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/golden-mantis-shrimp":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/skeleton-panda-sea-squirt":["Прибрежная зона","Все области","Любая погода"],"shore-creatures/striped-hermit-crab":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/six-rayed-star":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/candy-striped-shrimp":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/rainbow-mantis-shrimp":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/black-crab":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/cushion-star":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/morning-sun-star":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/pronghorn-spiny-lobster":["Прибрежная зона","Диковинка островка зоны Хэся H83","Любая погода"],"shore-creatures/purple-scallop":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/angel-red-shrimp":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/hingebeak-shrimp":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/zebra-mantis-shrimp":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/flat-clawed-hermit-crab":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/flower-crab":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/peacock-mantis-shrimp":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"],"shore-creatures/disk-abalone":["Прибрежная зона","Диковинка островка зоны Тафис T31","Любая погода"]};
+
 "use strict";
-function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow}){
+const FieldGuide=(()=>{
+  const translations={
+    "Реки":"Rivers|河流|Ríos|川",
+    "Океан":"Ocean|海洋|Océano|海",
+    "Горное озеро":"Mountain lake|高山湖泊|Lago de montaña|山の湖",
+    "Равнинные озера":"Lowland lakes|平原湖泊|Lagos de llanura|平地の湖",
+    "Кусты":"Bushes|灌木|Arbustos|低木",
+    "Цветочный куст":"Flowering bush|花丛|Arbusto en flor|花の茂み",
+    "Деревья":"Trees|树木|Árboles|木",
+    "В воздухе":"In the air|空中|En el aire|空中",
+    "Камень":"Rock|石头|Piedra|石",
+    "Земля":"Ground|地面|Suelo|地面",
+    "Скалы":"Cliffs|悬崖|Acantilados|崖",
+    "Культурное растение":"Crops|作物|Cultivos|作物",
+    "Прибрежная зона":"Shoreline|海岸|Costa|海岸",
+    "Диковинка островка Снежного сезона":"Snow season islet|雪季星屿|Islastro de la temporada de nieve|雪の季節のスターランド",
+    "Все области":"All regions|全部区域|Todas las regiones|全エリア",
+    "Хэся":"Hexia|禾夏|Hexia|ヘシャ",
+    "Тафис":"Taffeh|塔法|Taffeh|タファ",
+    "Диковинка островка зоны Хэся H83":"Hexia islet H83|禾夏星屿 H83|Islastro de Hexia H83|ヘシャのスターランド H83",
+    "Диковинка островка":"Islet specialty|星屿特产|Especialidad de islastros|スターランド特産",
+    "Диковинка островка зоны Тафис T31":"Taffeh islet T31|塔法星屿 T31|Islastro de Taffeh T31|タファのスターランド T31",
+    "Любая погода":"Any weather|任何天气|Cualquier clima|天候不問",
+    "Дождь":"Rain|雨天|Lluvia|雨",
+    "Снег":"Snow|雪天|Nieve|雪"
+  };
+  const key=x=>x.group+"/"+x.slug;
+  const habitat=x=>habitats[key(x)];
+  const label=s=>WikiLang.index()?translations[s].split("|")[WikiLang.index()-1]:s;
+  const place=x=>habitat(x).map(label);
+  const period=x=>["День","Ночь","Круглосуточно"].indexOf(x.info[0]);
+  const when=x=>[WikiLang.word("day")+" 06:00–18:00",WikiLang.word("night")+" 18:00–06:00",WikiLang.word("anyTime")][period(x)];
+  return {key,habitat,label,place,period,when};
+})();
+
+"use strict";
+function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,grow,caught,mark}){
   const root="https://gameta.gg/petit-planet/ru/";
   const links={map:"starsea-map",market:"greenmarket",codes:"codes",events:"events",breeding:"flowers/breeding",furniture:"furniture",clothes:"clothes",guides:"guides"};
   const groups=["crops","recipes","flowers","neighbors","luca-arbor","fish","bugs","shore-creatures","trees","materials"];
@@ -1539,7 +1674,11 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
     ...catalog.recipes.map(r=>({group:"recipes",r,art:r.pic})),...atlas].map((r,id)=>({...r,id}));
   const sections=new Map(groups.map(k=>[k,rows.filter(x=>x.group===k)]));
   const flowers=sections.get("flowers"),byArt=new Map(flowers.map(x=>[x.art,x]));
-  const times=[...new Map(sections.get("fish").map(x=>[x.info[0],x.info])).values()];
+  const creatures=rows.filter(x=>x.seasons);
+  sections.set("collection",creatures);
+  const {key,place,when,habitat,period}=FieldGuide;
+  const has=x=>caught(key(x));
+  const wildlifeGroup=k=>k==="collection"||wildlife.includes(k);
   const lang=WikiLang.index;
   const title=x=>x.p?Locale.t(x.p.name):x.r?Locale.t(x.r.name):x.names[lang()];
   const level=x=>W("level")+" "+x.slug;
@@ -1548,13 +1687,14 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   const info=x=>x.p?days(x.p)+" · "+Locale.t(seedSource(x.kind)):x.r?Locale.t(x.r.tool)+" · "+Locale.t(x.r.kind):
     x.info[lang()].replaceAll("Lucasprout",W("sprout")).replaceAll("Sea Whistle",W("whistle"));
   const illustration=x=>x.art?img(x.art,"",true):icon("heart",31);
-  const empty=()=>({group:"",q:"",season:"",time:"",pairs:false,price:false,limit:40});
+  const empty=()=>({group:"",q:"",season:"",time:"",living:"",region:"",weather:"",status:"",pairs:false,price:false,limit:40});
   let f=empty(),index=[];
   function keywords(x){
     const terms=[title(x),W(x.group),info(x),x.no,x.slug,...(x.names||[]),...(x.gifts?.flat()||[])];
     if(x.p)terms.push(...x.p.forms);
     if(x.r)terms.push(x.r.name,x.r.effect,...x.r.ingredients.map(i=>i.name));
     if(x.cost!=null)terms.push(level(x));
+    if(x.seasons)terms.push(...place(x),seasons(x),when(x));
     return clean(terms.filter(Boolean).flatMap(t=>[t,Locale.t(t)]).join(" "));
   }
   function render(){
@@ -1568,7 +1708,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
     results();
   }
   function categories(){
-    return `<div class="section-title"><h2>${W("all")}</h2><span>${W("list")} · ${rows.length}</span></div>
+    return collection("collection",true)+`<div class="section-title"><h2>${W("all")}</h2><span>${W("list")} · ${rows.length}</span></div>
       <div class="wiki-categories">${groups.map((k,i)=>{
         const group=sections.get(k),art=group[[10,39,2,0,0,4,2,0,2,1][i]];
         return btn("wiki-group",`<span>${illustration(art)}</span><strong>${W(k)}</strong><small>${group.length}</small>`,"wiki-category",k);
@@ -1576,26 +1716,48 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   }
   const select=(key,choices)=>`<select aria-label="${W(key)}" data-wiki="${key}"><option value="">${W(key)}</option>${choices.map((s,i)=>`<option value="${i}" ${f[key]===String(i)?"selected":""}>${esc(s)}</option>`).join("")}</select>`;
   const toggle=(key,label)=>btn("wiki-toggle",W(label),"chip"+(f[key]?" active":""),key,"","aria-pressed="+f[key]);
+  function collection(group,home=false){
+    const list=sections.get(group),count=list.filter(has).length;
+    const tab=(v,label)=>btn("catch-filter",W(label),"chip"+(f.status===v?" active":""),v,"","aria-pressed="+(f.status===v));
+    return `<div class="catch-panel">
+      <div class="catch-total"><div><strong>${W("collection")}</strong><span>${W("caught")} · ${count} / ${list.length}</span></div>
+        <progress value="${count}" max="${list.length}" aria-label="${W("caught")}"></progress>
+        <small>${list.length===count?W("complete"):W("remaining")+" · "+(list.length-count)}</small></div>
+      <div class="catch-actions">${home?btn("catch-list",W("uncaught")+icon("arrow",17),"primary","uncaught")+btn("catch-list",W("showAll"),"secondary","all"):
+        tab("","showAll")+tab("uncaught","uncaught")+tab("caught","caught")}</div></div>`;
+  }
+  const catchButton=x=>btn("catch-mark",icon(has(x)?"check":"plus",16)+W(has(x)?"caught":"mark"),"catch-mark"+(has(x)?" active":""),x.id,
+    W(has(x)?"unmark":"mark")+" · "+title(x),"aria-pressed="+has(x));
+  const locationKeys=["living","region","weather"];
+  const values=(group,i)=>[...new Set(sections.get(group).map(x=>habitat(x)[i]))].sort((a,b)=>a.localeCompare(b,"ru"));
+  function limits(){
+    return `<div class="catch-filters">${select("season",W("seasons").split(","))}${select("time",[W("day"),W("night"),W("anyTime")])}
+      ${locationKeys.map((k,i)=>select(k,values(f.group,i).map(FieldGuide.label))).join("")}
+      ${btn("catch-clear",W("clearFilter"),"text-btn")}</div><p class="note">${W("choose")} ${W("server")}</p>`;
+  }
   function card(x){
     const hint=x.cost!=null?level(x):W(x.group);
-    return btn(x.r?"detail":"wiki-entry",`<span class="wiki-icon">${illustration(x)}</span><span class="wiki-label"><small>${hint}${x.no?" · №"+x.no:""}</small>
-      <strong>${esc(title(x))}</strong><span>${esc(info(x))}</span>${x.seasons?`<span>${seasons(x)}</span>`:""}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
+    const body=btn(x.r?"detail":"wiki-entry",`<span class="wiki-icon">${illustration(x)}</span><span class="wiki-label"><small>${hint}${x.no?" · №"+x.no:""}</small>
+      <strong>${esc(title(x))}</strong>${x.seasons?`<span class="site-name">${esc(place(x).slice(0,2).join(" · "))}</span><span>${when(x)}</span><span>${seasons(x)} · ${esc(place(x)[2])}</span>`:`<span>${esc(info(x))}</span>`}${x.price!=null?`<b class="wiki-price">${icon("star",13,true)} ${x.price}</b>`:""}</span>`,"wiki-card",x.r?x.r.id:x.id);
+    return x.seasons?`<article class="catch-card${has(x)?" recorded":""}">${body}${catchButton(x)}</article>`:body;
   }
   function results(){
     const terms=clean(f.q).split(/\s+/).filter(Boolean);
     if(!terms.length&&!f.group){$("#wiki-body").innerHTML=categories();return;}
+    const tracking=wildlifeGroup(f.group);
+    const filters=tracking?locationKeys.map((k,i)=>f[k]===""?null:values(f.group,i)[f[k]]):[];
     const list=(sections.get(f.group)||rows).filter(x=>terms.every(t=>index[x.id].includes(t))&&
       (f.season===""||x.seasons?.[f.season]==="1")&&
-      (f.time===""||x.info?.[0]==="Круглосуточно"||x.info?.[0]===times[f.time][0])&&(!f.pairs||x.pairs));
+      (f.time===""||period(x)===2||period(x)===+f.time)&&(!f.pairs||x.pairs)&&
+      (!f.status||has(x)===(f.status==="caught"))&&filters.every((v,i)=>!v||habitat(x)[i]===v));
     if(f.price)list.sort((a,b)=>b.price-a.price);
-    $("#wiki-body").innerHTML=`<div class="wiki-bar">
+    $("#wiki-body").innerHTML=`${tracking?collection(f.group):""}<div class="wiki-bar">
       ${btn("wiki-reset",icon("back",16)+W("all"),"secondary")}
-      <select aria-label="${W("all")}" data-wiki="group">${["",...groups].map(k=>`<option value="${k}" ${f.group===k?"selected":""}>${W(k||"all")}</option>`).join("")}</select>
-      ${wildlife.includes(f.group)?select("season",W("seasons").split(","))+select("time",times.map(t=>t[lang()])):""}
+      <select aria-label="${W("all")}" data-wiki="group">${["","collection",...groups].map(k=>`<option value="${k}" ${f.group===k?"selected":""}>${W(k||"all")}</option>`).join("")}</select>
       ${f.group==="flowers"?toggle("pairs","pairsOnly"):""}
       ${sections.get(f.group)?.[0].price!=null?toggle("price","expensive"):""}
       <b aria-live="polite">${W("list")} · ${list.length}</b></div>
-      ${wildlife.includes(f.group)?`<p class="note">${W("habitatNote")}</p>`:""}
+      ${tracking?limits():""}
       ${f.group==="flowers"?`<p class="note">${W("flowerTip")}</p>`:""}
       ${list.length?`<div class="wiki-cards">${list.slice(0,f.limit).map(card).join("")}</div>`:`<div class="wiki-empty"><p>${W("missing")}</p>${btn("wiki-reset",W("reset"),"secondary")}</div>`}
       ${list.length>f.limit?btn("wiki-more",W("more")+" · "+(list.length-f.limit),"secondary wiki-more"):""}`;
@@ -1625,7 +1787,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   function open(x){
     const k=x.group;
     let html=x.price!=null?stat("sell",x.price):"";
-    if(x.seasons)html+=stat("active",info(x))+stat("season",seasons(x))+`<p>${W("habitatNote")}</p>`;
+    if(x.seasons)html=catchButton(x)+stat("living",place(x)[0])+stat("region",place(x)[1])+stat("active",when(x))+stat("season",seasons(x))+stat("weather",place(x)[2])+html+`<p>${W("server")}</p>`;
     else if(k==="flowers")html+=flowerDetails(x);
     else if(k==="crops")html+=cropDetails(x);
     else if(k==="neighbors")html+=neighborDetails(x);
@@ -1645,12 +1807,23 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
   document.addEventListener("change",e=>{
     const k=e.target.dataset.wiki;
     if(!k)return;
-    if(k==="group")f={...empty(),q:f.q};
+    if(k==="group")f={...empty(),q:f.q,status:wildlifeGroup(e.target.value)?f.status:""};
     f[k]=e.target.value;f.limit=40;results();
   });
   document.addEventListener("click",e=>{
-    const {action,id}=e.target.closest("button")?.dataset||{};
+    const button=e.target.closest("button");
+    const {action,id}=button?.dataset||{};
     switch(action){
+      case "catch-list":f={...empty(),group:"collection",status:id==="all"?"":id};break;
+      case "catch-filter":f.status=id||"";f.limit=40;break;
+      case "catch-clear":f={...empty(),group:f.group,status:f.status};$("#wiki-query").value="";break;
+      case "catch-mark":{
+        const x=rows[id];
+        mark(key(x));
+        if(button.closest("dialog")){button.outerHTML=catchButton(x);$("dialog .catch-mark").focus({preventScroll:true});}
+        if($("#wiki-body"))results();
+        return;
+      }
       case "wiki-group":f={...empty(),group:id};break;
       case "wiki-reset":f=empty();$("#wiki-query").value="";break;
       case "wiki-more":f.limit+=40;break;
@@ -1662,7 +1835,246 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
     results();
     if(action==="wiki-group"||action==="wiki-reset")$(".wiki-head").scrollIntoView({block:"nearest"});
   });
-  return {render};
+  return {render,rows,sections,title,info,seasons,has,creatures,keywords,values,
+    resource:k=>link(root+links[k]+"/",esc(W(k))+" · Gameta"),
+    filter(options){f={...empty(),...options}}};
+}
+
+"use strict";
+// Local, intent-based help. No account, inference service or message storage.
+function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu}){
+  const words={
+    local:"Поиск по сайту · работает офлайн|Local search · works offline|本地搜索 · 离线可用|Búsqueda local · sin conexión|サイト内検索・オフライン対応",
+    hello:"Привет! Найду нужную карточку, подберу блюдо из твоих запасов или подскажу, кого ещё поймать.|Hi! I can find a guide, suggest dishes from your pantry or help you complete your collection.|你好！我可以查资料、用你的库存推荐菜谱或寻找还没捕获的生物。|¡Hola! Puedo buscar fichas, sugerir platos con tus ingredientes y ayudarte a completar tu colección.|こんにちは！図鑑の検索や手持ちの食材で作れる料理、まだ捕まえていない生き物を案内するよ。",
+    prompt:"Спроси о блюде, растении или рыбе…|Ask about a dish, crop or fish…|询问菜谱、作物或鱼类…|Pregunta por un plato, cultivo o pez…|料理や作物、魚について質問…",
+    send:"Спросить|Ask|提问|Preguntar|質問",
+    cook:"Что приготовить?|What can I cook?|我能做什么菜？|¿Qué puedo cocinar?|何が作れる？",
+    collect:"Кого ещё поймать?|What’s left to catch?|还没捕获什么？|¿Qué me falta capturar?|未捕獲の生き物は？",
+    plant:"Что посадить?|What can I plant?|我能种什么？|¿Qué puedo plantar?|何を植えられる？",
+    gifts:"Что подарить Юньго?|Gifts for Yunguo?|云果喜欢什么？|¿Qué regalar a Yunguo?|ユンカへのプレゼントは？",
+    stock:"Мои запасы|My pantry|我的库存|Mi despensa|手持ちの食材",
+    garden:"Огород|Garden|菜园|Huerto|畑",
+    meal:"План готовки|Cooking plan|烹饪计划|Plan de cocina|調理プラン",
+    ready:"Хватает на одну порцию|Enough for one serving|可做一份|Alcanza para una porción|1食分の材料あり",
+    choices:"Можно приготовить по отдельности|Dishes you can make individually|可单独制作的菜品|Platos que puedes hacer por separado|個別に作れる料理",
+    short:"Не хватает|Still needed|还缺|Falta|不足",
+    close:"Ближе всего к готовности|Closest matches|最接近可制作的菜品|Casi listos|あと少しで作れる料理",
+    empty:"Добавь продукты вручную или загрузи скриншот рюкзака. Учту количество и качество.|Add ingredients or upload a backpack screenshot. I’ll check quantity and quality.|请添加食材或上传背包截图，我会核对数量和品质。|Añade ingredientes o sube una captura de tu mochila. Tendré en cuenta cantidad y calidad.|食材を入力するかバッグの画像を追加してね。数と品質を確認するよ。",
+    emptyPlants:"Укажи семена и кусты в огороде. Можно начать с любой культуры из Wiki.|Enter seeds and bushes in Garden. Choose a crop in the wiki to start.|在菜园输入种子和植株数量，从图鉴选择作物。|Indica semillas y arbustos en el huerto. Elige un cultivo en la wiki.|畑で種と株の数を入力してね。図鑑から作物を選べるよ。",
+    seeds:"Семена|Seeds|种子|Semillas|種",
+    scan:"Снимок рюкзака|Backpack screenshot|背包截图|Captura de la mochila|バッグの画像",
+    grow:"Выбрать цель|Set garden goal|设为目标|Fijar objetivo|目標に設定",
+    count:"Подходящих ростков при полной пересадке|Eligible sprouts if replanted|重新布局后符合条件的幼苗|Brotes aptos al replantar|植え直す場合の対象の芽",
+    next:"Открыть список|See full list|查看列表|Ver lista|一覧を見る",
+    results:"Вот что нашлось|Here’s what I found|找到这些结果|Esto es lo que encontré|検索結果",
+    none:"Не нашёл совпадения. Попробуй название предмета или выбери тему ниже.|No match. Try an item name or choose a topic below.|未找到匹配项。请尝试物品名称或选择下方主题。|Sin resultados. Prueba el nombre de un objeto o elige un tema.|見つからなかったよ。アイテム名を入力するか下の項目を選んでね。",
+    allSet:"Для всего плана хватает продуктов.|You have everything for your plan.|已有计划所需的全部食材。|Tienes todo para tu plan.|プランの材料が揃っているよ。",
+    noPlan:"В плане пока нет блюд.|Your plan is empty.|计划为空。|Tu plan está vacío.|調理プランは空だよ。",
+    noHits:"При этих условиях подходящих видов нет. Попробуй другое время или сезон.|No matches. Try another season or time.|没有符合条件的生物，请更换时段或季节。|Sin coincidencias. Cambia la estación o la hora.|該当なし。季節や時間を変えてみてね。",
+    clear:"Очистить диалог|Clear chat|清空对话|Borrar chat|会話を消す",
+    hide:"Свернуть|Minimize|收起|Minimizar|閉じる"
+  };
+  const T=k=>words[k].split("|")[WikiLang.index()];
+  const face=`<svg class="petit-pet" aria-hidden="true" viewBox="0 0 110 110" fill="none" stroke="#674638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="55" cy="99" rx="33" ry="5" fill="#204039" opacity=".14" stroke="none"/>
+    <g class="pet-body">
+      <path d="M75 76C91 49 109 66 98 83Q89 96 73 91" fill="#f3b266"/>
+      <path d="M35 79Q28 102 48 97L56 93Q81 106 75 78" fill="#ffdfa1"/>
+      <path d="M31 77Q35 57 53 60Q77 57 80 82Q54 104 31 77Z" fill="#fff3cd"/>
+      <path d="M30 68Q55 86 79 66L80 74L67 81L78 91L62 92L58 81Q38 81 30 75Z" fill="#ef7758"/>
+      <g class="pet-wave"><ellipse cx="26" cy="73" rx="8" ry="12" transform="rotate(-35 26 73)" fill="#ffedbd"/></g>
+      <ellipse cx="78" cy="78" rx="8" ry="10" transform="rotate(32 78 78)" fill="#ffedbd"/>
+      <path d="M20 47Q7 7 37 26Q55 19 73 26Q104 8 90 48C102 89 8 89 20 47Z" fill="#ffcd84"/>
+      <path d="M24 50C26 35 42 32 55 42C71 31 88 40 87 56C83 81 25 80 23 57Z" fill="#fff5da" stroke="none"/>
+      <g fill="#f59280" stroke="none"><ellipse cx="33" cy="59" rx="6" ry="3.5"/><ellipse cx="77" cy="59" rx="6" ry="3.5"/></g>
+      <g class="pet-eyes" fill="#49352f" stroke="none"><ellipse cx="40" cy="50" rx="4" ry="5.6"/><ellipse cx="70" cy="50" rx="4" ry="5.6"/><circle cx="41" cy="48" r="1.5" fill="white"/><circle cx="71" cy="48" r="1.5" fill="white"/></g>
+      <path class="pet-grin" d="M35 52q5-9 10 0M65 52q5-9 10 0"/>
+      <path class="pet-smile" d="M49 56q3 6 6 0q3 6 6 0"/>
+      <ellipse class="pet-oh" cx="55" cy="59" rx="3" ry="4" fill="#ee8266"/>
+      <g class="pet-leaf"><path d="M54 26Q53 3 82 6Q78 26 54 26Z" fill="#65c488"/><path d="M54 25Q40 28 32 12Q51 6 54 25Z" fill="#a6d96f"/><path d="M54 25l14-10" stroke-width="2"/></g>
+    </g>
+    <path class="pet-star" d="M94 3l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffe17b" stroke-width="2"/>
+  </svg>`;
+  const host=$("#petit"),L=Locale.t,K=Kitchen;
+  const action=(act,label,id="")=>btn(act,label,"pet-action",id);
+  const go=(act,k)=>action(act,T(k));
+  const list=(group,status="",season="",time="",living="")=>action("pet-list",T("next"),[group,status,season,time,living].join("/"));
+  const row=(x,note="")=>btn(x.r?"detail":"wiki-entry",(x.art?img(x.art):icon("heart"))+
+    `<span><b>${esc(wiki.title(x))}</b><small>${esc(note||wiki.info(x))}</small></span>`+icon("arrow",14),"pet-result",x.r?.id??x.id);
+  const needs=a=>a.rows.filter(i=>i.missing).map(i=>L(K.title(i.name))+(i.q?" · "+L(K.quality[i.q]):"")+" × "+i.missing).join(", ");
+  const meal=x=>{const a=allocation(x.r);return !K.isPlannable(x.r)?wiki.info(x):a.ready?T("ready"):T("short")+" · "+needs(a)};
+  const animal=x=>[wiki.has(x)?W("caught"):"",...FieldGuide.place(x),FieldGuide.when(x),wiki.seasons(x)].filter(Boolean).join(" · ");
+  const habitatPatterns=[/весн|весен|spring|primavera|春/,/летом|летн|лето|summer|verano|夏/,/осен|autumn|fall|otoño|秋/,/зим|winter|invierno|冬/];
+  const typePatterns={fish:/рыб|fish|peces|pez|钓鱼|鱼类|魚/,bugs:/насеком|жук|бабоч|bugs?|insects?|insectos?|昆虫|虫/, "shore-creatures":/побереж|прибреж|берег|shore|coast|costa|海岸|海辺/};
+  const normalize=s=>clean(s).normalize("NFKC").replace(/[^\p{L}\d]+/gu," ").trim();
+  const tokens=s=>normalize(s).split(" ").filter(t=>t.length>=3&&!/^(что|как|мне|для|еще|где|есть|при|мои|или|могу|the|for|and|can|you|how|what|find|where|with|qué|con|hay|una|los|que|del)$/.test(t));
+  function stem(t){return t.length>=4?t.replace(/(иями|ами|ого|ему|ую|ые|ый|ая|ой|ие|ов|ах|ам|ей|ом|ям|[аяуюиыое])$/,""):t}
+  const match=(a,b)=>a===b||stem(a)===stem(b)||(a.length>=4&&b.startsWith(a));
+  function score(q,tags,name){
+    const n=normalize(name);
+    if(n.length>1&&q.includes(n))return 20+n.length;
+    const words=tokens(n);
+    return tags.reduce((s,t)=>s+(words.some(w=>match(t,w))?6:n.includes(t)?3:0),0)/Math.max(1,Math.sqrt(words.length));
+  }
+  function ranked(q,items){
+    const tags=tokens(q);
+    return items.map(x=>{
+      let n=Math.max(...[wiki.title(x),x.p?.name,x.r?.name,...(x.names||[])].filter(Boolean).map(s=>score(q,tags,s)));
+      if(!n){const text=wiki.keywords(x);n=tags.filter(t=>text.includes(t)).length;}
+      return {x,n};
+    }).filter(e=>e.n>0).sort((a,b)=>b.n-a.n).map(e=>e.x);
+  }
+  let context=null;
+  function food(q){
+    let rows=wiki.sections.get("recipes").filter(x=>K.isPlannable(x.r));
+    const products=K.products.filter(p=>score(q,tokens(q),L(p))>=5);
+    if(products.length)rows=rows.filter(x=>products.some(p=>x.r.ingredients.some(i=>i.name!==K.any&&K.matches(i.name,p))));
+    const possible=rows.filter(x=>allocation(x.r).ready);
+    if(!stock().length&&!products.length)return T("empty")+go("stock","stock")+go("scan","scan");
+    const best=possible.length?possible:rows.sort((a,b)=>allocation(a.r).missing-allocation(b.r).missing);
+    if(!best.length)return T("none")+go("stock","stock");
+    return (possible.length?T("choices")+" · "+possible.length:T("close"))+
+      best.slice(0,4).map(x=>row(x,meal(x))).join("")+(possible.length?go("available","next"):"")+go("stock","stock");
+  }
+  function garden(x,q){
+    const inv=materials();
+    const summary=c=>[T("seeds")+" × "+(inv[c.kind*5+1]||0),L(c.p.forms[2])+" × "+(inv[c.kind*5+2]||0),L(c.p.forms[3])+" × "+(inv[c.kind*5+3]||0)].join(" · ");
+    if(!x){
+      const options=wiki.sections.get("crops").filter(c=>inv[c.kind*5+1]||inv[c.kind*5+2]||inv[c.kind*5+3]);
+      return (options.length?T("garden")+options.map(c=>row(c,summary(c))).join(""):T("emptyPlants"))+go("garden","garden")+list("crops");
+    }
+    const {kind,p}=x;
+    const form=/удивит|amazing|astonish|惊奇|asombros|驚き/.test(q)?2:/налив|plump|juicy|饱满|jugos|みずみず/.test(q)?3:/обычн|normal|普通/.test(q)?1:4;
+    const result=Nursery.plan(plot(),{kind,form,partner:companion(kind),keep:false},p.days,inv);
+    const shortage=Object.entries(result.first||{}).map(([v,n])=>(v%5===1?T("seeds")+" · ":"")+L(plants[Math.floor(v/5)].forms[v%5])+" × "+n).join(", ");
+    return row(x,summary(x))+esc(L(p.forms[form]))+" · "+esc(L(seedSource(kind)))+"<br>"+T("count")+" · "+result.report.good.length+
+      (!result.report.good.length&&shortage?"<br>"+T("short")+" · "+esc(shortage):"")+action("wiki-grow",T("grow"),kind*5+form);
+  }
+  const habitatsInText=[
+    ["Реки",/(?:^| )рек[аиуе]|речно|river|río|河流|川で/],
+    ["Океан",/океан|в море|ocean|océano|海洋|海で/],
+    ["Горное озеро",/горн\p{L}* озер|mountain lake|lago de montaña|高山湖泊|山の湖/u],
+    ["Равнинные озера",/равнинн|lowland lake|llanura|平原湖泊|平地の湖/],
+    ["Деревья",/на дерев|on trees|árbol|树上|木の上/],
+    ["Кусты",/в куст|bushes|arbustos|灌木|低木/],
+    ["Прибрежная зона",/на побережье|shoreline|en la costa|海岸/]
+  ];
+  function catches(q,group,missing,follow){
+    const s=habitatPatterns.findIndex(r=>r.test(q)),t=/ноч|night|noche|夜/.test(q)?1:/днем|день|днев|day|día|白天|昼/.test(q)?0:-1;
+    const season=s>=0?s:follow?.season??"",time=t>=0?t:follow?.time??"";
+    group=group||follow?.group||"collection";
+    const status=missing?"uncaught":follow?.status||"";
+    const site=habitatsInText.find(([,r])=>r.test(q))?.[0]||(group===follow?.group?follow?.site:"");
+    const living=site?wiki.values(group,0).indexOf(site):-1;
+    context={group,status,season,time,site};
+    const rows=wiki.sections.get(group).filter(x=>(!status||!wiki.has(x))&&(!site||FieldGuide.habitat(x)[0]===site)&&(season===""||x.seasons[season]==="1")&&(time===""||FieldGuide.period(x)===2||FieldGuide.period(x)===time));
+    const label=[W(group),status?W(status):"",site?FieldGuide.label(site):"",season!==""?W("seasons").split(",")[season]:"",time!==""?W(time?"night":"day"):"",rows.length].filter(x=>x!=="").join(" · ");
+    rows.sort((a,b)=>Number(wiki.has(a))-Number(wiki.has(b))||Number(FieldGuide.period(a)===2)-Number(FieldGuide.period(b)===2)||b.price-a.price);
+    return label+(rows.length?rows.slice(0,3).map(x=>row(x,animal(x))).join(""):"<br>"+(wiki.sections.get(group).every(wiki.has)?W("complete"):T("noHits")))+list(group,status,season,time,living<0?"":living);
+  }
+  function answer(raw,quick){
+    const q=normalize(raw),prev=context;context=null;
+    if(quick==="cook")return food("");
+    if(quick==="collect")return catches("","collection",true);
+    if(quick==="plant")return garden();
+    const resource=Object.entries({codes:/промокод|promo code|兑换码|códigos|交換コード/,map:/карта звезд|карту звезд|starsea map|星海地图|mapa estelar|星の海/,market:/рынок|рынке|market|mercado|市场|市場/,events:/событи|ивент|events|eventos|活动|イベント/,guides:/^гайды$|^guides$|指南|^guías$|ガイド/}).find(([,r])=>r.test(q));
+    if(resource)return wiki.resource(resource[0]);
+    if(/скрин|рюкзак|screenshot|backpack|mochila|背包|バッグ/.test(q))return go("scan","scan")+go("stock","stock");
+    const level=q.match(/\d+/)?.[0];
+    if(level&&/лука|luca|露卡|ルカ/.test(q)){
+      const x=wiki.sections.get("luca-arbor").find(y=>+y.slug===+level);
+      return x?row(x,[W("level")+" "+level,W("cost")+" "+x.cost,wiki.info(x)].filter(Boolean).join(" · "))+list(x.group):"";
+    }
+    if(/план готов|для плана|по плану|meal plan|cooking plan|plan de cocina|烹饪计划|調理プラン/.test(q)){
+      const a=menu();return (a.ready?T("allSet"):a.total?T("short")+" · "+esc(needs(a)):T("noPlan"))+go("plan","meal");
+    }
+    if(/что .*готов|приготовить из|блюда из|рецепт.*из |what can i (cook|make)|cook with|puedo cocinar|能做|作れる/.test(q))return food(q);
+    const group=Object.keys(typePatterns).find(k=>typePatterns[k].test(q));
+    const missing=/не пойм|еще пойм|остал.*(лов|пойм|собр|коллек)|не хватает.*коллек|кого.*не хватает|нет в коллек|не собр|uncaught|left to catch|por capturar|falta captur|未捕|没捕/.test(q)||group&&/не хватает|остал|missing/.test(q);
+    const timely=/ноч|днем|день|night|day|noche|día|夜|白天|昼/.test(q)||habitatPatterns.some(r=>r.test(q));
+    if(missing||(timely||habitatsInText.some(([,r])=>r.test(q)))&&(group||prev||/лов|пойм|catch|captur|捕/.test(q)))return catches(q,group,missing,prev);
+    if(/^(рыбы|рыба|насекомые|прибрежные существа|fish|insects|shore creatures)$/.test(q))return catches(q,group,false);
+    const grow=/посади|посе|растить|выраст|семен|скрест|огород|куст|grow|plant|garden|cultiv|种植|种子|育て/.test(q);
+    const gift=/подар|любит|gifts?|regal|喜欢|礼物|プレゼント/.test(q);
+    const pool=gift?wiki.sections.get("neighbors"):grow&&!/цвет|flower|flor|花/.test(q)?wiki.sections.get("crops"):group&&!/рецепт|блюд|recipe|receta|料理|食谱/.test(q)?wiki.sections.get(group):wiki.rows;
+    const found=ranked(q,pool),x=found[0];
+    if(!group&&!grow&&!gift&&/поймат|ловит|ловят|ловлю|catch|捕ま|捕捉|pescar/.test(q)){
+      const creatures=ranked(q,wiki.creatures);
+      if(creatures.length)return T("results")+creatures.slice(0,3).map(y=>row(y,animal(y))).join("")+list(creatures[0].group);
+      return catches(q,"collection",false);
+    }
+    if(grow&&pool===wiki.sections.get("crops"))return garden(x,q);
+    if(group&&(!x||!x.seasons||normalize(W(group))===q))return catches(q,group,false);
+    if(/запас|панель продукт|pantry|inventory|despensa|库存|食材/.test(q)&&!x){
+      return (stock().length?stock().map(s=>esc(L(s.name))+" × "+s.n).join(" · "):T("empty"))+go("stock","stock");
+    }
+    if(!x){
+      const key=["recipes","flowers","neighbors","materials","trees","luca-arbor","crops"].find(k=>q.includes(normalize(W(k))));
+      if(key)return W(key)+list(key);
+      return "";
+    }
+    const note=y=>y.seasons?animal(y):y.r?meal(y):y.gifts?.[WikiLang.index()]?.length?W("gifts")+" · "+y.gifts[WikiLang.index()].join(", "):wiki.info(y);
+    return T("results")+found.slice(0,gift?1:4).map(y=>row(y,note(y))).join("")+list(x.group);
+  }
+  let emotionTimer;
+  const mood=name=>{
+    clearTimeout(emotionTimer);host.dataset.mood=name;
+    emotionTimer=setTimeout(()=>host.dataset.mood="idle",3200);
+  };
+  function show(visible){
+    $("#pet-dialog").hidden=!visible;
+    $("#pet-open").setAttribute("aria-expanded",String(visible));
+    if(visible){mood("happy");if(innerWidth>600)$("#pet-input").focus({preventScroll:true});}
+  }
+  function ask(value,quick){
+    const raw=value.trim().slice(0,200);
+    if(!raw)return;
+    const log=$("#pet-log"),result=answer(raw,quick);
+    const turn=document.createElement("div");
+    turn.innerHTML=`<div class="pet-question" data-original>${esc(raw)}</div><div class="pet-message">${result||T("none")}</div>`;
+    log.append(turn);
+    if(log.children.length>12)log.firstElementChild.remove();
+    $("#pet-input").value="";
+    log.scrollTop=turn.offsetTop-8;
+    mood(result?"happy":"think");
+  }
+  function reset(){
+    context=null;
+    host.innerHTML=`<button type="button" id="pet-open" aria-label="Petit AI" aria-controls="pet-dialog" aria-expanded="false">${face}<strong>Petit AI</strong></button>
+      <section id="pet-dialog" role="dialog" aria-label="Petit AI" hidden>
+      <div class="pet-head">${face}<div><strong>Petit AI</strong><small>${T("local")}</small></div>
+        ${btn("pet-clear",icon("trash",17),"round","",T("clear"))}${btn("pet-hide",icon("x",20),"round","",T("hide"))}</div>
+      <div id="pet-log" role="log" aria-live="polite"><div class="pet-message">${T("hello")}</div></div>
+      <div class="pet-suggestions">${["cook","collect","plant","gifts"].map(k=>action("pet-ask",T(k),k)).join("")}</div>
+      <form id="pet-form"><input id="pet-input" autocomplete="off" maxlength="200" aria-label="${T("send")}" placeholder="${T("prompt")}">
+        <button type="submit" class="primary" aria-label="${T("send")}">${icon("arrow",20)}</button></form></section>`;
+    $("#pet-open").onclick=()=>show(true);
+    $("#pet-form").onsubmit=e=>{e.preventDefault();ask($("#pet-input").value)};
+    $("#pet-input").oninput=()=>mood("think");
+  }
+  host.addEventListener("click",e=>{
+    const b=e.target.closest("[data-action]");if(!b)return;
+    const {action,id}=b.dataset;
+    if(action==="pet-ask"){ask(T(id),id);return}
+    if(action==="pet-clear"){reset();show(true);return}
+    show(false);
+    if(action==="pet-hide")$("#pet-open").focus({preventScroll:true});
+    if(action==="pet-list"){
+      const [group,status="",season="",time="",living=""]=id.split("/");
+      wiki.filter({group,status,season,time,living});navigate("wiki");
+    }
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!$("#pet-dialog").hidden){show(false);$("#pet-open").focus({preventScroll:true})}
+  });
+  document.addEventListener("pointerdown",e=>{
+    if(!host.contains(e.target)&&!$("#pet-dialog").hidden)show(false);
+  });
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-action=catch-mark]");
+    if(b&&!wiki.has(wiki.rows[b.dataset.id]))mood("happy");
+  },true);
+  return {reset};
 }
 
 "use strict";
@@ -1678,10 +2090,11 @@ const servings = n => plural(n,"порция","порции","порций");
 const clamp = (n,max=999) => Math.min(max,Math.max(0,Math.floor(+n || 0)));
 const sum = obj => Object.values(obj).reduce((a,b) => a+b, 0);
 const storageKey = "petit-kitchen.v1";
-const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
+const initial = () => ({stock:{}, plan:{}, fav:[], cooked:[], caught:[], dark:false, list:false,garden:Garden.create(),materials:{},limited:false});
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
+  if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
   valid.materials=Nursery.normalize(data.materials);
   valid.limited=data.limited===true;
@@ -1812,6 +2225,7 @@ let corpus=searchIndex();
 document.addEventListener("change",e=>{
   if(e.target.id!=="language")return;
   Locale.set(e.target.value);
+  assistant.reset();
   corpus=searchIndex();
   $("#toast").replaceChildren();$("#toast").classList.remove("show");
   render();$("#language").focus({preventScroll:true});
@@ -2716,10 +3130,13 @@ document.addEventListener("click",async e=>{
   }
 });
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
+  caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
   grow(kind,form){
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
-calculate();render();
+const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
+  stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
+calculate();render();assistant.reset();
 window.addEventListener("hashchange",openRoute);
 openRoute();
 })();

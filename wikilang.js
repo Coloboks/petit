@@ -45,7 +45,7 @@ const WikiLang=(()=>{
     expensive:"Сначала дорогие|Highest price first|价格从高到低|Mayor precio primero|売値が高い順",
     source:"Карточка на Gameta|View on Gameta|在 Gameta 查看|Ver en Gameta|Gameta で見る",
     details:"Место и условия|Location and conditions|地点和条件|Ubicación y condiciones|場所と条件",
-    habitatNote:"Сверь погоду и место ловли в карточке источника. Сезон и время сверяй по игре.|Use the in-game season and time. Check the source for weather and habitat.|请以游戏内季节和时间为准。天气和地点见来源页面。|Usa la hora y estación del juego. Consulta el hábitat y el clima en la fuente.|ゲーム内の季節と時間を参照。天候と生息地は出典で確認してください。",
+    habitatNote:"Сверяй сезон и время с игрой.|Use the in-game season and time.|请以游戏内季节和时间为准。|Usa la hora y estación del juego.|ゲーム内の季節と時間を参照。",
     birthday:"День рождения|Birthday|生日|Cumpleaños|誕生日",
     gifts:"Любимые подарки|Favorite gifts|最爱礼物|Regalos favoritos|好きな贈り物",
     fixed:"Не переезжает на планету|Cannot move in|不可搬入|No puede mudarse|移住不可",
@@ -70,7 +70,24 @@ const WikiLang=(()=>{
     how:"Где найти|Where to find|获取方式|Dónde encontrar|入手方法",
     reset:"Сбросить|Reset|重置|Restablecer|リセット",
     pairsOnly:"Только с известной парой|Known pairs only|仅显示已知组合|Solo parejas conocidas|交配方法が判明済み",
-    full:"Подробнее|Details|详情|Detalles|詳細"
+    full:"Подробнее|Details|详情|Detalles|詳細",
+    collection:"Моя коллекция|My collection|我的收藏|Mi colección|マイコレクション",
+    caught:"Поймано|Caught|已捕获|Capturados|捕獲済み",
+    mark:"Я поймал|Mark caught|标记已捕获|Marcar captura|捕まえた",
+    uncaught:"Ещё не пойманы|Not caught yet|未捕获|Por capturar|未捕獲",
+    remaining:"Осталось|Remaining|剩余|Faltan|残り",
+    complete:"Все виды собраны!|Collection complete!|已收集全部物种！|¡Colección completa!|全種類集めたよ！",
+    showAll:"Все виды|All species|全部物种|Todas las especies|全種類",
+    living:"Место обитания|Habitat|栖息地|Hábitat|生息地",
+    region:"Регион|Region|区域|Región|エリア",
+    weather:"Погода|Weather|天气|Clima|天気",
+    day:"День|Day|白天|Día|昼",
+    night:"Ночь|Night|夜晚|Noche|夜",
+    anyTime:"Круглосуточно|All day|全天|Todo el día|終日",
+    server:"День 06:00–18:00 · Ночь 18:00–06:00 по времени сервера.|Day 06:00–18:00 · Night 18:00–06:00, server time.|服务器时间白天 06:00–18:00，夜晚 18:00–06:00。|Día 06:00–18:00 · Noche 18:00–06:00, hora del servidor.|サーバー時間で昼 06:00–18:00・夜 18:00–06:00。",
+    choose:"Выбери сезон и время в игре, чтобы сузить список.|Choose your in-game season and time to narrow the list.|选择游戏中的季节和时间来筛选。|Elige la estación y hora del juego para filtrar.|ゲーム内の季節と時間を選んで絞り込めます。",
+    clearFilter:"Снять фильтры|Clear filters|清除筛选|Quitar filtros|条件をクリア",
+    unmark:"Убрать отметку|Unmark catch|取消标记|Desmarcar captura|記録を解除"
   };
   const index=()=>["ru","en","zh-Hans","es","ja"].indexOf(Locale.lang);
   const word=id=>rows[id].split("|")[index()];
