@@ -16,7 +16,6 @@ const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
-  valid.profile=Profile.normalize(data.profile);
   if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
   // Keep legacy maps in local saves and JSON backups without interpreting them.
@@ -65,10 +64,6 @@ window.addEventListener("storage",e=>{
   if(e.key!==storageKey||!e.newValue)return;
   try{
     const stored=normalize(JSON.parse(e.newValue));
-    if(stored.profile&&stored.profile.synced!==state.profile?.synced){
-      state.profile=stored.profile;
-      if(page==="profile")renderProfile();
-    }
     if(stored.planet)state.planet=stored.planet;
     if(shared&&JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
       shared.original=stored.garden;shared.historyGrid=[];shared.draft=null;
@@ -115,7 +110,7 @@ const selected = b => b ? " active":"";
 function renderHeader() {
   document.documentElement.classList.toggle("dark",state.dark);
   $("#header").innerHTML = btn("home",'<img src="assets/chef.svg" width="50" height="50" alt=""> <span>Petit <b>Kitchen</b></span>',"brand")+
-    `<nav>${[...tabs,["profile","heart",Profile.t("title")]].map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
+    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
     <div class="right">${Locale.picker()}${round("theme",state.dark?"sun":"moon",state.dark?"Светлая тема":"Тёмная тема")}${round("help","help","Справка и сохранения")}</div>`;
   $("#footer").innerHTML = `<span>Petit Kitchen · Неофициальный помощник Petit Planet</span><div>${link("https://gameta.gg/petit-planet/ru/recipes/","Рецепты на Gameta")}${btn("help","О проекте","text-btn")}</div>`;
   if(location.protocol==="https:")$("#footer").insertAdjacentHTML("afterbegin",'<a href="./Petit-Kitchen.html" download="Petit-Kitchen.html">Скачать офлайн-версию</a>');
@@ -234,7 +229,6 @@ function renderCards() {
 }
 function render() {
   renderHeader();
-  if(page==="profile"){renderProfile();return;}
   if(page==="garden"){renderGarden();return;}
   if(page==="wiki"){wiki.render();return;}
   $("#main").innerHTML = page==="plan" ? planPage() : catalogPage();
@@ -242,7 +236,7 @@ function render() {
 }
 function navigate(id,ready=false) {
   dlg.close();
-  if(!shared)setFragment(id==="wiki"||id==="profile"?"#"+id:"");
+  if(!shared)setFragment(id==="wiki"?"#wiki":"");
   page=id;
   f=blankFilters();
   f.ready=ready;
@@ -450,15 +444,7 @@ document.addEventListener("click", e=>{
   }
   switch(action) {
     case "home": case "book": navigate("book"); break;
-    case "plan": case "fav": case "garden": case "wiki": case "profile": navigate(action); break;
-    case "profile-wiki": navigate("wiki");break;
-    case "profile-import": $("#profile-file").click();break;
-    case "profile-browser": browserProfileImport();break;
-    case "profile-apply": {
-      const p=Profile.fromResponses($("#profile-basic").value,$("#profile-stats-response").value);
-      if(!p){$("#profile-error").textContent=Profile.t("responseError");break;}
-      state.profile=p;save();dlg.close();renderProfile();toast(Profile.t("imported"));break;
-    }
+    case "plan": case "fav": case "garden": case "wiki": navigate(action); break;
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -1054,18 +1040,7 @@ function setFragment(hash){
 }
 function openRoute(){
   const hash=location.hash;
-  if(hash==="#profile"){navigate("profile");return;}
-  if(hash.startsWith("#profile=")){
-    setFragment("#profile");
-    try{
-      if(hash.length>40000)throw Error();
-      const p=Profile.normalize(JSON.parse(decodeURIComponent(hash.slice(9))));
-      if(!p)throw Error();
-      if(confirm(Profile.t("confirm")+"\n"+p.nickname)){state.profile=p;save();}
-      navigate("profile");
-    }catch{navigate("profile");toast(Profile.t("invalid"));}
-    return;
-  }
+  if(hash==="#profile"||hash.startsWith("#profile=")){setFragment("");navigate("book");return;}
   if(hash==="#wiki"){navigate("wiki");return;}
   if(!hash.startsWith("#g="))return;
   const g=GardenLink.decode(hash);
@@ -1114,39 +1089,6 @@ document.addEventListener("click",async e=>{
     field.focus();field.select();status.textContent=W("manual");
   }
 });
-function browserProfileImport(){
-  const t=Profile.t;
-  showModal(modalTitle("heart",t("browserImport"))+
-    '<div class="modal-content profile-browser"><p>'+t("browserHelp")+'</p><p class="note">'+t("browserPrivacy")+'</p>'+
-    '<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://www.hoyolab.com/circles/10">'+t("official")+'</a>'+
-    '<label>'+t("basic")+'<textarea id="profile-basic" maxlength="250000" rows="4" placeholder="{ }" spellcheck="false"></textarea></label>'+
-    '<label>'+t("stats")+'<textarea id="profile-stats-response" maxlength="250000" rows="4" placeholder="{ }" spellcheck="false"></textarea></label>'+
-    '<p role="alert" id="profile-error"></p></div><div class="modal-actions">'+btn("profile-apply",t("apply"),"primary")+'</div>');
-}
-function renderProfile(){
-  const p=state.profile,t=Profile.t;
-  const download='<a class="secondary" href="https://coloboks.github.io/petit/petit-sync.py" download>'+t("download")+'</a>';
-  const tools=btn("profile-browser",t("browserImport"),"primary")+
-    '<a class="secondary" href="https://www.hoyolab.com/circles/10" target="_blank" rel="noopener noreferrer">'+t("official")+'</a>'+
-    btn("profile-import",t("import"),"secondary")+download+
-    '<a class="text-btn" href="https://coloboks.github.io/petit/profile-guide.html" target="_blank" rel="noopener">'+t("help")+'</a>';
-  const data=p?'<section class="profile-identity panel">'+
-    (p.avatar?'<img referrerpolicy="no-referrer" class="profile-avatar" src="'+esc(p.avatar)+'" alt="">':icon("heart",48))+
-    '<div><h2>'+esc(p.nickname)+'</h2><p>'+esc([p.server,p.galaxy,p.land].filter(Boolean).join(" · "))+'</p><small>'+t("synced")+' · '+esc(new Date(p.synced).toLocaleString(Locale.lang))+'</small></div></section>'+
-    '<div class="profile-stats">'+[["level",p.level],["tree",p.tree],["days",p.days],["points",p.points]].map(([k,v])=>'<div class="panel"><small>'+t(k)+'</small><h2>'+v.toLocaleString(Locale.lang)+'</h2></div>').join("")+'</div>'+
-    '<section class="panel profile-collection"><h2>'+t("codex")+'</h2>'+p.collections.map(c=>'<div class="profile-progress"><b>'+esc(Profile.label(c))+'</b><span>'+c.collected+' / '+c.total+'</span><progress max="'+Math.max(1,c.total)+'" value="'+c.collected+'"></progress></div>').join("")+'<p class="note">'+t("source")+'</p></section>'+
-    '<section class="panel profile-advice"><h2>'+t("recommend")+'</h2>'+Profile.advice(p,esc,btn)+'</section>':
-    '<section class="panel profile-empty"><h2>'+t("none")+'</h2><p>'+t("browserIntro")+'</p><p class="note">'+t("browserPrivacy")+'</p></section>';
-  $("#main").innerHTML='<section class="profile-page"><div class="section-title"><h1>'+t("title")+'</h1></div><div class="profile-tools">'+tools+'</div><input hidden type="file" id="profile-file" accept="application/json,.json">'+data+'</section>';
-  $("#profile-file").onchange=async e=>{
-    try{
-      const file=e.target.files[0];if(!file)return;
-      if(file.size>50000)throw Error();
-      const result=Profile.normalize(JSON.parse(await file.text()));if(!result)throw Error();
-      state.profile=result;save();renderProfile();toast(t("imported"));
-    }catch{toast(t("invalid"));}
-  };
-}
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
   dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
@@ -1154,7 +1096,6 @@ const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,se
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
 const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
-  profile:()=>state.profile,
   sale,saleText,
   stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
 calculate();render();assistant.reset();
