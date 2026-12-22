@@ -1,6 +1,6 @@
 "use strict";
 // Local, intent-based help. No account, inference service or message storage.
-function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText}){
+function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText,profile}){
   const words={
     local:"Поиск по сайту · работает офлайн|Local search · works offline|本地搜索 · 离线可用|Búsqueda local · sin conexión|サイト内検索・オフライン対応",
     hello:"Привет! Найду нужную карточку, подберу блюдо из твоих запасов или подскажу, кого ещё поймать.|Hi! I can find a guide, suggest dishes from your pantry or help you complete your collection.|你好！我可以查资料、用你的库存推荐菜谱或寻找还没捕获的生物。|¡Hola! Puedo buscar fichas, sugerir platos con tus ingredientes y ayudarte a completar tu colección.|こんにちは！図鑑の検索や手持ちの食材で作れる料理、まだ捕まえていない生き物を案内するよ。",
@@ -137,6 +137,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   }
   function answer(raw,quick){
     const q=normalize(raw),prev=context;context=null;
+    if(/hoyolab|профил|profile|статистик|perfil|档案|プロフィール/.test(q))return Profile.advice(profile(),esc,btn)+btn("profile",Profile.t("title"),"pet-action");
     if(quick==="cook")return food("");
     if(quick==="collect")return catches("","collection",true);
     if(quick==="plant")return garden();

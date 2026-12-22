@@ -684,6 +684,20 @@ footer.wrap{padding-bottom:105px}
  .sale-box{padding:10px}.sale-picks{align-items:flex-end}
  .sale-picks label{flex-basis:100px}
 }
+.profile-page{padding:24px 0;display:grid;gap:16px}
+.profile-tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.profile-identity{display:flex;align-items:center;gap:18px;background:var(--mint);overflow-wrap:anywhere}
+.profile-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;background:var(--card)}
+.profile-identity small,.profile-stats small{color:var(--muted)}
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.profile-stats h2{margin-top:5px;color:var(--teal)}
+.profile-collection,.profile-advice,.profile-empty{display:grid;gap:13px}
+.profile-progress{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.profile-progress progress{grid-column:1/-1;width:100%;height:13px;accent-color:var(--green)}
+.profile-advice .secondary{justify-self:start}
+@media(max-width:1290px){header .top .tab{padding-inline:7px;white-space:normal}}
+@media(max-width:760px){header .top nav{grid-template-columns:repeat(12,minmax(0,1fr))}header .top .tab{grid-column:span 3}header .top .tab:nth-child(n+5){grid-column:span 4}header .top .tab{gap:3px;font-size:12px}}
+@media(max-width:550px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-avatar{width:56px;height:56px}.profile-tools a,.profile-tools button{font-size:13px}}
 
 </style>
 </head>
@@ -1877,7 +1891,7 @@ function createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seed
 
 "use strict";
 // Local, intent-based help. No account, inference service or message storage.
-function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText}){
+function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,stock,materials,plot,allocation,menu,sale,saleText,profile}){
   const words={
     local:"Поиск по сайту · работает офлайн|Local search · works offline|本地搜索 · 离线可用|Búsqueda local · sin conexión|サイト内検索・オフライン対応",
     hello:"Привет! Найду нужную карточку, подберу блюдо из твоих запасов или подскажу, кого ещё поймать.|Hi! I can find a guide, suggest dishes from your pantry or help you complete your collection.|你好！我可以查资料、用你的库存推荐菜谱或寻找还没捕获的生物。|¡Hola! Puedo buscar fichas, sugerir platos con tus ingredientes y ayudarte a completar tu colección.|こんにちは！図鑑の検索や手持ちの食材で作れる料理、まだ捕まえていない生き物を案内するよ。",
@@ -2014,6 +2028,7 @@ function createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,compani
   }
   function answer(raw,quick){
     const q=normalize(raw),prev=context;context=null;
+    if(/hoyolab|профил|profile|статистик|perfil|档案|プロフィール/.test(q))return Profile.advice(profile(),esc,btn)+btn("profile",Profile.t("title"),"pet-action");
     if(quick==="cook")return food("");
     if(quick==="collect")return catches("","collection",true);
     if(quick==="plant")return garden();
@@ -2201,6 +2216,62 @@ function makePrices(K,plants,atlas,specimens){
 if(typeof module!=="undefined")module.exports=makePrices;
 
 "use strict";
+const Profile=(()=>{
+  const dict={
+    title:"Мой профиль|My profile|我的档案|Mi perfil|マイプロフィール",
+    none:"Подключи свою статистику HoYoLAB|Import your HoYoLAB statistics|导入你的HoYoLAB数据|Importa tus estadísticas de HoYoLAB|HoYoLABの統計を取り込む",
+    intro:"Локальный помощник получает статистику и создаёт файл профиля. При обновлении он может открыть сайт и импортировать данные автоматически.|The local companion fetches statistics and creates a profile file. It can open the site and import refreshed data automatically.|本地工具获取数据并生成档案文件，也可打开网站自动导入更新。|El asistente local obtiene estadísticas y crea un archivo de perfil. Puede abrir el sitio e importar datos automáticamente.|ローカルツールが統計ファイルを作成し、サイトを開いて更新データを取り込めます。",
+    download:"Скачать Petit Sync|Download Petit Sync|下载 Petit Sync|Descargar Petit Sync|Petit Sync をダウンロード",
+    import:"Импортировать JSON|Import JSON|导入 JSON|Importar JSON|JSON を取り込む",
+    update:"Обновить данные|Refresh data|刷新数据|Actualizar datos|データ更新",
+    synced:"Последняя синхронизация|Last synced|最近同步|Última sincronización|最終同期",
+    level:"Уровень игрока|Player level|玩家等级|Nivel de jugador|プレイヤーレベル",
+    tree:"Лука-древо|Luca Arbor|露卡树|Árbol Luca|ルカの木",
+    days:"Дней в игре|Days played|登录天数|Días jugados|プレイ日数",
+    points:"Очки достижений|Achievement points|成就点数|Puntos de logros|実績ポイント",
+    codex:"Коллекции|Collections|收藏|Colecciones|コレクション",
+    recommend:"Советы Petit AI|Petit AI tips|Petit AI 建议|Consejos de Petit AI|Petit AI のヒント",
+    missing:"Импортируй профиль, чтобы получить персональные советы.|Import your profile for personalized tips.|导入档案获取个性化建议。|Importa tu perfil para recibir consejos.|プロフィールを取り込むとヒントが表示されます。",
+    treeTip:"Посмотри награды следующих уровней Лука-древа.|Check the rewards for upcoming Luca Arbor levels.|查看露卡树后续等级奖励。|Consulta las recompensas de los próximos niveles del Árbol Luca.|ルカの木の次のレベル報酬を確認しよう。",
+    collectionTip:"До полного сбора осталось|Items remaining|尚未收集|Faltan|残り",
+    type1:"Существа|Creatures|生物|Criaturas|生き物",
+    type2:"Растения|Plants|植物|Plantas|植物",
+    type3:"Блюда|Dishes|料理|Platos|料理",
+    type4:"Мебель|Furniture|家具|Muebles|家具",
+    type5:"Одежда|Clothing|服饰|Ropa|服",
+    type6:"Другое|Other|其他|Otros|その他",
+    source:"HoYoLAB показывает общий прогресс категорий. Для отметок конкретных существ используй Wiki Petit.|HoYoLAB provides category totals. Track individual creatures in Wiki Petit.|HoYoLAB 提供分类统计。具体生物记录请使用 Wiki Petit。|HoYoLAB muestra totales por categoría. Registra cada criatura en Wiki Petit.|HoYoLAB は分類別集計を表示します。個別の生き物は Wiki Petit で管理できます。",
+    invalid:"Не удалось прочитать профиль Petit Sync|Invalid Petit Sync profile|无法读取 Petit Sync 档案|Perfil de Petit Sync no válido|Petit Sync プロフィールを読み込めません",
+    imported:"Профиль обновлён|Profile updated|档案已更新|Perfil actualizado|プロフィールを更新しました",
+    confirm:"Импортировать этот профиль HoYoLAB?|Import this HoYoLAB profile?|导入此 HoYoLAB 档案？|¿Importar este perfil de HoYoLAB?|この HoYoLAB プロフィールを取り込みますか？",
+    help:"Инструкция подключения|Connection guide|连接指南|Guía de conexión|接続ガイド"
+  };
+  const t=k=>dict[k].split("|")[WikiLang.index()];
+  const int=x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000000;
+  const str=x=>typeof x==="string"&&x.length<=160;
+  function normalize(p){
+    if(!p||p.schema!=="petit-profile-v1"||!str(p.nickname)||!p.nickname||!str(p.server)||!str(p.galaxy)||!str(p.land)||
+      ![p.level,p.tree,p.days,p.points].every(int)||typeof p.synced!=="string"||!Number.isFinite(Date.parse(p.synced))||!Array.isArray(p.collections)||p.collections.length>100)return null;
+    const collections=[];
+    for(const c of p.collections){
+      if(!c||!int(c.type)||!str(c.name)||!int(c.collected)||!int(c.total)||c.collected>c.total)return null;
+      collections.push({type:c.type,name:c.name,collected:c.collected,total:c.total});
+    }
+    let avatar="";
+    try {const u=new URL(p.avatar);if(u.protocol==="https:"&&/^(?:[a-z0-9-]+\.)*(?:hoyolab\.com|hoyoverse\.com|mihoyo\.com|yuanshen\.com|hoyoverse\.cloud|hoyolab\.cloud)$/.test(u.hostname)&&!u.username&&!u.password)avatar=u.href;}catch{}
+    return {schema:p.schema,nickname:p.nickname,server:p.server,galaxy:p.galaxy,land:p.land,level:p.level,tree:p.tree,days:p.days,points:p.points,synced:new Date(p.synced).toISOString(),avatar,collections};
+  }
+  const label=c=>dict["type"+c.type]?t("type"+c.type):c.name;
+  function advice(p,esc,btn){
+    if(!p)return esc(t("missing"));
+    const unfinished=p.collections.filter(c=>c.total>c.collected).sort((a,b)=>(b.collected/b.total)-(a.collected/a.total));
+    return (unfinished.length?'<p>'+esc(label(unfinished[0]))+' · '+esc(t("collectionTip"))+' '+(unfinished[0].total-unfinished[0].collected)+'</p>':"")+
+      '<p>'+esc(t("treeTip"))+' ('+p.tree+')</p>'+btn("profile-wiki","Wiki Petit","secondary");
+  }
+  return {t,normalize,label,advice};
+})();
+
+"use strict";
 (() => {
 const K = Kitchen, {recipes, pics} = catalog;
 const prices=makePrices(K,plants,atlas,specimens);
@@ -2218,6 +2289,7 @@ const initial = () => ({stock:{}, plan:{}, pricing:{}, fav:[], cooked:[], caught
 function normalize(data) {
   if (!data || !data.stock || !data.plan || !Array.isArray(data.fav)) throw Error("Неверный формат");
   const valid = initial();
+  valid.profile=Profile.normalize(data.profile);
   if(Array.isArray(data.caught))valid.caught=Object.keys(habitats).filter(k=>data.caught.includes(k));
   valid.garden=Garden.normalize(data.garden);
   // Keep legacy maps in local saves and JSON backups without interpreting them.
@@ -2266,6 +2338,10 @@ window.addEventListener("storage",e=>{
   if(e.key!==storageKey||!e.newValue)return;
   try{
     const stored=normalize(JSON.parse(e.newValue));
+    if(stored.profile&&stored.profile.synced!==state.profile?.synced){
+      state.profile=stored.profile;
+      if(page==="profile")renderProfile();
+    }
     if(stored.planet)state.planet=stored.planet;
     if(shared&&JSON.stringify(stored.garden)!==JSON.stringify(shared.original)){
       shared.original=stored.garden;shared.historyGrid=[];shared.draft=null;
@@ -2312,7 +2388,7 @@ const selected = b => b ? " active":"";
 function renderHeader() {
   document.documentElement.classList.toggle("dark",state.dark);
   $("#header").innerHTML = btn("home",'<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTczZDJlIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzMiAzMikiPgogPGNpcmNsZSBjeD0iMzEiIGN5PSIzNyIgcj0iMjAiIGZpbGw9IiNmZmI0NDgiLz4KIDxwYXRoIGQ9Ik0xMiA0MmEyMCAyMCAwIDAgMCAzOC0xYy0xMiA1LTI3IDYtMzggMVoiIGZpbGw9IiNmNDhjNDEiIHN0cm9rZT0ibm9uZSIvPgogPHBhdGggZD0iTTEyIDMzQy4yIDM1LS43IDQwIDYgNDNjOSA0LjcgNDIgNSA1MS0xIDYtNCAyLTctNi05djVjOCAyLTUgMy44LTE5IDQtMTcgMC0zMC0yLTIwLTRaIiBmaWxsPSIjZmZlYzk2IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogPHBhdGggZD0iTTE4IDI3bC0xLTZjLTEzLTItNi0xOSA0LTEzIDMtMTAgMTgtOSAxOSAxIDExLTUgMTcgMTAgNSAxM2wtMSA1Yy0xMC0yLTE3LTItMjYgMFoiIGZpbGw9IiNmZmZkZjMiLz4KIDxwYXRoIGQ9Ik0yNCAyNGwtMS01bTE0IDUgMS01IiBzdHJva2Utd2lkdGg9IjIuMyIvPgogPHBhdGggZD0iTTIzIDMydjJtMTYtMnYyIiBzdHJva2Utd2lkdGg9IjMuNyIvPgogPHBhdGggZD0iTTI4IDM0cTMgNCA2IDAiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiA8cGF0aCBkPSJNMTcgMzZoM20yMiAwaDMiIHN0cm9rZT0iI2Y0NzU1MCIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KIDwvZz4KIDxwYXRoIGQ9Ik01NSA1cTAgNyA2LjUgOFE1NSAxNCA1NSAyMXEtMS03LTctOCA2LTEgNy04WiIgc3Ryb2tlPSIjZWQ5NjM2IiBmaWxsPSIjZmZkNjYzIiBzdHJva2Utd2lkdGg9IjEuNyIvPgo8L3N2Zz4K" width="50" height="50" alt=""> <span>Petit <b>Kitchen</b></span>',"brand")+
-    `<nav>${tabs.map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
+    `<nav>${[...tabs,["profile","heart",Profile.t("title")]].map(([id,ic,title])=>btn(id,icon(ic,20)+`<span>${title}</span>`+(id==="plan"&&sum(state.plan)?`<b class="badge">${sum(state.plan)}</b>`:""),"tab"+selected(page===id),"","","aria-pressed="+(page===id))).join("")}</nav>
     <div class="right">${Locale.picker()}${round("theme",state.dark?"sun":"moon",state.dark?"Светлая тема":"Тёмная тема")}${round("help","help","Справка и сохранения")}</div>`;
   $("#footer").innerHTML = `<span>Petit Kitchen · Неофициальный помощник Petit Planet</span><div>${link("https://gameta.gg/petit-planet/ru/recipes/","Рецепты на Gameta")}${btn("help","О проекте","text-btn")}</div>`;
   if(location.protocol==="https:")$("#footer").insertAdjacentHTML("afterbegin",'<a href="./Petit-Kitchen.html" download="Petit-Kitchen.html">Скачать офлайн-версию</a>');
@@ -2431,6 +2507,7 @@ function renderCards() {
 }
 function render() {
   renderHeader();
+  if(page==="profile"){renderProfile();return;}
   if(page==="garden"){renderGarden();return;}
   if(page==="wiki"){wiki.render();return;}
   $("#main").innerHTML = page==="plan" ? planPage() : catalogPage();
@@ -2438,7 +2515,7 @@ function render() {
 }
 function navigate(id,ready=false) {
   dlg.close();
-  if(!shared)setFragment(id==="wiki"?"#wiki":"");
+  if(!shared)setFragment(id==="wiki"||id==="profile"?"#"+id:"");
   page=id;
   f=blankFilters();
   f.ready=ready;
@@ -2646,7 +2723,9 @@ document.addEventListener("click", e=>{
   }
   switch(action) {
     case "home": case "book": navigate("book"); break;
-    case "plan": case "fav": case "garden": case "wiki": navigate(action); break;
+    case "plan": case "fav": case "garden": case "wiki": case "profile": navigate(action); break;
+    case "profile-wiki": navigate("wiki");break;
+    case "profile-import": $("#profile-file").click();break;
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -3242,6 +3321,18 @@ function setFragment(hash){
 }
 function openRoute(){
   const hash=location.hash;
+  if(hash==="#profile"){navigate("profile");return;}
+  if(hash.startsWith("#profile=")){
+    setFragment("#profile");
+    try{
+      if(hash.length>40000)throw Error();
+      const p=Profile.normalize(JSON.parse(decodeURIComponent(hash.slice(9))));
+      if(!p)throw Error();
+      if(confirm(Profile.t("confirm")+"\n"+p.nickname)){state.profile=p;save();}
+      navigate("profile");
+    }catch{navigate("profile");toast(Profile.t("invalid"));}
+    return;
+  }
   if(hash==="#wiki"){navigate("wiki");return;}
   if(!hash.startsWith("#g="))return;
   const g=GardenLink.decode(hash);
@@ -3290,6 +3381,28 @@ document.addEventListener("click",async e=>{
     field.focus();field.select();status.textContent=W("manual");
   }
 });
+function renderProfile(){
+  const p=state.profile,t=Profile.t;
+  const download='<a class="secondary" href="https://coloboks.github.io/petit/petit-sync.py" download>'+t("download")+'</a>';
+  const tools=download+btn("profile-import",t("import"),"primary")+
+    '<a class="text-btn" href="https://coloboks.github.io/petit/profile-guide.html" target="_blank" rel="noopener">'+t("help")+'</a>';
+  const data=p?'<section class="profile-identity panel">'+
+    (p.avatar?'<img referrerpolicy="no-referrer" class="profile-avatar" src="'+esc(p.avatar)+'" alt="">':icon("heart",48))+
+    '<div><h2>'+esc(p.nickname)+'</h2><p>'+esc([p.server,p.galaxy,p.land].filter(Boolean).join(" · "))+'</p><small>'+t("synced")+' · '+esc(new Date(p.synced).toLocaleString(Locale.lang))+'</small></div></section>'+
+    '<div class="profile-stats">'+[["level",p.level],["tree",p.tree],["days",p.days],["points",p.points]].map(([k,v])=>'<div class="panel"><small>'+t(k)+'</small><h2>'+v.toLocaleString(Locale.lang)+'</h2></div>').join("")+'</div>'+
+    '<section class="panel profile-collection"><h2>'+t("codex")+'</h2>'+p.collections.map(c=>'<div class="profile-progress"><b>'+esc(Profile.label(c))+'</b><span>'+c.collected+' / '+c.total+'</span><progress max="'+Math.max(1,c.total)+'" value="'+c.collected+'"></progress></div>').join("")+'<p class="note">'+t("source")+'</p></section>'+
+    '<section class="panel profile-advice"><h2>'+t("recommend")+'</h2>'+Profile.advice(p,esc,btn)+'</section>':
+    '<section class="panel profile-empty"><h2>'+t("none")+'</h2><p>'+t("intro")+'</p></section>';
+  $("#main").innerHTML='<section class="profile-page"><div class="section-title"><h1>'+t("title")+'</h1></div><div class="profile-tools">'+tools+'</div><input hidden type="file" id="profile-file" accept="application/json,.json">'+data+'</section>';
+  $("#profile-file").onchange=async e=>{
+    try{
+      const file=e.target.files[0];if(!file)return;
+      if(file.size>50000)throw Error();
+      const result=Profile.normalize(JSON.parse(await file.text()));if(!result)throw Error();
+      state.profile=result;save();renderProfile();toast(t("imported"));
+    }catch{toast(t("invalid"));}
+  };
+}
 const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,seedSource,
   dishPrice:r=>saleTag(sale(r)),
   caught:key=>state.caught.includes(key),mark:key=>toggle("caught",key),
@@ -3297,6 +3410,7 @@ const wiki=createWiki({$,W,btn,esc,clean,img,link,search,modalTitle,showModal,se
     draft={kind,form,partner:companion(kind),keep:false};brush=kind;paint=0;navigate("garden");
   }});
 const assistant=createAssistant({$,W,btn,esc,clean,img,wiki,navigate,seedSource,companion,
+  profile:()=>state.profile,
   sale,saleText,
   stock:()=>supply,materials:()=>state.materials,plot:()=>state.garden,allocation:r=>results.get(r.id),menu});
 calculate();render();assistant.reset();
