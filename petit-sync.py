@@ -35,14 +35,36 @@ async def fetch_profile(cookies, uid):
 
 
 async def main():
-    print("Petit Sync — local HoYoLAB profile export.")
-    print("Install dependency: python -m pip install git+https://github.com/seriaati/genshin.py")
-    print("Open your own HoYoLAB account in your browser. Enter its Cookie header locally.")
-    print("The cookie is kept only in memory. Do not send it to anyone.")
-    header = getpass.getpass("HoYoLAB Cookie: ")
-    jar = SimpleCookie()
-    jar.load(header.strip())
-    cookies = {key: value.value for key, value in jar.items()}
+    print("Petit Sync — синхронизация профиля Petit Planet")
+    print("Вход выполняется локально через библиотеку genshin.py.")
+    print("Пароль и токены не сохраняются в файле профиля.")
+    print("1. Войти по email / логину и паролю")
+    print("2. Войти через собственную сессию HoYoLAB (Cookie)")
+    method = input("Способ входа [1]: ").strip()
+    if method == "2":
+        header = getpass.getpass("HoYoLAB Cookie: ")
+        jar = SimpleCookie()
+        jar.load(header.strip())
+        cookies = {key: value.value for key, value in jar.items()}
+    else:
+        from genshin.client.components.auth.client import AuthClient
+
+        account = input("Email / логин HoYoLAB: ").strip()
+        if not account:
+            return
+        password = getpass.getpass("Пароль HoYoLAB: ")
+        if not password:
+            return
+        try:
+            auth = AuthClient(lang="en-us")
+            login = await auth.login_with_password(account, password)
+            cookies = login.to_dict()
+        except Exception as error:
+            print("Вход не выполнен:", type(error).__name__)
+            print("Проверь данные аккаунта или используй вариант 2.")
+            return
+        finally:
+            del password
     if not cookies:
         print("No valid cookies entered.")
         return
