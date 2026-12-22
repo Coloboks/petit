@@ -685,6 +685,11 @@ footer.wrap{padding-bottom:105px}
 .profile-progress{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
 .profile-progress progress{grid-column:1/-1;width:100%;height:13px;accent-color:var(--green)}
 .profile-advice .secondary{justify-self:start}
+.profile-browser{display:grid;gap:12px}
+.profile-browser textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:10px;font:13px/1.5 monospace;resize:vertical}
+.profile-browser label{font-weight:850}
+.profile-browser a{justify-self:start}
+#profile-error{color:#d95f62;font-weight:850}
 @media(max-width:1290px){header .top .tab{padding-inline:7px;white-space:normal}}
 @media(max-width:760px){header .top nav{grid-template-columns:repeat(12,minmax(0,1fr))}header .top .tab{grid-column:span 3}header .top .tab:nth-child(n+5){grid-column:span 4}header .top .tab{gap:3px;font-size:12px}}
 @media(max-width:550px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-avatar{width:56px;height:56px}.profile-tools a,.profile-tools button{font-size:13px}}

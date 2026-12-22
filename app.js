@@ -453,6 +453,12 @@ document.addEventListener("click", e=>{
     case "plan": case "fav": case "garden": case "wiki": case "profile": navigate(action); break;
     case "profile-wiki": navigate("wiki");break;
     case "profile-import": $("#profile-file").click();break;
+    case "profile-browser": browserProfileImport();break;
+    case "profile-apply": {
+      const p=Profile.fromResponses($("#profile-basic").value,$("#profile-stats-response").value);
+      if(!p){$("#profile-error").textContent=Profile.t("responseError");break;}
+      state.profile=p;save();dlg.close();renderProfile();toast(Profile.t("imported"));break;
+    }
     case "scan": openScanner(); break;
     case "available": navigate("book",true); break;
     case "stock": stockEditor(); break;
@@ -1108,10 +1114,21 @@ document.addEventListener("click",async e=>{
     field.focus();field.select();status.textContent=W("manual");
   }
 });
+function browserProfileImport(){
+  const t=Profile.t;
+  showModal(modalTitle("heart",t("browserImport"))+
+    '<div class="modal-content profile-browser"><p>'+t("browserHelp")+'</p><p class="note">'+t("browserPrivacy")+'</p>'+
+    '<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://www.hoyolab.com/circles/10">'+t("official")+'</a>'+
+    '<label>'+t("basic")+'<textarea id="profile-basic" maxlength="250000" rows="4" placeholder="{ }" spellcheck="false"></textarea></label>'+
+    '<label>'+t("stats")+'<textarea id="profile-stats-response" maxlength="250000" rows="4" placeholder="{ }" spellcheck="false"></textarea></label>'+
+    '<p role="alert" id="profile-error"></p></div><div class="modal-actions">'+btn("profile-apply",t("apply"),"primary")+'</div>');
+}
 function renderProfile(){
   const p=state.profile,t=Profile.t;
   const download='<a class="secondary" href="https://coloboks.github.io/petit/petit-sync.py" download>'+t("download")+'</a>';
-  const tools=download+btn("profile-import",t("import"),"primary")+
+  const tools=btn("profile-browser",t("browserImport"),"primary")+
+    '<a class="secondary" href="https://www.hoyolab.com/circles/10" target="_blank" rel="noopener noreferrer">'+t("official")+'</a>'+
+    btn("profile-import",t("import"),"secondary")+download+
     '<a class="text-btn" href="https://coloboks.github.io/petit/profile-guide.html" target="_blank" rel="noopener">'+t("help")+'</a>';
   const data=p?'<section class="profile-identity panel">'+
     (p.avatar?'<img referrerpolicy="no-referrer" class="profile-avatar" src="'+esc(p.avatar)+'" alt="">':icon("heart",48))+
@@ -1119,7 +1136,7 @@ function renderProfile(){
     '<div class="profile-stats">'+[["level",p.level],["tree",p.tree],["days",p.days],["points",p.points]].map(([k,v])=>'<div class="panel"><small>'+t(k)+'</small><h2>'+v.toLocaleString(Locale.lang)+'</h2></div>').join("")+'</div>'+
     '<section class="panel profile-collection"><h2>'+t("codex")+'</h2>'+p.collections.map(c=>'<div class="profile-progress"><b>'+esc(Profile.label(c))+'</b><span>'+c.collected+' / '+c.total+'</span><progress max="'+Math.max(1,c.total)+'" value="'+c.collected+'"></progress></div>').join("")+'<p class="note">'+t("source")+'</p></section>'+
     '<section class="panel profile-advice"><h2>'+t("recommend")+'</h2>'+Profile.advice(p,esc,btn)+'</section>':
-    '<section class="panel profile-empty"><h2>'+t("none")+'</h2><p>'+t("intro")+'</p></section>';
+    '<section class="panel profile-empty"><h2>'+t("none")+'</h2><p>'+t("browserIntro")+'</p><p class="note">'+t("browserPrivacy")+'</p></section>';
   $("#main").innerHTML='<section class="profile-page"><div class="section-title"><h1>'+t("title")+'</h1></div><div class="profile-tools">'+tools+'</div><input hidden type="file" id="profile-file" accept="application/json,.json">'+data+'</section>';
   $("#profile-file").onchange=async e=>{
     try{
